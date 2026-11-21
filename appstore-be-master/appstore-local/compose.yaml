@@ -1,0 +1,67 @@
+name: appstore-local
+services:
+  postgres:
+    image: postgres:12.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: appstorelocal
+      POSTGRES_PASSWORD: ${APPSTORE_DB_PASSWORD:?set APPSTORE_DB_PASSWORD in .env}
+      POSTGRES_DB: appstoredb
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U appstorelocal -d appstoredb']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [appstore]
+  appstore-be:
+    build:
+      context: ..
+      dockerfile: appstore-local/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      SSL_ENABLED: 'false'
+      LISTEN_IP: 0.0.0.0
+      POSTGRES_IP: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB_NAME: appstoredb
+      POSTGRES_USERNAME: appstorelocal
+      POSTGRES_PASSWORD: ${APPSTORE_DB_PASSWORD:?}
+      AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
+      MECM_NORTH_URL: http://mecm-north:8103
+      FILESYSTEM_ADDRESS: ${FILESYSTEM_ADDRESS:-}
+      APPSTORE_REPO_ENDPOINT: ${APPSTORE_REPO_ENDPOINT:-}
+      APPSTORE_REPO_USERNAME: ${APPSTORE_REPO_USERNAME:-}
+      APPSTORE_REPO_PASSWORD: ${APPSTORE_REPO_PASSWORD:-}
+      DEV_REPO_USERNAME: ${DEV_REPO_USERNAME:-}
+      DEV_REPO_PASSWORD: ${DEV_REPO_PASSWORD:-}
+      ATP_SERVER_ADDRESS: ${ATP_SERVER_ADDRESS:-http://atp-svc:8073}
+      THIRD_SYSTEM_URL: ${THIRD_SYSTEM_URL:-http://thirdsystem-svc:8097}
+      CLIENT_ID: ${APPSTORE_SERVICE_USER:-}
+      CLIENT_SECRET: ${APPSTORE_SERVICE_PASSWORD:-}
+      APPD_ENABLED: 'false'
+    ports: ['127.0.0.1:${APPSTORE_PORT:-38099}:8099']
+    volumes:
+      - appstore-data:/usr/app
+    networks: [appstore, inventory, user-mgmt]
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://127.0.0.1:8099/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+networks:
+  appstore: {}
+  inventory:
+    external: true
+    name: inventory-local_inventory
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt
+volumes:
+  postgres-data: {}
+  appstore-data: {}

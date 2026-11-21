@@ -1,0 +1,13 @@
+# Dùng cùng compose.yaml của applcm-local sau khi Minikube đã tạo network "minikube".
+# Không thay đổi source hay image AppLCM.
+services:
+  k8splugin:
+    networks:
+      - applcm
+      - minikube
+
+networks:
+  minikube:
+    external: true
+    name: minikube
+

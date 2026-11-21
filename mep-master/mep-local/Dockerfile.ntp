@@ -1,0 +1,6 @@
+ARG ALPINE_IMAGE=alpine:3.20
+FROM ${ALPINE_IMAGE}
+RUN apk add --no-cache chrony
+COPY mep-local/chrony.conf /etc/chrony/chrony.conf
+# -x serves time without modifying the host clock. No SYS_TIME/privileged needed.
+CMD ["chronyd", "-d", "-x", "-f", "/etc/chrony/chrony.conf"]

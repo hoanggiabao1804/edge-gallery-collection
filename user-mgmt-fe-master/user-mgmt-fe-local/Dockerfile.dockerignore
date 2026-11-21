@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+tests
+user-mgmt-fe-local/.env
+user-mgmt-fe-local/*.md
+user-mgmt-fe-local/*.py
+user-mgmt-fe-local/postman
+user-mgmt-fe-local/compose.yaml
+user-mgmt-fe-local/compose.sh

@@ -1,0 +1,13 @@
+# Cho Kong ket noi truc tiep toi NodePort cua Minikube tren Docker network.
+# Dung kem mep-master/mep-local/compose.yaml, sau khi network minikube ton tai.
+services:
+  kong-service:
+    networks:
+      mep:
+        aliases: [mep-api-gw.mep]
+      minikube: {}
+
+networks:
+  minikube:
+    external: true
+    name: minikube

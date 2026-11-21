@@ -1,0 +1,11 @@
+--- a/controllers/mep.go
++++ b/controllers/mep.go
+@@ -59,7 +59,7 @@
+ // @Success 200 ok
+ // @Failure 400 bad request
+ // @Failure 500 Mep Service calling failed
+-// @router /mep/kong_log [get]
++// @router /mep/subscribe_statistic [get]
+ func (c *MepController) Subscribe() {
+ 	log.Info("Query subscribe statistic request received.")
+ 	GetFromMep(c,util.MepSubscribeStatistic)

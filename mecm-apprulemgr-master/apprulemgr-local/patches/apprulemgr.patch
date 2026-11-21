@@ -1,0 +1,95 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -188,6 +188,15 @@
+ 	return validate.Var(id, "required,ipv4")
+ }
+ 
++// GetMepScheme keeps the upstream HTTPS default, while allowing the local MM5
++// proxy to be reached over its Docker-only HTTP network.
++func GetMepScheme() string {
++    if os.Getenv("MEP_SCHEME") == "http" {
++        return "http://"
++    }
++    return HttpsUrl
++}
++
+ // Get MEP address
+ func GetMepAddr() string {
+ 	mepAddress := os.Getenv(MepAddress)
+@@ -243,14 +252,14 @@
+ 
+ // Creates appd Rule url
+ func CreateAppdRuleUrl(appInstanceId string) string {
+-	url := HttpsUrl + GetMepAddr() + ":" + GetMepPort() + "/mepcfg/app_lcm/v1/applications/" +
++	url := GetMepScheme() + GetMepAddr() + ":" + GetMepPort() + "/mepcfg/app_lcm/v1/applications/" +
+ 		appInstanceId + "/appd_configuration"
+ 	return url
+ }
+ 
+ // Creates task query URL
+ func CreateTaskQueryUrl(taskId string) string {
+-	url := HttpsUrl + GetMepAddr() + ":" + GetMepPort() + "/mepcfg/app_lcm/v1/tasks/" +
++	url := GetMepScheme() + GetMepAddr() + ":" + GetMepPort() + "/mepcfg/app_lcm/v1/tasks/" +
+ 		taskId + "/appd_configuration"
+ 	return url
+ }
+--- a/models/appd_rule_config.go
++++ b/models/appd_rule_config.go
+@@ -47,7 +47,7 @@
+ 	AppName        string            `json:"appName" validate:"required,max=128,validateName"`
+ 	AppSupportMp1  bool              `json:"appSupportMp1,omitempty"`
+ 	AppTrafficRule []AppTrafficRule `orm:"reverse(many);on_delete(set_null)" json:"appTrafficRule" validate:"min=0,dive,max=16" `
+-	AppDnsRule     []AppDnsRule     `orm:"reverse(many);on_delete(set_null)" json:"appDnsRule" validate:"min=0,dive,max=32" `
++	AppDnsRule     []AppDnsRule     `orm:"reverse(many);on_delete(set_null)" json:"appDNSRule" validate:"min=0,dive,max=32" `
+ 	Origin         string            `orm:"default("meo")" json:"origin,omitempty"`
+ 	SyncStatus     bool              `orm:"default(false)" json:"syncStatus,omitempty"`
+ }
+@@ -156,7 +156,7 @@
+ 	AppName        string            `json:"appName" validate:"required,max=128,validateName"`
+ 	AppSupportMp1  bool              `json:"appSupportMp1,omitempty"`
+ 	AppTrafficRuleRec []*AppTrafficRuleRec `orm:"reverse(many);on_delete(set_null)" json:"appTrafficRule" validate:"min=0,dive,max=16" `
+-	AppDnsRuleRec     []*AppDnsRuleRec     `orm:"reverse(many);on_delete(set_null)" json:"appDnsRule" validate:"min=0,dive,max=32" `
++	AppDnsRuleRec     []*AppDnsRuleRec     `orm:"reverse(many);on_delete(set_null)" json:"appDNSRule" validate:"min=0,dive,max=32" `
+ 	Origin         string            `orm:"default("meo")" json:"origin,omitempty"`
+ 	SyncStatus     bool              `orm:"default(false)" json:"syncStatus,omitempty"`
+ }
+--- a/controllers/rulemgr.go
++++ b/controllers/rulemgr.go
+@@ -85,6 +85,18 @@
+ 		return
+ 	}
+ 
++	// MM5 may reject an AppD with HTTP 4xx/5xx. Do not persist local sync
++	// records for a configuration that MEP did not accept.
++	if response.code != http.StatusOK {
++		progressModelBytes, marshalErr := json.Marshal(response.progressModel)
++		if marshalErr != nil {
++			c.handleLoggingForError(util.InternalServerError, util.MarshalProgressModelError, appInstanceId)
++			return
++		}
++		c.WriteResponse(progressModelBytes, response.code)
++		return
++	}
++
+ 	tenantId := c.Ctx.Input.Param(util.TenantId)
+ 	appdRuleRecord := &models.AppdRuleRec{
+ 		AppdRuleId: tenantId+appInstanceId,
+@@ -291,6 +303,18 @@
+ 		return
+ 	}
+ 
++	// MM5 may reject an AppD with HTTP 4xx/5xx. Do not persist local sync
++	// records for a configuration that MEP did not accept.
++	if response.code != http.StatusOK {
++		progressModelBytes, marshalErr := json.Marshal(response.progressModel)
++		if marshalErr != nil {
++			c.handleLoggingForError(util.InternalServerError, util.MarshalProgressModelError, appInstanceId)
++			return
++		}
++		c.WriteResponse(progressModelBytes, response.code)
++		return
++	}
++
+ 	origin := c.Ctx.Request.Header.Get("origin")
+ 	originVar, err := util.ValidateName(origin, util.NameRegex)
+ 	if err != nil || !originVar {

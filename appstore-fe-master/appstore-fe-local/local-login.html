@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppStore local login</title><style>body{font:16px system-ui;background:#341577;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}main{background:#fff;color:#222;padding:2rem;border-radius:10px;width:min(420px,90vw);box-shadow:0 12px 35px #160b38}label{display:block;margin:1rem 0}input{box-sizing:border-box;width:100%;padding:.7rem;margin-top:.3rem}button{background:#5920ac;color:#fff;border:0;padding:.8rem 1.4rem;border-radius:5px;cursor:pointer}#error{color:#b00020;min-height:1.5rem}</style></head>
+<body><main><h1>EdgeGallery AppStore</h1><p>Đăng nhập bằng tài khoản User Management có quyền APPSTORE.</p><form id="login"><label>Tên đăng nhập<input id="username" required autocomplete="username"></label><label>Mật khẩu<input id="password" type="password" required autocomplete="current-password"></label><button type="submit">Đăng nhập</button></form><p id="error" role="alert"></p></main>
+<script>
+const form=document.getElementById('login');
+form.addEventListener('submit',async function(event){
+  event.preventDefault(); const error=document.getElementById('error'); error.textContent='';
+  const button=form.querySelector('button'); button.disabled=true;
+  try {
+    await fetch('/health',{credentials:'same-origin'});
+    const match=document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+    if(!match) throw new Error('Không nhận được XSRF-TOKEN từ User Management');
+    const username=document.getElementById('username').value.trim();
+    const password=document.getElementById('password').value;
+    const response=await fetch('/v1/accesstoken',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-XSRF-TOKEN':decodeURIComponent(match[1])},body:JSON.stringify({userFlag:username,password})});
+    const body=await response.json();
+    if(!response.ok || !body.accessToken) throw new Error(body.message||body.detail||'Đăng nhập thất bại (HTTP '+response.status+')');
+    const token=body.accessToken; const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    const claims=JSON.parse(atob(part.padEnd(Math.ceil(part.length/4)*4,'=')));
+    const roles=Array.isArray(claims.authorities)?claims.authorities:String(claims.authorities||'').split(',');
+    if(!roles.some(role=>/^ROLE_APPSTORE_(ADMIN|TENANT|GUEST)$/.test(role.trim()))) throw new Error('Tài khoản chưa có role APPSTORE_*');
+    sessionStorage.setItem('accessToken',token); window.location.replace('/');
+  } catch(e){error.textContent=e.message||String(e)} finally{button.disabled=false;document.getElementById('password').value=''}
+});
+</script></body></html>

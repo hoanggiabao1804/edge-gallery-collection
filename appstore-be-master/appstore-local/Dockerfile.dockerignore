@@ -1,0 +1,6 @@
+target
+.git
+appstore-local/.env
+appstore-local/.local
+appstore-local/postman
+appstore-local/*.md

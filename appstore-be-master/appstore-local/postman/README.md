@@ -1,0 +1,9 @@
+# Postman AppStore BE
+
+Import `appstore-api.postman_collection.json` và `appstore-local.postman_environment.json`; chọn environment. Điền `appstoreToken` là JWT từ User Management, chứa role AppStore phù hợp. Chọn Auth Type **No Auth**, vì AppStore đọc header `access_token`, không đọc `Authorization: Bearer`. Pre-request ở từng request bảo vệ nằm sẵn trong collection; file `guard-appstore-token.js` để copy nếu tạo request mới. AS25 `/health` không cần token. `API-TEST-CHECKLIST.md` ở thư mục cha ánh xạ AS01–AS81 theo module.
+
+Collection sinh từ annotation source bằng `../generate_postman.py`. Đã có path/query variables và form-data fields theo `@RequestPart`; với trường file, chọn file thật trong Postman. Các `@RequestBody` JSON có `{}` là template cần điền theo DTO ở method tương ứng; không gửi `{}` và xem lỗi 400 như lỗi service. Với AS02, query `userId`/`userName` phải khớp JWT, multipart cần CSAR + icon và metadata. Post-response AS02 và AS17 lưu `appId`/`packageId` khi response thành công; file `save-ids-post-response.js` dùng nếu tạo request đăng ký mới. Request xóa, publish, push/pull hoặc order thay đổi dữ liệu; chỉ chạy khi cần demo luồng đó. Route tải file và route public có điều kiện theo `AccessTokenFilter` source; nếu path package ID dài không khớp regex whitelist thì vẫn cần token.
+
+Bắt đầu với AS25 health, AS67 public pullable v1, AS54 public pullable v2 (cần `limit`, `offset`, `appName`, `sortType`, `sortItem`), rồi AS01 list apps có JWT. AS02/AS43/AS44 còn cần filesystem/repository/ATP, xem `../README.md`. `APPSTORE_*` role khác `MECM_*`; nếu 403, kiểm tra claim `authorities` của JWT và `@PreAuthorize` trong checklist. Nếu 401, kiểm tra `access_token` và thời hạn token. Không dùng token MEP Agent.
+
+Tên request trong collection có dạng `ID - chức năng API` và khớp cột **Tên request** trong API checklist; ID/route/script/header/body không thay đổi.

@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "MEPM FE local smoke and proxy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "FE01-FE12 verify same-origin FE proxy to AppLCM, AppRule Mgr and MEP via LCM"
+  },
+  "item": [
+    {
+      "name": "FE01 /healthz",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/healthz",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "healthz"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FE02 /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": []
+        }
+      }
+    },
+    {
+      "name": "FE03 /lcmcontroller/v1/health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/lcmcontroller/v1/health",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "lcmcontroller",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FE04 /rescontroller/v1/health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/rescontroller/v1/health",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "rescontroller",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FE05 /apprulemgr/v1/health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/apprulemgr/v1/health",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "apprulemgr",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FE06 Login LCM",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "name",
+            "value": "{{mecmUser}}"
+          },
+          {
+            "key": "key",
+            "value": "{{mecmKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{feBase}}/lcmcontroller/v1/login",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "lcmcontroller",
+            "v1",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('FE06 login trả authenticate_id', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.authenticate_id).to.be.a('string').and.not.empty;",
+              "  pm.environment.set('tenantId', body.authenticate_id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "MECM data",
+      "item": [
+        {
+          "name": "FE07 /lcmcontroller/v1/tenants/{{tenantId}}/hosts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{feBase}}/lcmcontroller/v1/tenants/{{tenantId}}/hosts",
+              "host": [
+                "{{feBase}}"
+              ],
+              "path": [
+                "lcmcontroller",
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FE08 /lcmcontroller/v2/tenants/{{tenantId}}/packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{feBase}}/lcmcontroller/v2/tenants/{{tenantId}}/packages",
+              "host": [
+                "{{feBase}}"
+              ],
+              "path": [
+                "lcmcontroller",
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FE09 /apprulemgr/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{feBase}}/apprulemgr/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+              "host": [
+                "{{feBase}}"
+              ],
+              "path": [
+                "apprulemgr",
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "{{appInstanceId}}",
+                "appd_configuration"
+              ]
+            }
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const user = pm.environment.get('mecmUser');",
+              "const tenant = pm.environment.get('tenantId');",
+              "if (!user) throw new Error('Thiếu mecmUser: chạy FE06 trước.');",
+              "if (!tenant) throw new Error('Thiếu tenantId: chạy FE06 để lấy authenticate_id.');",
+              "pm.request.headers.upsert({ key: 'name', value: String(user) });",
+              "pm.request.headers.upsert({ key: 'key', value: String(pm.environment.get('mecmKey') || '') });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE10 /lcmcontroller/v1/mep/services",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/lcmcontroller/v1/mep/services",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "lcmcontroller",
+            "v1",
+            "mep",
+            "services"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('FE10 trả danh sách service MEP', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.retCode).to.eql(0);",
+              "  const first = (body.data || []).find(s => s._links && s._links.appInstanceId);",
+              "  if (first) pm.environment.set('appInstanceId', first._links.appInstanceId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE11 /lcmcontroller/v1/mep/subscribe_statistic",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/lcmcontroller/v1/mep/subscribe_statistic",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "lcmcontroller",
+            "v1",
+            "mep",
+            "subscribe_statistic"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FE12 /lcmcontroller/v1/mep/kong_log",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{feBase}}/lcmcontroller/v1/mep/kong_log",
+          "host": [
+            "{{feBase}}"
+          ],
+          "path": [
+            "lcmcontroller",
+            "v1",
+            "mep",
+            "kong_log"
+          ]
+        }
+      }
+    }
+  ]
+}

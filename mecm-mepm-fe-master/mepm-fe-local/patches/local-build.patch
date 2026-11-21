@@ -1,0 +1,95 @@
+--- a/package.json
++++ b/package.json
+@@ -20,13 +20,13 @@
+     "elliptic": "^6.5.3",
+     "less-loader": "^5.0.0",
+     "lodash": "^4.17.20",
+-    "node-sass": "^4.0.0",
++    "sass": "1.32.13",
+     "ol": "^6.4.3",
+     "sass-loader": "^8.0.2",
+     "serve": "^11.3.2",
+     "swiper": "^5.4.5",
+     "v-charts": "^1.19.0",
+-    "vue": "^2.6.11",
++    "vue": "2.6.14",
+     "vue-awesome-swiper": "^4.1.1",
+     "vue-generate-component": "^2.1.1",
+     "vue-i18n": "^8.17.7",
+@@ -49,7 +49,7 @@
+     "postcss-loader": "^2.0.8",
+     "postcss-url": "^7.2.1",
+     "sass-loader": "^7.3.1",
+-    "vue-template-compiler": "^2.6.11"
++    "vue-template-compiler": "2.6.14"
+   },
+   "eslintConfig": {
+     "root": true,
+--- a/src/tools/request.js
++++ b/src/tools/request.js
+@@ -18,20 +18,12 @@
+ import 'element-ui/lib/theme-chalk/index.css'
+ import { uuid } from 'vue-uuid'
+ 
+-let api = window.location.href.split(':')[0] + ':' + window.location.href.split(':')[1]
+-let serverPort = 31252
+-if (window.location.href.indexOf('31252') > -1) {
+-  serverPort = 31252
+-} else if (window.location.href.indexOf('30102') > -1) {
+-  serverPort = 30102
+-} else {
+-  serverPort = 30000
+-}
+-
+-let lcmcontrollerApi = api + ':' + serverPort + '/lcmcontroller/v1'
+-let appRuleMgrApi = api + ':' + serverPort + '/apprulemgr/v1'
+-let lcmcontrollerApiV2 = api + ':' + serverPort + '/lcmcontroller/v2'
+-let resControllerApi = api + ':' + serverPort + '/rescontroller/v1'
++// Local compose serves the SPA and API proxy from the same origin.
++const api = window.location.origin
++const lcmcontrollerApi = api + '/lcmcontroller/v1'
++const appRuleMgrApi = api + '/apprulemgr/v1'
++const lcmcontrollerApiV2 = api + '/lcmcontroller/v2'
++const resControllerApi = api + '/rescontroller/v1'
+ 
+ axios.interceptors.response.use(
+   function (response) {
+@@ -167,15 +159,15 @@
+     return DELETE(lcmcontrollerApi + '/tenants/' + getUserId() + '/app_instances/batchTerminate', params)
+   },
+   getAbilityCallTimesInfo (nodeIp) {
+-    let lcmBasicUrl = window.location.href.split(':')[0] + '://' + nodeIp + ':' + serverPort + '/lcmcontroller/v1'
++    let lcmBasicUrl = lcmcontrollerApi
+     return GET(lcmBasicUrl + '/mep/kong_log')
+   },
+   getServiceList (nodeIp) {
+-    let lcmBasicUrl = window.location.href.split(':')[0] + '://' + nodeIp + ':' + serverPort + '/lcmcontroller/v1'
++    let lcmBasicUrl = lcmcontrollerApi
+     return GET(lcmBasicUrl + '/mep/services')
+   },
+   getSubscribeInfo (nodeIp) {
+-    let lcmBasicUrl = window.location.href.split(':')[0] + '://' + nodeIp + ':' + serverPort + '/lcmcontroller/v1'
++    let lcmBasicUrl = lcmcontrollerApi
+     return GET(lcmBasicUrl + '/mep/subscribe_statistic')
+   }
+ }
+--- a/src/mep/MepInfo.vue
++++ b/src/mep/MepInfo.vue
+@@ -225,13 +225,15 @@
+             this.subscribedCount = statisticRes.data.data.subscribeNum.serviceSubscribedNum
+           }
+           lcmController.getAbilityCallTimesInfo(this.$route.params.nodeIp).then((response) => {
+-            let appServices = response.data.data.appServices
++            // MEP may return a non-JSON error body when Kong has no log data.
++            if (!response.data || !response.data.data) return
++            let appServices = response.data.data.appServices || []
+             appServices.forEach((element, index) => {
+               element.id = element.name + index
+               element.callTimes.reverse()
+             })
+             this.appCapabilityies = appServices
+-            let mepServices = response.data.data.mepServices
++            let mepServices = response.data.data.mepServices || []
+             mepServices.forEach((element, index) => {
+               element.id = element.name + index
+               element.callTimes.reverse()

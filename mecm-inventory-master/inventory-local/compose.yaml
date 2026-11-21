@@ -1,0 +1,97 @@
+name: inventory-local
+services:
+  postgres:
+    image: postgres:12.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inventorylocal
+      POSTGRES_PASSWORD: ${INVENTORY_DB_PASSWORD:?copy .env.example to .env and set password}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-dbs.sh:/docker-entrypoint-initdb.d/10-init-dbs.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U inventorylocal -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [inventory]
+  inventory:
+    build:
+      context: ..
+      dockerfile: inventory-local/Dockerfile
+      args: {MODULE: inventory}
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      SSL_ENABLED: 'false'
+      INVENTORY_DB_HOST: postgres
+      INVENTORY_DB: inventorydb
+      INVENTORY_DB_USER: inventorylocal
+      INVENTORY_DB_PASSWORD: ${INVENTORY_DB_PASSWORD:?}
+      AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
+      LISTEN_IP: 0.0.0.0
+    ports: ['127.0.0.1:${INVENTORY_PORT:-38093}:8093']
+    networks: [inventory, user-mgmt]
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://127.0.0.1:8093/inventory/v1/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+  mepm-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./mepm-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [inventory, applcm, apprulemgr]
+    healthcheck:
+      test: [CMD, wget, -q, -O, -, 'http://127.0.0.1:8080/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  mecm-north:
+    build:
+      context: ..
+      dockerfile: inventory-local/Dockerfile
+      args: {MODULE: mecm-north}
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      SSL_ENABLED: 'false'
+      NORTH_DB_HOST: postgres
+      NORTH_DB: northdb
+      NORTH_DB_USER: inventorylocal
+      NORTH_DB_PASSWORD: ${INVENTORY_DB_PASSWORD:?}
+      AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
+      INVENTORY_SERVER_ADDRESS: http://inventory:8093
+      APM_SERVER_ADDRESS: http://mecm-apm:8092
+      APPO_SERVER_ADDRESS: http://mecm-appo:8091
+      APPSTORE_SERVER_ADDRESS: http://appstore-be:8099
+      LISTEN_IP: 0.0.0.0
+    ports: ['127.0.0.1:${NORTH_PORT:-38103}:8103']
+    networks: [inventory, user-mgmt]
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://127.0.0.1:8103/north/v1/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+networks:
+  inventory: {}
+  applcm:
+    external: true
+    name: applcm-local_applcm
+  apprulemgr:
+    external: true
+    name: apprulemgr-local_apprulemgr
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt
+volumes:
+  postgres-data: {}

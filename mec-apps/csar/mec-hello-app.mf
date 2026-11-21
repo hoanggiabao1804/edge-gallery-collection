@@ -1,0 +1,8 @@
+metadata:
+app_product_name: mec-hello-app
+app_provider_id: edgegallery-local
+app_package_version: 1.0.0
+app_release_data_time: 2026-11-15
+app_type: container
+app_class: container
+app_package_description: Python HTTP hello app for local MEC demonstration

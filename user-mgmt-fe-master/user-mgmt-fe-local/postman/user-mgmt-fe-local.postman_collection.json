@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "User Management FE local - UI proxy flow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "FE01-FE09 kiểm tra đúng các đường UI sử dụng qua reverse proxy cùng origin; không thay thế bộ API đầy đủ của user-mgmt-be."
+  },
+  "item": [
+    {
+      "name": "FE01 - Vue index",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/"
+        },
+        "description": "Kiểm trang tĩnh Nginx."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Vue index',()=>{pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include('id=\"app\"');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE02 - FE health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/healthz"
+        },
+        "description": "Kiểm Nginx; chưa chứng minh BE."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('FE healthy',()=>{pm.response.to.have.status(200); pm.expect(pm.response.text().trim()).to.eql('ok');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE03 - BE health and CSRF",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/health"
+        },
+        "description": "Proxy sang User Management BE, lưu CSRF cookie cho POST/PUT. Postman phải bật cookie jar."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('BE proxy healthy',()=>pm.response.to.have.status(200)); const c=pm.cookies.get('XSRF-TOKEN'); if(c)pm.environment.set('umfeXsrf',c); pm.test('CSRF cookie present',()=>pm.expect(c).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE04 - CAPTCHA image",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/v1/identity/verifycode-image?sequence=postman"
+        },
+        "description": "Xem JPEG, nhập bốn chữ số vào umfeVerifyCode. Phải giữ AUTHSERVERSESSIONID cookie của cùng host."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('CAPTCHA JPEG',()=>{pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('image/jpeg');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE05 - CAPTCHA precheck",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/v1/identity/verifycode-image/precheck?verifyCode={{umfeVerifyCode}}"
+        },
+        "description": "Chạy sau FE04 và nhập mã ảnh. Nếu sai, lấy ảnh mới trước FE06."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if(!pm.environment.get('umfeVerifyCode')) throw new Error('Nhập mã CAPTCHA từ FE04.');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Code valid',()=>{pm.response.to.have.status(200); pm.expect(pm.response.json().checkResult).to.eql(true);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE06 - Session login",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/login?verifyCode={{umfeVerifyCode}}"
+        },
+        "description": "Login UI dùng session cookie, không phải mecmToken. Form của Vue dùng multipart; application/x-www-form-urlencoded cũng được Spring Security chấp nhận. Chạy FE04 trước mỗi login.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{umfeUsername}}"
+            },
+            {
+              "key": "password",
+              "value": "{{umfeAdminPassword}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const csrf = pm.environment.get('umfeXsrf'); if (!csrf) throw new Error('Chạy FE03 để lấy cookie XSRF-TOKEN trước.'); pm.request.headers.upsert({key:'X-XSRF-TOKEN',value:csrf}); if(!pm.environment.get('umfeAdminPassword')||!pm.environment.get('umfeVerifyCode')) throw new Error('Điền mật khẩu admin và CAPTCHA mới.');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login OK',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE07 - Session login-info",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/auth/login-info"
+        },
+        "description": "Sau FE06 phải trả username=admin; trước login có thể 404."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Authenticated admin session',()=>{pm.response.to.have.status(200); pm.expect(pm.response.json().username).to.eql(pm.environment.get('umfeUsername')||'admin');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE08 - Admin user list",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/v1/users/list"
+        },
+        "description": "API danh sách user mà giao diện gọi. Chỉ session admin; JWT U02 không thay thế session.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"\", \"mailAddress\": \"\", \"telephone\": \"\", \"status\": -1, \"createTimeBegin\": \"\", \"createTimeEnd\": \"\", \"role\": \"ALL\", \"queryCtrl\": {\"offset\": 0, \"limit\": 10, \"sortBy\": \"createTime\", \"sortOrder\": \"DESC\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const csrf = pm.environment.get('umfeXsrf'); if (!csrf) throw new Error('Chạy FE03 để lấy cookie XSRF-TOKEN trước.'); pm.request.headers.upsert({key:'X-XSRF-TOKEN',value:csrf});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin user list',()=>{pm.response.to.have.status(200); pm.expect(pm.response.json()).to.have.property('userList');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FE09 - Session logout",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{userMgmtFeBase}}/auth/logout"
+        },
+        "description": "Chỉ chạy cuối quy trình. Xóa session đăng nhập."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Logout OK',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

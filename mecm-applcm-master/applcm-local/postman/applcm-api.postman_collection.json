@@ -1,0 +1,2527 @@
+{
+  "info": {
+    "name": "MECM AppLCM local - full API (60 routes)",
+    "_postman_id": "applcm-local-full-60-routes",
+    "description": "L01-L35 and R01-R25. Run individual requests; write and sync routes change state. See postman/README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "LCM Controller: health, MEP and host (L01-L16)",
+      "item": [
+        {
+          "name": "L01 - Health LCM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/health",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "health"
+              ]
+            },
+            "description": "L01 | LcmController | Health LCM\nĐiều kiện: local."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const path = pm.request.url.toString();",
+                  "if (path.endsWith('/v1/health')) {",
+                  "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+                  "} else {",
+                  "  let body;",
+                  "  try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "  pm.test('MEP proxy returns successful JSON', function () {",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body.retCode).to.eql(0);",
+                  "  });",
+                  "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+                  "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+                  "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L02 - Proxy danh sách service MEP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/mep/services",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "mep",
+                "services"
+              ]
+            },
+            "description": "L02 | MepController | Proxy danh sách service MEP\nĐiều kiện: local."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const path = pm.request.url.toString();",
+                  "if (path.endsWith('/v1/health')) {",
+                  "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+                  "} else {",
+                  "  let body;",
+                  "  try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "  pm.test('MEP proxy returns successful JSON', function () {",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body.retCode).to.eql(0);",
+                  "  });",
+                  "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+                  "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+                  "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L03 - Proxy thống kê Kong MEP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/mep/kong_log",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "mep",
+                "kong_log"
+              ]
+            },
+            "description": "L03 | MepController | Proxy thống kê Kong MEP\nĐiều kiện: local.\nHiện runtime local có thể trả HTTP 200 kèm body lỗi; test retCode sẽ báo FAIL."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const path = pm.request.url.toString();",
+                  "if (path.endsWith('/v1/health')) {",
+                  "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+                  "} else {",
+                  "  let body;",
+                  "  try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "  pm.test('MEP proxy returns successful JSON', function () {",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body.retCode).to.eql(0);",
+                  "  });",
+                  "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+                  "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+                  "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L04 - Proxy thống kê subscription MEP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/mep/subscribe_statistic",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "mep",
+                "subscribe_statistic"
+              ]
+            },
+            "description": "L04 | MepController | Proxy thống kê subscription MEP\nĐiều kiện: local."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const path = pm.request.url.toString();",
+                  "if (path.endsWith('/v1/health')) {",
+                  "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+                  "} else {",
+                  "  let body;",
+                  "  try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "  pm.test('MEP proxy returns successful JSON', function () {",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body.retCode).to.eql(0);",
+                  "  });",
+                  "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+                  "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+                  "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L05 - Trạng thái package trên host",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/hosts/{{hostIp}}/packages/{{packageId}}/status",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "hosts",
+                "{{hostIp}}",
+                "packages",
+                "{{packageId}}",
+                "status"
+              ]
+            },
+            "description": "L05 | LcmController | Trạng thái package trên host\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L06 - Login LCM bằng credential được tạo trong DB",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "name",
+                "value": "{{lcmName}}"
+              },
+              {
+                "key": "key",
+                "value": "{{lcmKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v1/login",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "login"
+              ]
+            },
+            "description": "L06 | LcmController | Login LCM bằng credential được tạo trong DB\nĐiều kiện: MECM.\nHandler đọc legacy credential từ HTTP headers name/key, khác MECM JWT.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "name": "L07 - Đổi key LCM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "name",
+                "value": "{{lcmName}}"
+              },
+              {
+                "key": "key",
+                "value": "{{lcmKey}}"
+              },
+              {
+                "key": "newkey",
+                "value": "{{lcmNewKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v1/password",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "password"
+              ]
+            },
+            "description": "L07 | LcmController | Đổi key LCM\nĐiều kiện: MECM, ghi.\nHandler đọc HTTP headers name/key/newkey. Đổi key thật trong DB; chỉ chạy khi có credential và chủ ý thay đổi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "name": "L08 - Thêm MEC host",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts"
+              ]
+            },
+            "description": "L08 | MecHostController | Thêm MEC host\nĐiều kiện: MECM, ghi.\nMẫu host K8s theo k8s-infra-guide. hostIp phải là IP thật từ minikube ip.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechostIp\": \"{{hostIp}}\",\n  \"mechostName\": \"minikube\",\n  \"zipCode\": \"100000\",\n  \"city\": \"Hanoi\",\n  \"address\": \"local-lab\",\n  \"affinity\": \"local\",\n  \"coordinates\": \"\",\n  \"vim\": \"k8s\",\n  \"origin\": \"MEPM\",\n  \"hwcapabilities\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L09 - Sửa MEC host",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts"
+              ]
+            },
+            "description": "L09 | MecHostController | Sửa MEC host\nĐiều kiện: MECM, ghi.\nPUT dùng cùng schema MecHostInfo; chỉnh giá trị theo host đã tạo.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechostIp\": \"{{hostIp}}\",\n  \"mechostName\": \"minikube\",\n  \"zipCode\": \"100000\",\n  \"city\": \"Hanoi\",\n  \"address\": \"local-lab\",\n  \"affinity\": \"local\",\n  \"coordinates\": \"\",\n  \"vim\": \"k8s\",\n  \"origin\": \"MEPM\",\n  \"hwcapabilities\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L10 - Danh sách host tenant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts"
+              ]
+            },
+            "description": "L10 | MecHostController | Danh sách host tenant\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L11 - Danh sách host admin dùng chung (patch local)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/hosts",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "hosts"
+              ]
+            },
+            "description": "L11 | MecHostController | Danh sách host admin dùng chung (patch local)\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L12 - Xóa host",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}"
+              ]
+            },
+            "description": "L12 | MecHostController | Xóa host\nĐiều kiện: MECM, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L13 - Danh sách instance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/app_instances",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances"
+              ]
+            },
+            "description": "L13 | MecHostController | Danh sách instance\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L14 - Terminate nhiều instance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v1/tenants/{{tenantId}}/app_instances/batchTerminate",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "batchTerminate"
+              ]
+            },
+            "description": "L14 | MecHostController | Terminate nhiều instance\nĐiều kiện: MECM, hạ tầng, ghi.\nappInstances là chuỗi UUID ngăn bởi dấu phẩy; terminate thật.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstances\": \"{{appInstanceId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "name": "L15 - Đồng bộ host cập nhật",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/hosts/sync_updated",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "hosts",
+                "sync_updated"
+              ]
+            },
+            "description": "L15 | MecHostController | Đồng bộ host cập nhật\nĐiều kiện: MECM.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": []
+        },
+        {
+          "name": "L16 - Đồng bộ host xóa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v1/hosts/sync_deleted",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v1",
+                "hosts",
+                "sync_deleted"
+              ]
+            },
+            "description": "L16 | MecHostController | Đồng bộ host xóa\nĐiều kiện: MECM.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "LCM Controller: package, instance, capability (L17-L35)",
+      "item": [
+        {
+          "name": "L17 - Upload cấu hình package",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/configuration",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "configuration"
+              ]
+            },
+            "description": "L17 | LcmControllerV2 | Upload cấu hình package\nĐiều kiện: MECM, ghi, multipart/file theo API.\nChọn file kubeconfig không có đuôi tại k8s-infra-guide/.local/kubeconfig. Để Postman tự đặt multipart Content-Type.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "hostIp",
+                  "type": "text",
+                  "value": "{{hostIp}}"
+                },
+                {
+                  "key": "configFile",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L18 - Xóa cấu hình package",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/configuration?hostIp={{hostIp}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "configuration"
+              ],
+              "query": [
+                {
+                  "key": "hostIp",
+                  "value": "{{hostIp}}"
+                }
+              ]
+            },
+            "description": "L18 | LcmControllerV2 | Xóa cấu hình package\nĐiều kiện: MECM, ghi.\nQuery hostIp vì handler đọc c.GetString(\"hostIp\"). Xóa cấu hình thật.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L19 - Upload CSAR/ZIP package",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages"
+              ]
+            },
+            "description": "L19 | LcmControllerV2 | Upload CSAR/ZIP package\nĐiều kiện: MECM, ghi, multipart/file.\nChọn CSAR thật cho field package. origin=MEPM; appId/packageId là form field tùy chọn, để disabled để server tự sinh. Response data.packageId được lưu.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "package",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "origin",
+                  "type": "text",
+                  "value": "MEPM"
+                },
+                {
+                  "key": "appId",
+                  "type": "text",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "packageId",
+                  "type": "text",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Tùy chọn cho request tạo/query thật. Không ghi đè biến bằng giá trị rỗng.",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "const data = body && (body.data || body);",
+                  "if (data && typeof data === \"object\") {",
+                  "  for (const [field, variable] of [",
+                  "    [\"packageId\", \"packageId\"],",
+                  "    [\"appInstanceId\", \"appInstanceId\"],",
+                  "    [\"hostIp\", \"hostIp\"]",
+                  "  ]) {",
+                  "    if (typeof data[field] === \"string\" && data[field]) {",
+                  "      pm.environment.set(variable, data[field]);",
+                  "    }",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L20 - Tạo instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/instantiate",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "{{appInstanceId}}",
+                "instantiate"
+              ]
+            },
+            "description": "L20 | LcmControllerV2 | Tạo instance\nĐiều kiện: MECM, hạ tầng, ghi.\nCần CSAR đã distribute và host K8s thật. Tạo appInstanceId UUID mới trước khi gửi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hostIp\": \"{{hostIp}}\",\n  \"packageId\": \"{{packageId}}\",\n  \"appName\": \"{{appName}}\",\n  \"origin\": \"MEPM\",\n  \"parameters\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L21 - Dừng instance",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/terminate",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "{{appInstanceId}}",
+                "terminate"
+              ]
+            },
+            "description": "L21 | LcmControllerV2 | Dừng instance\nĐiều kiện: MECM, hạ tầng, ghi.\nTerminate workload AppLCM thật; chỉ chạy sau L20.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L22 - Query instance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/{{appInstanceId}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "{{appInstanceId}}"
+              ]
+            },
+            "description": "L22 | LcmControllerV2 | Query instance\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L23 - KPI host từ Prometheus",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/hosts/{{hostIp}}/kpi",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "kpi"
+              ]
+            },
+            "description": "L23 | LcmControllerV2 | KPI host từ Prometheus\nĐiều kiện: MECM, Prometheus."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L24 - Capability MEP trên host",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/hosts/{{hostIp}}/mep_capabilities",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "mep_capabilities"
+              ]
+            },
+            "description": "L24 | LcmControllerV2 | Capability MEP trên host\nĐiều kiện: MECM, MEP/host."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L25 - Một capability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/hosts/{{hostIp}}/mep_capabilities/{{capabilityId}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "mep_capabilities",
+                "{{capabilityId}}"
+              ]
+            },
+            "description": "L25 | LcmControllerV2 | Một capability\nĐiều kiện: MECM, MEP/host."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L26 - Workload events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/workload/events",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "{{appInstanceId}}",
+                "workload",
+                "events"
+              ]
+            },
+            "description": "L26 | LcmControllerV2 | Workload events\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L27 - Sync instance cập nhật",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/sync_updated",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "sync_updated"
+              ]
+            },
+            "description": "L27 | LcmControllerV2 | Sync instance cập nhật\nĐiều kiện: MECM.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L28 - Sync instance xóa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/app_instances/sync_deleted",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "app_instances",
+                "sync_deleted"
+              ]
+            },
+            "description": "L28 | LcmControllerV2 | Sync instance xóa\nĐiều kiện: MECM.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L29 - Xóa package",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/{{packageId}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "{{packageId}}"
+              ]
+            },
+            "description": "L29 | LcmControllerV2 | Xóa package\nĐiều kiện: MECM, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L30 - Xóa package khỏi host",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/{{packageId}}/hosts/{{hostIp}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "{{packageId}}",
+                "hosts",
+                "{{hostIp}}"
+              ]
+            },
+            "description": "L30 | LcmControllerV2 | Xóa package khỏi host\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L31 - Phân phối package",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/{{packageId}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "{{packageId}}"
+              ]
+            },
+            "description": "L31 | LcmControllerV2 | Phân phối package\nĐiều kiện: MECM, hạ tầng, ghi.\nPhân phối package tới host thật. Body hostIp là mảng theo DistributeRequest.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hostIp\": [\n    \"{{hostIp}}\"\n  ],\n  \"origin\": \"MEPM\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L32 - Trạng thái phân phối package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/{{packageId}}",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "{{packageId}}"
+              ]
+            },
+            "description": "L32 | LcmControllerV2 | Trạng thái phân phối package\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L33 - Danh sách/trạng thái package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages"
+              ]
+            },
+            "description": "L33 | LcmControllerV2 | Danh sách/trạng thái package\nĐiều kiện: MECM."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L34 - Sync package cập nhật",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/sync_updated",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "sync_updated"
+              ]
+            },
+            "description": "L34 | LcmControllerV2 | Sync package cập nhật\nĐiều kiện: MECM.\nĐồng bộ package chỉ trả bản ghi Origin=MEPM chưa sync; có side effect.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L35 - Sync package xóa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{lcmBase}}/v2/tenants/{{tenantId}}/packages/sync_deleted",
+              "host": [
+                "{{lcmBase}}"
+              ],
+              "path": [
+                "v2",
+                "tenants",
+                "{{tenantId}}",
+                "packages",
+                "sync_deleted"
+              ]
+            },
+            "description": "L35 | LcmControllerV2 | Sync package xóa\nĐiều kiện: MECM.\nTrả stale package rồi tiêu thụ marker; có side effect.\nChú ý: GET này có side effect lên trạng thái đồng bộ."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rescontroller: OpenStack/Kubernetes resources (R01-R25)",
+      "item": [
+        {
+          "name": "R01 - Health Resource",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/health",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "health"
+              ]
+            },
+            "description": "R01 | FlavorController | Health Resource\nĐiều kiện: local."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "const path = pm.request.url.toString();",
+                  "if (path.endsWith('/v1/health')) {",
+                  "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+                  "} else {",
+                  "  let body;",
+                  "  try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "  pm.test('MEP proxy returns successful JSON', function () {",
+                  "    pm.expect(body).to.be.an('object');",
+                  "    pm.expect(body.retCode).to.eql(0);",
+                  "  });",
+                  "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+                  "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+                  "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R02 - Tạo flavor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "flavors"
+              ]
+            },
+            "description": "R02 | FlavorController | Tạo flavor\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{flavorName}}\",\n  \"vcpus\": 1,\n  \"ram\": 1024,\n  \"disk\": 10,\n  \"swap\": 0,\n  \"extraSpecs\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R03 - Liệt kê flavor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "flavors"
+              ]
+            },
+            "description": "R03 | FlavorController | Liệt kê flavor\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R04 - Đọc flavor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors/{{flavorId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "flavors",
+                "{{flavorId}}"
+              ]
+            },
+            "description": "R04 | FlavorController | Đọc flavor\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R05 - Xóa flavor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors/{{flavorId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "flavors",
+                "{{flavorId}}"
+              ]
+            },
+            "description": "R05 | FlavorController | Xóa flavor\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R06 - Tạo network",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/networks",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "networks"
+              ]
+            },
+            "description": "R06 | NetworkController | Tạo network\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{networkName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R07 - Liệt kê network",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/networks",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "networks"
+              ]
+            },
+            "description": "R07 | NetworkController | Liệt kê network\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R08 - Đọc network",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/networks/{{networkId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "networks",
+                "{{networkId}}"
+              ]
+            },
+            "description": "R08 | NetworkController | Đọc network\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R09 - Xóa network",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/networks/{{networkId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "networks",
+                "{{networkId}}"
+              ]
+            },
+            "description": "R09 | NetworkController | Xóa network\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R10 - Tạo security group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups"
+              ]
+            },
+            "description": "R10 | SecurityGroupController | Tạo security group\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{securityGroupName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R11 - Liệt kê security group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups"
+              ]
+            },
+            "description": "R11 | SecurityGroupController | Liệt kê security group\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R12 - Đọc security group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups",
+                "{{securityGroupId}}"
+              ]
+            },
+            "description": "R12 | SecurityGroupController | Đọc security group\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R13 - Xóa security group",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups",
+                "{{securityGroupId}}"
+              ]
+            },
+            "description": "R13 | SecurityGroupController | Xóa security group\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R14 - Tạo security group rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}/securityGroupRules",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups",
+                "{{securityGroupId}}",
+                "securityGroupRules"
+              ]
+            },
+            "description": "R14 | SecurityGroupController | Tạo security group rule\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"securityGroupId\": \"{{securityGroupId}}\",\n  \"direction\": \"ingress\",\n  \"protocol\": \"tcp\",\n  \"ethertype\": \"IPv4\",\n  \"port_range_min\": 8080,\n  \"port_range_max\": 8080,\n  \"remoteIpPrefix\": \"0.0.0.0/0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R15 - Xóa security group rule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}/securityGroupRules/{{securityGroupRuleId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "securityGroups",
+                "{{securityGroupId}}",
+                "securityGroupRules",
+                "{{securityGroupRuleId}}"
+              ]
+            },
+            "description": "R15 | SecurityGroupController | Xóa security group rule\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R16 - Tạo image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/images",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "images"
+              ]
+            },
+            "description": "R16 | VmImageController | Tạo image\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{imageName}}\",\n  \"containerFormat\": \"bare\",\n  \"diskFormat\": \"qcow2\",\n  \"minRam\": 0,\n  \"minDisk\": 0,\n  \"properties\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R17 - Liệt kê image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/images",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "images"
+              ]
+            },
+            "description": "R17 | VmImageController | Liệt kê image\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R18 - Đọc image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "images",
+                "{{imageId}}"
+              ]
+            },
+            "description": "R18 | VmImageController | Đọc image\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R19 - Import image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "images",
+                "{{imageId}}"
+              ]
+            },
+            "description": "R19 | VmImageController | Import image\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imageId\": \"{{imageId}}\",\n  \"resourceUri\": \"{{imageResourceUri}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R20 - Xóa image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "images",
+                "{{imageId}}"
+              ]
+            },
+            "description": "R20 | VmImageController | Xóa image\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R21 - Tạo VM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/servers",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "servers"
+              ]
+            },
+            "description": "R21 | VmController | Tạo VM\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{serverName}}\",\n  \"flavor\": \"{{flavorId}}\",\n  \"imageRef\": \"{{imageId}}\",\n  \"securityGroups\": [],\n  \"netWorks\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R22 - Liệt kê VM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/servers",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "servers"
+              ]
+            },
+            "description": "R22 | VmController | Liệt kê VM\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R23 - Đọc VM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "servers",
+                "{{serverId}}"
+              ]
+            },
+            "description": "R23 | VmController | Đọc VM\nĐiều kiện: MECM, hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R24 - Thao tác VM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "servers",
+                "{{serverId}}"
+              ]
+            },
+            "description": "R24 | VmController | Thao tác VM\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"{{serverAction}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "R25 - Xóa VM",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{resourceBase}}/v1/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+              "host": [
+                "{{resourceBase}}"
+              ],
+              "path": [
+                "v1",
+                "tenants",
+                "{{tenantId}}",
+                "hosts",
+                "{{hostIp}}",
+                "servers",
+                "{{serverId}}"
+              ]
+            },
+            "description": "R25 | VmController | Xóa VM\nĐiều kiện: MECM, hạ tầng, ghi.\nChú ý: request có thể thay đổi dữ liệu/hạ tầng."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"mecmToken\");",
+                  "if (!token || !String(token).trim()) {",
+                  "  throw new Error(\"Thiếu mecmToken: cần token MECM đúng tenant/role; token MEP Agent không dùng được.\");",
+                  "}",
+                  "pm.request.headers.upsert({ key: \"access_token\", value: String(token).trim() });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

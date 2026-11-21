@@ -1,0 +1,8 @@
+.git
+inventory/target
+mecm-north/target
+inventory-local/.env
+inventory-local/*.md
+inventory-local/postman
+inventory-local/*.py
+inventory-local/compose.yaml

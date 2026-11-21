@@ -1,0 +1,10 @@
+**
+!mepserver/**
+!mepauth/**
+!dns-server/**
+!healthcheck/**
+!healthcheck-m/**
+!kong-plugin/**
+!mep-local/entrypoint.py
+!mep-local/chrony.conf
+!mep-local/patches/**

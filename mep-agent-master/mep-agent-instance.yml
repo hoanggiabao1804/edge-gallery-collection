@@ -1,0 +1,14 @@
+serviceInfoPosts:
+  - serName: mec-hello-app
+    version: "1.0.0"
+    state: ACTIVE
+    serializer: JSON
+    livenessInterval: 0
+    transportInfo:
+      type: REST_HTTP
+      protocol: http
+      version: "1.1"
+      endpoint:
+        addresses:
+          - host: mec-hello-app
+            port: 8080

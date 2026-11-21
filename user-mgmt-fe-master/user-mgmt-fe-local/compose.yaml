@@ -1,0 +1,25 @@
+name: user-mgmt-fe-local
+
+services:
+  user-mgmt-fe:
+    build:
+      context: ..
+      dockerfile: user-mgmt-fe-local/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:14-bullseye}
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    ports:
+      - '127.0.0.1:${USER_MGMT_FE_PORT:-38068}:8080'
+    networks: [user-mgmt]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/healthz']
+      interval: 10s
+      timeout: 4s
+      retries: 10
+
+networks:
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt

@@ -1,0 +1,7 @@
+**/test/**
+**/tests/**
+**/.git/**
+**/*.zip
+**/*.csar
+applcm-local/secrets/**
+applcm-local/.env

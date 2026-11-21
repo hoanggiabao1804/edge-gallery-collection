@@ -1,0 +1,13 @@
+FROM python:3.8-slim-bullseye
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 BASE_DIR=/usr/app
+WORKDIR /usr/app
+COPY osplugin/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir 'pip<24' 'setuptools<70' wheel 'Cython<3' \
+    && pip install --no-cache-dir -r /tmp/requirements.txt
+COPY osplugin/ /usr/app/
+RUN cp config-pro.ini config.ini \
+    && mkdir -p /usr/app/log /usr/app/package /usr/app/ssl \
+    && chown -R 166:166 /usr/app
+USER 166:166
+EXPOSE 8234
+CMD ["python", "main.py"]

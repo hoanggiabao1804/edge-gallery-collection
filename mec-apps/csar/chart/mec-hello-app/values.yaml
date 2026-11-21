@@ -1,0 +1,16 @@
+replicaCount: 1
+image:
+  repository: mec-hello-app
+  tag: local
+  pullPolicy: Never
+service:
+  type: NodePort
+  port: 8080
+  nodePort: 30081
+appconfig:
+  appnamespace: default
+  aksk:
+    appInsId: ""
+    accesskey: ""
+    secretkey: ""
+    secretname: ""

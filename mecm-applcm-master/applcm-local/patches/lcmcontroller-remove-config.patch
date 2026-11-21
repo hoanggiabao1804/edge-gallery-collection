@@ -1,0 +1,11 @@
+--- a/pkg/pluginAdapter/adapter.go
++++ b/pkg/pluginAdapter/adapter.go
+@@ -126,7 +126,7 @@
+ 	ctx, cancel := context.WithTimeout(context.Background(), util.Timeout*time.Second)
+ 	defer cancel()
+ 
+-	status, err := c.client.RemoveConfig(ctx, host, tenantId, accessToken)
++	status, err := c.client.RemoveConfig(ctx, tenantId, host, accessToken)
+ 	if err != nil {
+ 		log.Error("failed to remove configuration")
+ 		return util.Failure, err

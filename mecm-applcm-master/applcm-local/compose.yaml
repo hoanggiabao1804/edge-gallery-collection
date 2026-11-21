@@ -1,0 +1,147 @@
+name: applcm-local
+
+x-go-service: &go-service
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:12.3}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: applcm
+      POSTGRES_PASSWORD: ${APPLCM_DB_PASSWORD:?Run prepare.py first}
+      POSTGRES_DB: applcm
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-dbs.sh:/docker-entrypoint-initdb.d/01-applcm.sh:ro
+    networks: [applcm]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U applcm -d applcm']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  lcmcontroller:
+    <<: *go-service
+    build:
+      context: ..
+      dockerfile: applcm-local/Dockerfile.go
+      args: {MODULE: lcmcontroller, GO_IMAGE: '${GO_IMAGE:-golang:1.14.2}', ALPINE_IMAGE: '${ALPINE_IMAGE:-alpine:3.20}'}
+    environment:
+      APPLCM_MODULE: lcmcontroller
+      LCM_CNTLR_USER: applcm
+      LCM_CNTLR_DB_PASSWORD: ${APPLCM_DB_PASSWORD}
+      LCM_CNTLR_DB: lcmcontrollerdb
+      LCM_CNTLR_DB_HOST: postgres
+      LCM_CNTLR_DB_PORT: '5432'
+      MEP_SERVER: mep-mm5.mep
+      MEP_PORT: '80'
+      API_GW_ADDR: mep-api-gw.mep
+      API_GW_PORT: '8000'
+      K8S_PLUGIN: k8splugin
+      K8S_PLUGIN_PORT: '8095'
+      OS_PLUGIN: osplugin
+      OS_PLUGIN_PORT: '8234'
+      PROMETHEUS_SERVER_NAME: prometheus
+      PROMETHEUS_PORT: '9090'
+    volumes:
+      - ../../mep-master/mep-local/secrets/gateway.crt:/usr/app/ssl/ca.crt:ro
+      - lcm-packages:/usr/app/packages
+    ports: ['127.0.0.1:${LCM_PORT:-38094}:8094']
+    networks: [applcm, mep]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, -, 'http://127.0.0.1:8094/lcmcontroller/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  k8splugin:
+    <<: *go-service
+    build:
+      context: ..
+      dockerfile: applcm-local/Dockerfile.go
+      args: {MODULE: k8splugin, GO_IMAGE: '${GO_IMAGE:-golang:1.14.2}', ALPINE_IMAGE: '${ALPINE_IMAGE:-alpine:3.20}'}
+    environment:
+      APPLCM_MODULE: k8splugin
+      K8S_PLUGIN_USER: applcm
+      K8S_PLUGIN_DB_PASSWORD: ${APPLCM_DB_PASSWORD}
+      K8S_PLUGIN_DB: k8splugindb
+      K8S_PLUGIN_DB_HOST: postgres
+      K8S_PLUGIN_DB_PORT: '5432'
+      RELEASE_NAMESPACE: default
+    volumes:
+      - k8s-artifacts:/usr/app/artifacts
+    networks: [applcm]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python3, -c, "import socket; socket.create_connection(('127.0.0.1',8095),2).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+  rescontroller:
+    <<: *go-service
+    build:
+      context: ..
+      dockerfile: applcm-local/Dockerfile.go
+      args: {MODULE: rescontroller, GO_IMAGE: '${GO_IMAGE:-golang:1.14.2}', ALPINE_IMAGE: '${ALPINE_IMAGE:-alpine:3.20}'}
+    environment:
+      APPLCM_MODULE: rescontroller
+      LCM_CNTLR_USER: applcm
+      LCM_CNTLR_DB_PASSWORD: ${APPLCM_DB_PASSWORD}
+      LCM_CNTLR_DB: rescontrollerdb
+      LCM_CNTLR_DB_HOST: postgres
+      LCM_CNTLR_DB_PORT: '5432'
+      K8S_PLUGIN: k8splugin
+      K8S_PLUGIN_PORT: '8095'
+      OS_PLUGIN: osplugin
+      OS_PLUGIN_PORT: '8234'
+    ports: ['127.0.0.1:${RESOURCE_PORT:-38098}:8098']
+    networks: [applcm]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, -, 'http://127.0.0.1:8098/rescontroller/v1/health']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  osplugin:
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: applcm-local/Dockerfile.osplugin
+    environment:
+      BASE_DIR: /usr/app
+      ENABLE_SSL: 'false'
+      LISTEN_IP: 0.0.0.0
+      DB_USER: applcm
+      DB_PASSWORD: ${APPLCM_DB_PASSWORD}
+      DB_NAME: osplugindb
+      DB_HOST: postgres
+      DB_PORT: '5432'
+    networks: [applcm]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8234),2).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+networks:
+  applcm: {}
+  mep:
+    external: true
+    name: mep-local_mep
+
+volumes:
+  postgres-data: {}
+  lcm-packages: {}
+  k8s-artifacts: {}

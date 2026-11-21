@@ -1,0 +1,54 @@
+# Bài thử Kubernetes độc lập với AppLCM: KHÔNG chứng minh L20 instantiate hoạt động.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-infra-test
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mec-hello-smoke
+  namespace: k8s-infra-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mec-hello-smoke
+  template:
+    metadata:
+      labels:
+        app: mec-hello-smoke
+    spec:
+      containers:
+        - name: hello
+          image: mec-hello-app:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mec-hello-smoke
+  namespace: k8s-infra-test
+spec:
+  selector:
+    app: mec-hello-smoke
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+

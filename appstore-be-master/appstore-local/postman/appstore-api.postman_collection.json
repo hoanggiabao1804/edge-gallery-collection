@@ -1,0 +1,2489 @@
+{
+  "info": {
+    "name": "AppStore BE local - complete source routes",
+    "description": "Source-derived routes. POST/PUT/PATCH bodies are templates and must be filled from request DTO/contract before execution. Review destructive requests before sending.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "AppController",
+      "item": [
+        {
+          "name": "AS01 - List AppStore applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps?name={{name}}&provider={{provider}}&type={{type}}&affinity={{affinity}}&userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppController.queryAppsByCond. Body/params cần đối chiếu DTO trước khi gửi. Query: name, provider, type, affinity, userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS02 - Create AppStore application",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppController.appRegistering. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                },
+                {
+                  "key": "icon",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                },
+                {
+                  "key": "demoVideo",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{type}}",
+                  "disabled": false
+                },
+                {
+                  "key": "showType",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{showType}}",
+                  "disabled": true
+                },
+                {
+                  "key": "affinity",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{affinity}}",
+                  "disabled": false
+                },
+                {
+                  "key": "industry",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{industry}}",
+                  "disabled": false
+                },
+                {
+                  "key": "testTaskId",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{testTaskId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "experienceAble",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{experienceAble}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) return;",
+                  "const data = pm.response.json();",
+                  "if (data.appId) pm.environment.set('appId', data.appId);",
+                  "if (data.packageId) pm.environment.set('packageId', data.packageId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS03 - Merge uploaded application chunks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/merge?fileName={{fileName}}&guid={{guid}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppController.merge. Body/params cần đối chiếu DTO trước khi gửi. Query: fileName, guid."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS04 - Upload application archive chunk",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/upload",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần file/kho package phù hợp. Source: AppController.uploadImage. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS05 - Register VM application",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/vm-register?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppController.appRegister. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "fileAddress",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{fileAddress}}",
+                  "disabled": false
+                },
+                {
+                  "key": "icon",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                },
+                {
+                  "key": "demoVideo",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{type}}",
+                  "disabled": false
+                },
+                {
+                  "key": "showType",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{showType}}",
+                  "disabled": false
+                },
+                {
+                  "key": "affinity",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{affinity}}",
+                  "disabled": false
+                },
+                {
+                  "key": "industry",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{industry}}",
+                  "disabled": false
+                },
+                {
+                  "key": "testTaskId",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{testTaskId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "experienceAble",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{experienceAble}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) return;",
+                  "const data = pm.response.json();",
+                  "if (data.appId) pm.environment.set('appId', data.appId);",
+                  "if (data.packageId) pm.environment.set('packageId', data.packageId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS06 - Delete AppStore application",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppController.deleteAppById. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS07 - Get AppStore application details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppController.queryAppById. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS08 - Download application icon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/icon",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). Cần file/kho package phù hợp. Source: AppController.downloadIcon. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS09 - List packages of application",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages?userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppController.queryPackageListByAppId. Body/params cần đối chiếu DTO trước khi gửi. Query: userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AppStoreController",
+      "item": [
+        {
+          "name": "AS10 - List connected AppStores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/appstores",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreController.queryAppStores. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS11 - Register connected AppStore",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/appstores",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreController.addAppStore. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "appStoreName",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appStoreName}}",
+                  "disabled": false
+                },
+                {
+                  "key": "appStoreVersion",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appStoreVersion}}",
+                  "disabled": false
+                },
+                {
+                  "key": "company",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{company}}",
+                  "disabled": false
+                },
+                {
+                  "key": "url",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{url}}",
+                  "disabled": false
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{schema}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appPushIntf",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appPushIntf}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appdTransId",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appdTransId}}",
+                  "disabled": false
+                },
+                {
+                  "key": "description",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{description}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS12 - Delete connected AppStore",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/appstores/{{appStoreId}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreController.deleteAppStore. Body/params cần đối chiếu DTO trước khi gửi. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS13 - Get connected AppStore details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/appstores/{{appStoreId}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreController.queryAppStore. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS14 - Update connected AppStore",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/appstores/{{appStoreId}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreController.editAppStore. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "appStoreName",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appStoreName}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appStoreVersion",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appStoreVersion}}",
+                  "disabled": true
+                },
+                {
+                  "key": "company",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{company}}",
+                  "disabled": true
+                },
+                {
+                  "key": "url",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{url}}",
+                  "disabled": true
+                },
+                {
+                  "key": "schema",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{schema}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appPushIntf",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appPushIntf}}",
+                  "disabled": true
+                },
+                {
+                  "key": "appdTransId",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{appdTransId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "description",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{description}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AppStoreV2Controller",
+      "item": [
+        {
+          "name": "AS15 - Search connected AppStores with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/appstores?appStoreName={{appStoreName}}&limit={{limit}}&offset={{offset}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppStoreV2Controller.queryAppStores. Body/params cần đối chiếu DTO trước khi gửi. Query: appStoreName, limit, offset."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AppToolCheckController",
+      "item": [
+        {
+          "name": "AS16 - Check package conversion tool",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/tool/check",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppToolCheckController.appPkgTransToolCheck. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AppV2Controller",
+      "item": [
+        {
+          "name": "AS17 - Create application via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppV2Controller.appRegisteringV2. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                },
+                {
+                  "key": "icon",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                },
+                {
+                  "key": "demoVideo",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{type}}",
+                  "disabled": false
+                },
+                {
+                  "key": "showType",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{showType}}",
+                  "disabled": true
+                },
+                {
+                  "key": "affinity",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{affinity}}",
+                  "disabled": false
+                },
+                {
+                  "key": "industry",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{industry}}",
+                  "disabled": false
+                },
+                {
+                  "key": "testTaskId",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{testTaskId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "experienceAble",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{experienceAble}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code < 200 || pm.response.code >= 300) return;",
+                  "const data = pm.response.json();",
+                  "if (data.appId) pm.environment.set('appId', data.appId);",
+                  "if (data.packageId) pm.environment.set('packageId', data.packageId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS18 - Query applications via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/action/query",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppV2Controller.queryAppsByCondV2. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS19 - Set featured applications",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/hotapps",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: AppV2Controller.setHotApps. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS20 - Get application details via v2 API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/{{appId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppV2Controller.queryAppByIdV2. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS21 - List application packages via v2 API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/{{appId}}/packages?limit={{limit}}&offset={{offset}}&userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: AppV2Controller.queryPackageListByAppId. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset, userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommentController",
+      "item": [
+        {
+          "name": "AS22 - List application comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/comments",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_GUEST') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: CommentController.getComments. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS23 - Add application comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/comments?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: CommentController.addComments. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CommentV2Controller",
+      "item": [
+        {
+          "name": "AS24 - List application comments with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/{{appId}}/comments?limit={{limit}}&offset={{offset}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_GUEST') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: CommentV2Controller.getCommentsV2. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HealthCheck",
+      "item": [
+        {
+          "name": "AS25 - Check AppStore BE health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/health",
+            "description": "không @PreAuthorize. Local health, không token. Source: HealthCheck.healthCheck. Body/params cần đối chiếu DTO trước khi gửi."
+          }
+        }
+      ]
+    },
+    {
+      "name": "MecmWrapperController",
+      "item": [
+        {
+          "name": "AS26 - List MEC hosts for application package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/mechosts?appId={{appId}}&packageId={{packageId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: MecmWrapperController.queryMecmHosts. Body/params cần đối chiếu DTO trước khi gửi. Query: appId (optional), packageId (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MessageController",
+      "item": [
+        {
+          "name": "AS27 - List AppStore messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages?messageType={{messageType}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: MessageController.getAllMessages. Body/params cần đối chiếu DTO trước khi gửi. Query: messageType."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS28 - Create AppStore message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages",
+            "description": "không @PreAuthorize. Public callback, xem body contract. Source: MessageController.addMessage. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "AS29 - Delete AppStore message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages/{{messageId}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: MessageController.deleteMessage. Body/params cần đối chiếu DTO trước khi gửi. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS30 - Get AppStore message details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages/{{messageId}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: MessageController.getMessage. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS31 - Download AppStore message attachment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages/{{messageId}}/action/download",
+            "description": "hasRole('APPSTORE_ADMIN'). Cần file/kho package phù hợp. Source: MessageController.download. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS32 - Mark AppStore message as read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/messages/{{messageId}}/action/readed",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: MessageController.updateReaded. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MessageV2Controller",
+      "item": [
+        {
+          "name": "AS33 - Create AppStore message via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/messages",
+            "description": "không @PreAuthorize. DB/JWT. Source: MessageV2Controller.addMessageV2. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS34 - Query AppStore messages via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/messages/action/query",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: MessageV2Controller.getAllMessages. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OrderController",
+      "item": [
+        {
+          "name": "AS35 - Create application order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/orders",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: OrderController.createOrder. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS36 - List application orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/orders/list",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: OrderController.queryOrders. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS37 - Activate application order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/orders/{{orderId}}/activation",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: OrderController.activateOrder. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS38 - Deactivate application order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/orders/{{orderId}}/deactivation",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: OrderController.deactivateOrder. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PackageController",
+      "item": [
+        {
+          "name": "AS39 - Update application package",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/package/{{packageId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageController.modifyAppAttr. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "industry",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{industry}}",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{type}}",
+                  "disabled": true
+                },
+                {
+                  "key": "icon",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "doc",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": true
+                },
+                {
+                  "key": "affinity",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{affinity}}",
+                  "disabled": true
+                },
+                {
+                  "key": "shortDesc",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{shortDesc}}",
+                  "disabled": true
+                },
+                {
+                  "key": "showType",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{showType}}",
+                  "disabled": true
+                },
+                {
+                  "key": "experienceAble",
+                  "type": "text",
+                  "src": null,
+                  "value": "{{experienceAble}}",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS40 - Delete application package",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageController.deletePackage. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS41 - Get application package details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageController.getPackageById. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS42 - Download application package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/action/download?isDownloadImage={{isDownloadImage}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần file/kho package phù hợp. Source: PackageController.downloadPackage. Body/params cần đối chiếu DTO trước khi gửi. Query: isDownloadImage (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS43 - Publish application package",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/action/publish",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PackageController.publishPackage. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS44 - Submit application package for testing",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/action/test",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PackageController.testPackage. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS45 - Unpublish application package",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/action/unpublish?userId={{userId}}&userName={{userName}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageController.unpublishPackage. Body/params cần đối chiếu DTO trước khi gửi. Query: userId, userName."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS46 - Upload application package file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/files",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần file/kho package phù hợp. Source: PackageController.getCsarFileByName. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS47 - Download application package icon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/icon",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). Cần file/kho package phù hợp. Source: PackageController.downloadIcon. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS48 - Sync application package with MEAO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/apps/{{appId}}/packages/{{packageId}}/meao/{{meaoId}}/action/sync",
+            "description": "hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PackageController.syncPackage. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS49 - List application packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages?userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageController.getPackageByUserId. Body/params cần đối chiếu DTO trước khi gửi. Query: userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PackageV2Controller",
+      "item": [
+        {
+          "name": "AS50 - Get package details via v2 API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/{{appId}}/packages/{{packageId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageV2Controller.getPackageById. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS51 - Publish package via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/apps/{{appId}}/packages/{{packageId}}/action/publish",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PackageV2Controller.publishPackage. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS52 - List packages with time filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/packages?limit={{limit}}&offset={{offset}}&startTime={{startTime}}&endTime={{endTime}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). DB/JWT. Source: PackageV2Controller.getPackages. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset, startTime (optional), endTime (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS53 - Query packages via v2 API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v2/packages/action/query",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageV2Controller.getPackageByUserIdV2. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS54 - List pullable packages with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/packages/pullable?limit={{limit}}&offset={{offset}}&appName={{appName}}&sortType={{sortType}}&sortItem={{sortItem}}",
+            "description": "không @PreAuthorize. DB/JWT. Source: PackageV2Controller.queryAllPullablePackages. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset, appName, sortType, sortItem."
+          }
+        },
+        {
+          "name": "AS55 - List pushable packages with pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/packages/pushable?limit={{limit}}&offset={{offset}}&appName={{appName}}&sortType={{sortType}}&sortItem={{sortItem}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageV2Controller.queryAllPushablePackagesV2. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset, appName, sortType, sortItem."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS56 - List pullable packages from platform",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v2/packages/{{platformId}}/pullable?limit={{limit}}&offset={{offset}}&appName={{appName}}&sortType={{sortType}}&sortItem={{sortItem}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PackageV2Controller.getPullablePackagesV2. Body/params cần đối chiếu DTO trước khi gửi. Query: limit, offset, appName, sortType, sortItem."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ProgressController",
+      "item": [
+        {
+          "name": "AS57 - Create upload progress record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.createProgress. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS58 - Update upload progress record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.updateProgress. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS59 - Get upload progress by package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress/package/{{packageId}}",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.getProgressByPackageId. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS60 - Get upload progress by package and MEAO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress/package/{{packageId}}/meao/{{meaoId}}",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.getProgressByPackageAndMeao. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS61 - Delete upload progress record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress/{{progressId}}",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.deleteProgress. Body/params cần đối chiếu DTO trước khi gửi. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS62 - Get upload progress record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/upload_progress/{{progressId}}",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: ProgressController.getProgress. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ProjectController",
+      "item": [
+        {
+          "name": "AS63 - Clean application experience environment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/experience/clean?packageId={{packageId}}",
+            "description": "hasRole('DEVELOPER_TENANT') || hasRole('DEVELOPER_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: ProjectController.clean. Body/params cần đối chiếu DTO trước khi gửi. Query: packageId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS64 - Get experience container status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/experience/container/workStatus?packageId={{packageId}}&userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). Cần tích hợp ATP/MECM/kho package tùy route. Source: ProjectController.getNodeStatus. Body/params cần đối chiếu DTO trước khi gửi. Query: packageId, userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS65 - Deploy application experience",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/experience/deploy?appId={{appId}}&packageId={{packageId}}&userId={{userId}}",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). Cần tích hợp ATP/MECM/kho package tùy route. Source: ProjectController.deployAppById. Body/params cần đối chiếu DTO trước khi gửi. Query: appId, packageId, userId."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS66 - Get experience package status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/experience/packages/{{packageId}}/status",
+            "description": "hasRole('APPSTORE_TENANT') || hasRole('APPSTORE_ADMIN') || hasRole('APPSTORE_GUEST'). Cần tích hợp ATP/MECM/kho package tùy route. Source: ProjectController.getExperienceStatus. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PushablePackageController",
+      "item": [
+        {
+          "name": "AS67 - List pullable packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/pullable?appName={{appName}}&sortType={{sortType}}&sortItem={{sortItem}}",
+            "description": "không @PreAuthorize. DB/JWT. Source: PushablePackageController.queryAllPullablePackages. Body/params cần đối chiếu DTO trước khi gửi. Query: appName (optional), sortType (optional), sortItem (optional)."
+          }
+        },
+        {
+          "name": "AS68 - List pushable packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/pushable?app Name={{app Name}}&query sortType={{query sortType}}&sort condition={{sort condition}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PushablePackageController.queryAllPushablePackages. Body/params cần đối chiếu DTO trước khi gửi. Query: app Name (optional), query sortType (optional), sort condition (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS69 - Download package icon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{packageId}}/action/download-icon",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: PushablePackageController.downloadIcon. Body/params cần đối chiếu DTO trước khi gửi."
+          }
+        },
+        {
+          "name": "AS70 - Download package for target AppStore",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{packageId}}/action/download-package?targetAppstore={{targetAppstore}}",
+            "description": "không @PreAuthorize. Cần file/kho package phù hợp. Source: PushablePackageController.downloadPackage. Body/params cần đối chiếu DTO trước khi gửi. Query: targetAppstore."
+          }
+        },
+        {
+          "name": "AS71 - Pull package from remote AppStore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{packageId}}/action/pull",
+            "description": "hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PushablePackageController.pullPackage. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS72 - Push package to remote AppStore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{packageId}}/action/push",
+            "description": "hasRole('APPSTORE_ADMIN'). Cần tích hợp ATP/MECM/kho package tùy route. Source: PushablePackageController.pushPackage. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS73 - Check if package is pushable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{packageId}}/pushable",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PushablePackageController.getPushablePackage. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS74 - List pullable packages from platform",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/packages/{{platformId}}/pullable?app Name={{app Name}}&query sortType={{query sortType}}&sort condition={{sort condition}}",
+            "description": "hasRole('APPSTORE_ADMIN'). DB/JWT. Source: PushablePackageController.getPullablePackages. Body/params cần đối chiếu DTO trước khi gửi. Query: app Name (optional), query sortType (optional), sort condition (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SystemController",
+      "item": [
+        {
+          "name": "AS75 - Upload host configuration file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/host/files?userId={{userId}}",
+            "description": "hasRole('DEVELOPER_TENANT') || hasRole('DEVELOPER_ADMIN'). Cần file/kho package phù hợp. Source: SystemController.uploadFile. Body/params cần đối chiếu DTO trước khi gửi. Query: userId.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "value": null,
+                  "disabled": false
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS76 - Search system hosts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/hosts?name={{name}}&ip={{ip}}",
+            "description": "hasRole('DEVELOPER_ADMIN'). DB/JWT. Source: SystemController.getAllHosts. Body/params cần đối chiếu DTO trước khi gửi. Query: name (optional), ip (optional)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS77 - Register system host",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/hosts",
+            "description": "hasRole('DEVELOPER_ADMIN'). DB/JWT. Source: SystemController.createHost. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS78 - Delete system host",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/hosts/{{hostId}}",
+            "description": "hasRole('DEVELOPER_ADMIN'). DB/JWT. Source: SystemController.deleteHost. Body/params cần đối chiếu DTO trước khi gửi. THAO TÁC XÓA: chỉ chạy có chủ ý."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS79 - Get system host details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/hosts/{{hostId}}",
+            "description": "hasRole('DEVELOPER_ADMIN'). DB/JWT. Source: SystemController.getHost. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AS80 - Update system host",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appstoreBase}}/mec/appstore/v1/system/hosts/{{hostId}}",
+            "description": "hasRole('DEVELOPER_ADMIN'). DB/JWT. Source: SystemController.modifyHost. Body/params cần đối chiếu DTO trước khi gửi.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ThirdSystemController",
+      "item": [
+        {
+          "name": "AS81 - Get third-party system by type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appstoreBase}}/mec/appstore/v1/thirdsystem/systemType/{{type}}",
+            "description": "không @PreAuthorize. DB/JWT. Source: ThirdSystemController.getThirdSystemByType. Body/params cần đối chiếu DTO trước khi gửi."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = String(pm.environment.get('appstoreToken') || '').trim();",
+                  "if (!token) throw new Error('Thiếu appstoreToken: JWT User Management có role APPSTORE_*');",
+                  "pm.request.headers.upsert({key: 'access_token', value: token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

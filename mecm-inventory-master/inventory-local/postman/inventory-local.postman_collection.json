@@ -1,0 +1,1341 @@
+{
+  "info": {
+    "name": "MECM Inventory + North local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "49 source routes. Nhập environment và token User Management BE trước khi chạy."
+  },
+  "item": [
+    {
+      "name": "AppRepoInventoryHandler",
+      "item": [
+        {
+          "name": "I01 - Delete all application repositories",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/apprepos",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I02 - List application repositories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/apprepos",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I03 - Register application repository",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/apprepos",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"repoEndPoint\": \"http://example.local/repository\",\n  \"repoName\": \"localRepo\",\n  \"repoUserName\": \"demo\",\n  \"repoPassword\": \"change-me\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I04 - Delete application repository by endpoint",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/apprepos/{{repoEndpoint}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I05 - Get application repository by endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/apprepos/{{repoEndpoint}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I06 - Update application repository by endpoint",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/apprepos/{{repoEndpoint}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"repoEndPoint\": \"http://example.local/repository\",\n  \"repoName\": \"localRepo\",\n  \"repoUserName\": \"demo\",\n  \"repoPassword\": \"change-me\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AppStoreInventoryHandler",
+      "item": [
+        {
+          "name": "I07 - List AppStores without credentials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/appstore",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I08 - Get AppStore without credentials by IP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/appstore/{{appstoreIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I09 - Delete all AppStore records",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/appstores",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I10 - List AppStore records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/appstores",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I11 - Register AppStore record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/appstores",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appstoreIp\": \"{{appstoreIp}}\",\n  \"appstorePort\": \"8099\",\n  \"appstoreRepo\": \"http://example.local/repository\",\n  \"appstoreName\": \"localStore\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I12 - Delete AppStore record by IP",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/appstores/{{appstoreIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I13 - Get AppStore record by IP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/appstores/{{appstoreIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I14 - Update AppStore record by IP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/appstores/{{appstoreIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appstoreIp\": \"{{appstoreIp}}\",\n  \"appstorePort\": \"8099\",\n  \"appstoreRepo\": \"http://example.local/repository\",\n  \"appstoreName\": \"localStore\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AppdRuleInventoryHandler",
+      "item": [
+        {
+          "name": "I15 - Delete AppD rule configuration",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I16 - Get AppD rule configuration",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I17 - Create AppD rule configuration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstanceId\": \"{{appInstanceId}}\",\n  \"appName\": \"mecHello\",\n  \"appSupportMp1\": true,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I18 - Update AppD rule configuration",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstanceId\": \"{{appInstanceId}}\",\n  \"appName\": \"mecHello\",\n  \"appSupportMp1\": true,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "InventoryHandler",
+      "item": [
+        {
+          "name": "I19 - Check Inventory health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/health"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MecHostInventoryHandler",
+      "item": [
+        {
+          "name": "I20 - Delete all MEC hosts for tenant",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I21 - List MEC hosts for tenant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I22 - Register MEC host for tenant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechostIp\": \"{{hostIp}}\",\n  \"mechostName\": \"minikube\",\n  \"city\": \"HCM\",\n  \"address\": \"local-lab\",\n  \"coordinates\": \"106.798635,10.875553\",\n  \"mepmIp\": \"{{mepmIp}}\",\n  \"vim\": \"k8s\",\n  \"hwcapabilities\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I23 - Delete MEC host by IP",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I24 - Get MEC host by IP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I25 - Update MEC host by IP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mechostIp\": \"{{hostIp}}\",\n  \"mechostName\": \"minikube\",\n  \"city\": \"HCM\",\n  \"address\": \"local-lab\",\n  \"coordinates\": \"106.798635,10.875553\",\n  \"mepmIp\": \"{{mepmIp}}\",\n  \"vim\": \"k8s\",\n  \"hwcapabilities\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I26 - Add application record to MEC host",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/apps",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstanceId\": \"{{appInstanceId}}\",\n  \"appName\": \"mecHello\",\n  \"packageId\": \"{{packageId}}\",\n  \"capabilities\": [],\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I27 - Remove application record from MEC host",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/apps/{{appId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I28 - Get application record on MEC host",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/apps/{{appId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I29 - Update application record on MEC host",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/apps/{{appId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstanceId\": \"{{appInstanceId}}\",\n  \"appName\": \"mecHello\",\n  \"packageId\": \"{{packageId}}\",\n  \"capabilities\": [],\n  \"status\": \"ACTIVE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I30 - List MEC host capabilities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/capabilities",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I31 - List applications using host capability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/capabilities/{{capabilityType}}/applications",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I32 - Delete MEC host Kubernetes config",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/k8sconfig",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I33 - Upload MEC host Kubernetes config",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/k8sconfig",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MepmInventoryHandler",
+      "item": [
+        {
+          "name": "I34 - Delete all MEPM records",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/mepms",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I35 - List MEPM records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/mepms",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I36 - Register MEPM record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/mepms",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mepmName\": \"localMEPM\",\n  \"mepmIp\": \"{{mepmIp}}\",\n  \"mepmPort\": \"8080\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I37 - Delete MEPM record by IP",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{inventoryBase}}/mepms/{{mepmIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "I38 - Get MEPM record by IP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/mepms/{{mepmIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I39 - Update MEPM record by IP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{inventoryBase}}/mepms/{{mepmIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mepmName\": \"localMEPM\",\n  \"mepmIp\": \"{{mepmIp}}\",\n  \"mepmPort\": \"8080\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MepmSyncHandler",
+      "item": [
+        {
+          "name": "I40 - Sync MEC host records from MEPM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/mepms/{{mepmIp}}/mechost/sync",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "I41 - Sync AppD rule records from MEPM",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{inventoryBase}}/tenants/{{tenantId}}/mepms/{{mepmIp}}/apprule/sync",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "HealthCheckController",
+      "item": [
+        {
+          "name": "N01 - Check MECM North health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/health"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MecHostController",
+      "item": [
+        {
+          "name": "N02 - List MEC hosts through North API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/mechosts",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "N03 - Check health of all MEC hosts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/mechosts/checkall",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "N04 - Check MEC host health by IP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/mechosts/{{hostIp}}/health",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MecmPackageController",
+      "item": [
+        {
+          "name": "N05 - Upload package through North API",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{northBase}}/tenants/{{tenantId}}/package",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "appPkgName",
+                  "type": "text",
+                  "value": "mec-hello-app"
+                },
+                {
+                  "key": "appPkgVersion",
+                  "type": "text",
+                  "value": "1.0.0"
+                },
+                {
+                  "key": "appClass",
+                  "type": "text",
+                  "value": "container"
+                },
+                {
+                  "key": "parameters",
+                  "type": "text",
+                  "value": "{}"
+                },
+                {
+                  "key": "hostList",
+                  "type": "text",
+                  "value": "[]"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "N06 - Delete package through North API",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{northBase}}/tenants/{{tenantId}}/packages/{{mecmPackageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu: chỉ chạy khi muốn dọn dữ liệu demo."
+          },
+          "response": []
+        },
+        {
+          "name": "N07 - Get package through North API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/tenants/{{tenantId}}/packages/{{mecmPackageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SysImageController",
+      "item": [
+        {
+          "name": "N08 - List system images through North API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{northBase}}/system/images",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token) throw new Error(\"Thiếu mecmToken từ User Management BE (U02)\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+# Translations template for PROJECT.
+# Copyright (C) 2021 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2021-06-16 19:42+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/MEP/MEP_Dependency.md:1
+msgid "依赖"
+msgstr "Dependency"
+
+#: ../../Projects/MEP/MEP_Dependency.md:4
+msgid "MEP-auth 三方件使用清单"
+msgstr "MEP-auth third party usage list"
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "Artifact"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "Version"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/agiledragon/gomonkey"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v2.0.1"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/astaxie/beego"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.12.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/dgrijalva/jwt-go/v4"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v4.0.0-preview1"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/go-playground/validator/v10"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v10.2.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/natefinch/lumberjack"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v2.0.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/lib/pq"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.7.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/sirupsen/logrus"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.6.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/smartystreets/goconvey"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.6.4"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "golang.org/x/crypto"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v0.0.0-20200302210943-78000ba7a073"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md:17
+msgid "MEP-server 三方件使用清单"
+msgstr "MEP-server third party usage list"
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/apache/servicecomb-service-center"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v0.0.0-20191027084911-c2dc0caef706"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/satori/go.uuid"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.2.0"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/stretchr/testify"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.6.1"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "golang.org/x/net"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v0.0.0-20200301022130-244492dfa37a"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md:29
+msgid "dns-server 三方件使用清单"
+msgstr "Dns-server third party usage list"
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/labstack/echo/v4"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v4.1.16"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "github.com/miekg/dns"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.1.29"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "go.etcd.io/bbolt"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v1.3.4"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md:39
+msgid "MEP-agent 三方件使用清单"
+msgstr "MEP-agent third party usage list"
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "gopkg.in/yaml.v2"
+msgstr ""
+
+#: ../../Projects/MEP/MEP_Dependency.md
+msgid "v2.2.8"
+msgstr ""

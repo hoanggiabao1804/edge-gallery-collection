@@ -1,0 +1,1403 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-03 10:15+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md:1
+msgid "rely"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md:4
+msgid "Apm Third-Party Use List"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "groupId"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "artifactId"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "version"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "license"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "direct import (Y/N)"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.boot"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3.3.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Apache License, Version 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Y"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.annotation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.annotation-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.3.5"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "EPL 2.0,GPL2 w/ CPE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "N"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-json"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml.jackson.datatype"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-datatype-jdk8"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.11.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "The Apache Software License, Version 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-datatype-jsr310"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml.jackson.module"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-module-parameter-names"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-tomcat"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.apache.tomcat.embed"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "tomcat-embed-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "9.0.37"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "tomcat-embed-websocket"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-web"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.2.8.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-webmvc"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-validation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-web"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "compile"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.el"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.0.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.hibernate.validator"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hibernate-validator"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "6.1.5.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Apache 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.validation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.validation-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.0.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.jboss.logging"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jboss-logging"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.4.1.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-jdbc"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.zaxxer"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "HikariCP"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.4.5"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-jdbc"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-tx"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-data-jpa"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-aop"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.aspectj"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "aspectjweaver"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.9.6"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Eclipse Public License - v 1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.transaction"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.transaction-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.3.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.persistence"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.persistence-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.2.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Eclipse Distribution License v. 1.0,Eclipse Public License v. 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.hibernate"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hibernate-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.4.20.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "GNU Library General Public License v2.1 or later"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.javassist"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "javassist"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.24.0-GA"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "MPL 1.1,LGPL 2.1,Apache License 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "net.bytebuddy"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "byte-buddy"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.10.14"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "antlr"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.7.7"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "BSD License"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.jboss"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jandex"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.1.3.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.hibernate.common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hibernate-commons-annotations"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.1.0.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "GNU Library General Public License v2.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.data"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-data-jpa"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-data-commons"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-orm"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-aspects"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.h2database"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "h2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.4.190"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "MPL 2.0, and EPL 1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.dom4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "dom4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.1.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "BSD 3-clause New License"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.yaml"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "snakeyaml"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.26"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.flywaydb"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "flyway-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "6.4.4"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.security"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.3.4.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-aop"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-beans"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-context"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-jcl"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-expression"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-web"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-config"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.security.oauth.boot"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-oauth2-autoconfigure"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.2.2.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml.jackson.core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-annotations"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "javax.xml.bind"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jaxb-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "CDDL 1.1,GPL2 w/ CPE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "javax.activation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "javax.activation-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "CDDL/GPLv2+CE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-autoconfigure"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.security.oauth"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-oauth2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3.8.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "commons-codec"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.14"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-jwt"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.0.11.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.bouncycastle"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "bcpkix-jdk15on"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.64"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Bouncy Castle Licence"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "bcprov-jdk15on"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.jaxb"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jaxb-runtime"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "CDDL+GPL License"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "txw2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.sun.istack"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "istack-commons-runtime"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.0.11"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Eclipse Distribution License - v 1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.sun.activation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.activation"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.2.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "EDL 1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-starter-test"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-test"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-boot-test-autoconfigure"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.jayway.jsonpath"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "json-path"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.4.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "net.minidev"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "json-smart"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "accessors-smart"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.ow2.asm"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "asm"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.0.4"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "BSD"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.xml.bind"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.xml.bind-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.activation-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.assertj"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "assertj-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.16.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.hamcrest"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hamcrest"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.junit.jupiter"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-jupiter"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "5.6.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Eclipse Public License 1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-jupiter-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.opentest4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "opentest4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "The Apache License, Version 2.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.junit.platform"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-platform-commons"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.6.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-jupiter-params"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-jupiter-engine"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.junit.vintage"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-vintage-engine"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.apiguardian"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "apiguardian-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.1.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit-platform-engine"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junit"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "4.13"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.mockito"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "mockito-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.3.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "The MIT License"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "byte-buddy-agent"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.objenesis"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "objenesis"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.6"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Apache 2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "mockito-junit-jupiter"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.skyscreamer"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jsonassert"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.5.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.vaadin.external.google"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "android-json"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "0.0.20131108"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-test"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.xmlunit"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "xmlunit-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.7.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-security-test"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.postgresql"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "postgresql"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "42.2.14"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "BSD-2-Clause"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.modelmapper"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "modelmapper"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.apache.logging.log4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "log4j-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.13.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "log4j-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "log4j-slf4j-impl"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.slf4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "slf4j-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.7.30"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "MIT License"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "log4j-jcl"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "commons-logging"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "io.springfox"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-swagger2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.9.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "io.swagger"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "swagger-annotations"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.5.20"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "swagger-models"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-spi"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-schema"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-swagger-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-spring-web"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.google.guava"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "guava"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "20.0"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "classmate"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.5.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.springframework.plugin"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-plugin-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.2.0.RELEASE"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "spring-plugin-metadata"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.mapstruct"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "mapstruct"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.2.0.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "springfox-swagger-ui"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.projectlombok"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "lombok"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.18.10"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "commons-io"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml.jackson.dataformat"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-dataformat-yaml"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-databind"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.google.code.gson"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "gson"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.8.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.github.docker-java"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "3.2.5"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java-core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java-transport"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.apache.commons"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "commons-compress"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.20"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "commons-lang"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java-transport-jersey"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.fasterxml.jackson.jaxrs"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-jaxrs-json-provider"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-jaxrs-base"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jackson-module-jaxb-annotations"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.jersey.connectors"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jersey-apache-connector"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.30.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Apache License, 2.0,EPL 2.0,The GNU General Public License (GPL), Version 2, With Classpath Exception,Public Domain"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.jersey.core"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jersey-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.hk2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "osgi-resource-locator"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "1.0.3"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.ws.rs"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.ws.rs-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.1.6"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.apache.httpcomponents"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "httpcore"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "4.4.13"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "httpclient"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "4.5.12"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jersey-client"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.hk2.external"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jakarta.inject"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.6.1"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.glassfish.jersey.inject"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jersey-hk2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Apache License, 2.0,EPL 2.0,W3C license,GPL2 w/ CPE,EDL 1.0,Public Domain,jQuery license,Modified BSD,BSD 2-Clause,MIT license"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hk2-locator"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "aopalliance-repackaged"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hk2-api"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "hk2-utils"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "com.kohlschutter.junixsocket"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junixsocket-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "2.3.2"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "junixsocket-native-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "docker-java-transport-netty"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "io.netty"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-codec-http"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "4.1.51.Final"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-buffer"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-transport"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-codec"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-handler"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-resolver"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-handler-proxy"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-codec-socks"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-transport-native-epoll"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-transport-native-unix-common"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "Netty-transport-native-kqueue"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "jcl-over-slf4j"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "org.awaitility"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "awaitility"
+msgstr ""
+
+#: ../../Projects/MECM/MECM_Apm_Dependency.md
+msgid "4.0.3"
+msgstr ""
+

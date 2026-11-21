@@ -1,0 +1,1853 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-13 07:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1
+msgid "接口设计"
+msgstr "Interface design"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:3
+msgid "文档中介绍了appstore-be模块的接口设计详情，共有六个部分，分别对应于app管理、包管理、评论管理、应用推送、仓库管理、消息中心。"
+msgstr "The document describes the interface design details for the appstore-be module, with a total of six parts, which correspond to app management, packet management, comment management, application push, warehouse management, and message center."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:5
+msgid "[AppStore 接口列表](#接口列表)"
+msgstr "[AppStore Interface List](#Interfacelist)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:6
+msgid "[1. 应用](#1-应用)"
+msgstr "[1. Application](#1-Application)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:7
+msgid "[1.1 获取应用列表](#11-获取应用列表)"
+msgstr "[1.1 Get Application List](#11-GetApplicationList)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:8
+msgid "[1.2 获取应用](#12-获取应用)"
+msgstr "[1.2 Get Application](#12-GetApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:9
+msgid "[1.3 注册应用](#13-注册应用)"
+msgstr "[1.3 Registration Application](#13-RegisterApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:10
+msgid "[1.4 删除应用](#14-删除应用)"
+msgstr "[1.4 Delete Application](#14-DeleteApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:11
+msgid "[1.5 获取应用图标](#15-获取应用图标)"
+msgstr "[1.5 Get Application Icon](#15-GetApplicationIcon)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:12
+msgid "[1.6 分片上传应用包](#16-分片上传应用包)"
+msgstr "[1.6 Shards Upload App](#16-ShardsUploadApp)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:13
+msgid "[1.7 合并应用包](#17-合并应用包)"
+msgstr "[1.7 Combined application package](#17-combinedapplicationpackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:14
+msgid "[1.8 注册虚机应用](#18-注册虚机应用)"
+msgstr "[1.8 Registered Virtual Machine Applications](#18-RegisteredVirtualMachineApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:15
+msgid "[1.9 获取应用视频](#19-获取应用视频)"
+msgstr "[1.9 Get application video](#19-GetAppliedVideo)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:16
+msgid "[1.10 修改热门应用](#110-修改热门应用)"
+msgstr "[1.10 Application](#110-Application)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:17
+msgid "[1.11 获取应用列表-v2](#111-获取应用列表-v2)"
+msgstr "[1.11 Get Application List](#111-GetApplicationList)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:18
+msgid "[1.12 获取应用-v2](#112-获取应用-v2)"
+msgstr "[1.12 Get Application](#112-GetApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:19
+msgid "[1.13 注册应用-v2](#113-注册应用-v2)"
+msgstr "[1.13 Registration Application](#113-RegisterApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:20
+msgid "[2. 应用包](#2-应用包)"
+msgstr "[2. Application package](#2-Applicationpackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:21
+msgid "[2.1 通过应用ID获取应用包列表](#21-通过应用ID获取应用包列表)"
+msgstr "[2.1 Get application pack list](#21-GetListofApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:22
+msgid "[2.2 获取应用包](#22-获取应用包)"
+msgstr "[2.2 Get application pack](#22-GettheApppack)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:23
+msgid "[2.3 删除应用包](#23-删除应用包)"
+msgstr "[2.3 Delete App](#23-DeleteApplicationpackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:24
+msgid "[2.4 下载应用包](#24-下载应用包)"
+msgstr "[2.4 Download app](#24-DownloadApplicationpack)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:25
+msgid "[2.5 获取文件内容](#25-获取文件内容)"
+msgstr "[2.5 Get document content](#25-Getdocumentcontent)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:26
+msgid "[2.6 应用发布](#26-应用发布)"
+msgstr "[2.6 Application publishing](#26-ApplicationPublishing)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:27
+msgid "[2.7 应用测试](#27-应用测试)"
+msgstr "[2.7 Application test](#27-ApplicationTest)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:28
+msgid "[2.8 获取应用包列表](#28-获取应用包列表)"
+msgstr "[2.8 Get application pack list](#28-GetListofApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:29
+msgid "[2.9 修改应用](#29-修改应用)"
+msgstr "[2.9 Application package](#29-Applicationpackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:30
+msgid "[2.10 应用发布-v2](#210-应用发布-v2)"
+msgstr "[2.10 Application publishing](#210-ApplicationPublishing)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:31
+msgid "[2.11 通过应用ID获取应用包列表-v2](#211-通过应用ID获取应用包列表-v2)"
+msgstr "[2.11 Get application pack list](#211-GetListofApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:32
+msgid "[2.12 获取应用包-v2](#212-获取应用包-v2)"
+msgstr "[2.12 Get application pack](#212-GettheApppack)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:33
+msgid "[2.13 获取应用包列表-v2](#213-获取应用包列表-v2)"
+msgstr "[2.13 Get application pack list](#213-GetListofApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:34
+msgid "[2.14 根据创建时间区间获取应用包列表-v2](#214-根据创建时间区间获取应用包列表-v2)"
+msgstr "[2.14 Get application pack list](#214-GetListofApplications)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:35
+msgid "[2.15 下载应用图标](#215-下载应用图标)"
+msgstr "[2.15 Download app](#215-DownloadApplicationpack)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:36
+msgid "[3. 评论](#3-评论)"
+msgstr "[3. Comment](#3-Comment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:37
+msgid "[3.1 获取评论列表](#31-获取评论列表)"
+msgstr "[3.1 Get Comments list](#31-Getalistofcomments)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:38
+msgid "[3.2 提交评论](#32-提交评论)"
+msgstr "[3.2 Submit comment](#32-SubmitComment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:39
+msgid "[3.3 获取评论列表-v2](#33-获取评论列表-v2)"
+msgstr "[3.3 Get Comments list](#33-Getalistofcomments)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:40
+msgid "[4. 应用推送](#4-应用推送)"
+msgstr "[4. Application push](#4-ApplicationPush)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:41
+msgid "[4.1 查询可推送应用列表](#41-查询可推送应用列表)"
+msgstr "[4.1 Query to push application List](#41-QueryPushableApplicationsList)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:42
+msgid "[4.2 获取推送应用包](#42-获取推送应用包)"
+msgstr "[4.2 Get push app Pd](#42-GetPushAppPbb)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:43
+msgid "[4.3 推送应用包](#43-推送应用包)"
+msgstr "[4.3 Push Apps](#43-PushAppPbb)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:44
+msgid "[4.4 下载推送应用包](#44-下载推送应用包)"
+msgstr "[4.4 Download push app](#44-Downloadpushapppackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:45
+msgid "[4.5 下载推送应用图标](#45-下载推送应用图标)"
+msgstr "[4.5 Download push application icon](#45-DownloadPushApplicationIcon)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:46
+msgid "[4.6 查询可推送应用列表-v2](#46-查询可推送应用列表-v2)"
+msgstr "[4.6 Query to push application List](#46-QueryPushableApplicationsList)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:47
+msgid "[5. 仓库管理](#5-仓库管理)"
+msgstr "[5. Warehouse management](#5-WarehouseManagement)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:48
+msgid "[5.1 添加仓库](#51-添加仓库)"
+msgstr "[5.1 Add warehouse](#51-addedwarehouse)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:49
+msgid "[5.2 删除仓库](#52-删除仓库)"
+msgstr "[5.2 Delete warehouse](#52-DeleteWarehouse)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:50
+msgid "[5.3 修改仓库](#53-修改仓库)"
+msgstr "[5.3 Modify warehouse](#53-ModifyWarehouse)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:51
+msgid "[5.4 查询仓库列表](#54-查询仓库列表)"
+msgstr "[5.4 Query warehouse list](#54-QueryWarehouseList])"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:52
+msgid "[5.5 查询仓库](#55-查询仓库)"
+msgstr "[5.5 Query warehouse](#55-QueryWarehouse)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:53
+msgid "[5.6 分页查询仓库列表-v2](#56-分页查询仓库列表-v2)"
+msgstr "[5.6 List of warehouse queries](#56-QueryWarehouseList-v2)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:54
+msgid "[6. 消息](#6-消息)"
+msgstr "[6. Message](#6-News)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:55
+msgid "[6.1 添加消息](#61-添加消息)"
+msgstr "[6.1 Add message](#61-addmessage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:56
+msgid "[6.2 获取所有消息](#62-获取所有消息)"
+msgstr "[6.2 Get all messages](#62-Getallmessages)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:57
+msgid "[6.3 获取消息](#63-获取消息)"
+msgstr "[6.3 Access to information](#63-Getamessage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:58
+msgid "[6.4 删除消息](#64-删除消息)"
+msgstr "[6.4 Delete message](#64-deletemessage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:59
+msgid "[6.5 接收消息](#65-接收消息)"
+msgstr "[6.5 receiving message](#65-receivemessage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:60
+msgid "[6.6 更新状态](#66-更新状态)"
+msgstr "[6.6 Update status](#66-UpdateStatus)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:61
+msgid "[6.7 添加消息-v2](#67-添加消息-v2)"
+msgstr "[6.7 Add Message-v2](#67-Addmessage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:62
+msgid "[6.8 获取消息列表-v2](#68-获取消息列表-v2)"
+msgstr "[6.8 Get all messages-v2](#68-Getallmessages-v2)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:63
+msgid "[7. 应用拉取](#7-应用拉取)"
+msgstr "[7. Application pull](#7-ApplicationPull)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:64
+msgid "[7.1 查询可拉取应用列表](#71-查询可推送应用列表)"
+msgstr "[7.1 Queries to pull the application list](#71-querytopushthelistofapps)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:65
+msgid "[7.2 获取外部仓库可拉取应用列表](#72-根据仓库id获取该仓库可拉取应用列表)"
+msgstr "[7.2 Get external warehouse to pull application list](#72-Getthewarehouseaccordingtothewarehouseidtopulltheapplicationlist)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:66
+msgid "[7.3 拉取应用包](#73-拉取应用包)"
+msgstr "[7.3 Pulling app](#73-pullapplicationpackage)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:67
+msgid "[7.4 分页查询可拉取应用列表-v2](#74-分页查询可拉取应用列表-v2)"
+msgstr "[7.4 Paging query to pull application list-v2](#74-Paginationquerytopullapplicationlist-v2)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:68
+msgid "[7.5 获取外部仓库可拉取应用列表-v2](#75-获取外部应用仓库可拉取应用列表-v2)"
+msgstr "[7.5 Get external warehouse to pull application list](#75-Getthewarehouseaccordingtothewarehouseidtopulltheapplicationlist)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:69
+msgid "[8. 沙箱管理](#8-沙箱管理)"
+msgstr "[8. Sandbox Management](#8-SandboxManagement)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:70
+msgid "[8.1 查询沙箱环境列表](#81-查询沙箱环境列表)"
+msgstr "[8.1 Query sandbox environment list](#81-Querysandboxenvironmentlist)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:71
+msgid "[8.2 查询沙箱环境](#82-查询沙箱环境)"
+msgstr "[8.2 Query the sandbox environment](#82-Querythesandboxenvironment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:72
+msgid "[8.3 添加沙箱环境](#83-添加沙箱环境)"
+msgstr "[8.3 Add sandbox environment](#83-Addsandboxenvironment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:73
+msgid "[8.4 删除沙箱环境](#84-删除沙箱环境)"
+msgstr "[8.4 Delete sandbox environment](#84-Deletesandboxenvironment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:74
+msgid "[8.5 修改沙箱环境](#85-修改沙箱环境)"
+msgstr "[8.5 Modify sandbox environment](#85-Modifysandboxenvironment)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:75
+msgid "[8.6 上传沙箱环境配置文件](#86-上传沙箱环境配置文件)"
+msgstr "[8.6 Upload sandbox environment configuration file](#86-Uploadsandboxenvironmentconfigurationfile)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:76
+msgid "[9. 应用在线体验](#9-应用在线体验)"
+msgstr "[9. App online experience](#9-Apponlineexperience)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:77
+msgid "[9.1 实例化应用](#91-实例化应用)"
+msgstr "[9.1 Instantiated Application](#91-InstantiatedApplication)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:78
+msgid "[9.2 释放资源](#92-释放资源)"
+msgstr "[9.2 Release Resources](#92-ReleaseResources)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:79
+msgid "[9.3 获取应用工作状态](#93-获取应用工作状态)"
+msgstr "[9.3 Get application working status](#93-Getapplicationworkingstatus)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:80
+msgid "[10. 应用变现](#10-应用变现)"
+msgstr "[10. App monetization](#10-App monetization)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:81
+msgid "[10.1 订购应用](#101-订购应用)"
+msgstr "[10.1. Application](#101-Application)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:82
+msgid "[10.2 退订应用](#102-退订应用)"
+msgstr "[10.2. Application](#102-Application)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:83
+msgid "[10.3 激活订单](#103-激活订单)"
+msgstr "[10.3 Activate Order](#103-Activate Order)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:84
+msgid "[10.4 查询订单列表](#104-查询订单列表)"
+msgstr "[10.4 Query order list](#104-Query order list)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:85
+msgid "[10.5 查询边缘节点列表](#105-查询边缘节点列表)"
+msgstr "[10.5 Query the list of edge nodes] (#105 - Query the list of edge nodes)"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:87
+msgid "1. 应用"
+msgstr "1.Application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:89
+msgid "应用是应用商店基本的发布单位。"
+msgstr "The app is app store's basic publishing unit."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:91
+msgid "1.1 获取应用列表"
+msgstr "1.1 Get list application list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:93
+msgid "根据入参查询应用列表。"
+msgstr "According to application list of the input parameter."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:99 ../../Projects/APPSTORE/AppStore_Interfaces.md:359 ../../Projects/APPSTORE/AppStore_Interfaces.md:901 ../../Projects/APPSTORE/AppStore_Interfaces.md:1688
+msgid "请求参数："
+msgstr "Request parameters:"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "名称"
+msgstr "name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "描述"
+msgstr "describe"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "IN"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "必选"
+msgstr "compulsory choice"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "name"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用名"
+msgstr "application name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "request param"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "yes"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "provider"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用提供商"
+msgstr "Application provider"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "type"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用类型"
+msgstr "Type of application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "affinity"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "架构"
+msgstr "Architecture"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "userId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用创建人"
+msgstr "Application creator"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md ../../Projects/APPSTORE/AppStore_Interfaces.md:108 ../../Projects/APPSTORE/AppStore_Interfaces.md:146 ../../Projects/APPSTORE/AppStore_Interfaces.md:192 ../../Projects/APPSTORE/AppStore_Interfaces.md:216 ../../Projects/APPSTORE/AppStore_Interfaces.md:233 ../../Projects/APPSTORE/AppStore_Interfaces.md:259 ../../Projects/APPSTORE/AppStore_Interfaces.md:278 ../../Projects/APPSTORE/AppStore_Interfaces.md:306 ../../Projects/APPSTORE/AppStore_Interfaces.md:328 ../../Projects/APPSTORE/AppStore_Interfaces.md:344 ../../Projects/APPSTORE/AppStore_Interfaces.md:385 ../../Projects/APPSTORE/AppStore_Interfaces.md:433 ../../Projects/APPSTORE/AppStore_Interfaces.md:487 ../../Projects/APPSTORE/AppStore_Interfaces.md:522 ../../Projects/APPSTORE/AppStore_Interfaces.md:562 ../../Projects/APPSTORE/AppStore_Interfaces.md:602 ../../Projects/APPSTORE/AppStore_Interfaces.md:619 ../../Projects/APPSTORE/AppStore_Interfaces.md:637 ../../Projects/APPSTORE/AppStore_Interfaces.md:656 ../../Projects/APPSTORE/AppStore_Interfaces.md:674 ../../Projects/APPSTORE/AppStore_Interfaces.md:696 ../../Projects/APPSTORE/AppStore_Interfaces.md:746 ../../Projects/APPSTORE/AppStore_Interfaces.md:789 ../../Projects/APPSTORE/AppStore_Interfaces.md:818 ../../Projects/APPSTORE/AppStore_Interfaces.md:861 ../../Projects/APPSTORE/AppStore_Interfaces.md:1009 ../../Projects/APPSTORE/AppStore_Interfaces.md:1029 ../../Projects/APPSTORE/AppStore_Interfaces.md:1081 ../../Projects/APPSTORE/AppStore_Interfaces.md:1101 ../../Projects/APPSTORE/AppStore_Interfaces.md:1147 ../../Projects/APPSTORE/AppStore_Interfaces.md:1182 ../../Projects/APPSTORE/AppStore_Interfaces.md:1218 ../../Projects/APPSTORE/AppStore_Interfaces.md:1234 ../../Projects/APPSTORE/AppStore_Interfaces.md:1250 ../../Projects/APPSTORE/AppStore_Interfaces.md:1272 ../../Projects/APPSTORE/AppStore_Interfaces.md:1326 ../../Projects/APPSTORE/AppStore_Interfaces.md:1354 ../../Projects/APPSTORE/AppStore_Interfaces.md:1378 ../../Projects/APPSTORE/AppStore_Interfaces.md:1407 ../../Projects/APPSTORE/AppStore_Interfaces.md:1437 ../../Projects/APPSTORE/AppStore_Interfaces.md:1470 ../../Projects/APPSTORE/AppStore_Interfaces.md:1517 ../../Projects/APPSTORE/AppStore_Interfaces.md:1533 ../../Projects/APPSTORE/AppStore_Interfaces.md:1572 ../../Projects/APPSTORE/AppStore_Interfaces.md:1609 ../../Projects/APPSTORE/AppStore_Interfaces.md:1626 ../../Projects/APPSTORE/AppStore_Interfaces.md:1642 ../../Projects/APPSTORE/AppStore_Interfaces.md:1667 ../../Projects/APPSTORE/AppStore_Interfaces.md:1706 ../../Projects/APPSTORE/AppStore_Interfaces.md:1751 ../../Projects/APPSTORE/AppStore_Interfaces.md:1786 ../../Projects/APPSTORE/AppStore_Interfaces.md:1841 ../../Projects/APPSTORE/AppStore_Interfaces.md:1864 ../../Projects/APPSTORE/AppStore_Interfaces.md:1912 ../../Projects/APPSTORE/AppStore_Interfaces.md:1959 ../../Projects/APPSTORE/AppStore_Interfaces.md:1991 ../../Projects/APPSTORE/AppStore_Interfaces.md:2041 ../../Projects/APPSTORE/AppStore_Interfaces.md:2057 ../../Projects/APPSTORE/AppStore_Interfaces.md:2093 ../../Projects/APPSTORE/AppStore_Interfaces.md:2110 ../../Projects/APPSTORE/AppStore_Interfaces.md:2142 ../../Projects/APPSTORE/AppStore_Interfaces.md:2166 ../../Projects/APPSTORE/AppStore_Interfaces.md:2185 ../../Projects/APPSTORE/AppStore_Interfaces.md:2216 ../../Projects/APPSTORE/AppStore_Interfaces.md:2242 ../../Projects/APPSTORE/AppStore_Interfaces.md:2265 ../../Projects/APPSTORE/AppStore_Interfaces.md:2332 ../../Projects/APPSTORE/AppStore_Interfaces.md:2373
+msgid "响应示例:"
+msgstr "Response examples:"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:136
+msgid "1.2 获取应用"
+msgstr "1.2 Access to application list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:137 ../../Projects/APPSTORE/AppStore_Interfaces.md:423
+msgid "根据应用ID获取应用详细信息。"
+msgstr "Obtaining application details according to application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "app id"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "path"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:172
+msgid "1.3 注册应用"
+msgstr "1.3 Registration applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:173 ../../Projects/APPSTORE/AppStore_Interfaces.md:467
+msgid "注册应用。"
+msgstr "Register for the application."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "用户ID"
+msgstr "User ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "userName"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "用户名"
+msgstr "User name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "file"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用包文件"
+msgstr "Application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "request body form"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "icon"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用图标文件"
+msgstr "Application icon document"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "demoVideo"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用视频文件"
+msgstr "Application of video files"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "no"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "shortDesc"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用简述"
+msgstr "Description of application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "industry"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用所属行业"
+msgstr "Application to industry"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "testTaskId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "测试任务id"
+msgstr "Test Task id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "showType"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "显示类型：public、inner-public、private"
+msgstr "Display Type: public, inner-public, private"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:204
+msgid "1.4 删除应用"
+msgstr "1.4 Delete application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:205
+msgid "根据应用ID删除应用。"
+msgstr "application is deleted according to the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用ID"
+msgstr "Application ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:222
+msgid "1.5 获取应用图标"
+msgstr "1.5 Get the app icon"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:224
+msgid "根据应用ID获取应用图标。"
+msgstr "Obtaining the application icon according to the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:239
+msgid "1.6 分片上传应用包"
+msgstr "1.6 Sharding upload app"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:240
+msgid "分片上传应用包。"
+msgstr "Shards upload the application package."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "id"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "分包ID"
+msgstr "Sub-ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "chunkNumber"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "当前文件块编号"
+msgstr "Current document block number"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "chunkSize"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "分块大小"
+msgstr "block size"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "currentChunkSize"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "当前分块大小"
+msgstr "Current blocking size"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "totalSize"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "总大小"
+msgstr "Total size"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "identifier"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件表示"
+msgstr "Document means"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "filename"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件名"
+msgstr "file name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "relativePath"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件相对路径"
+msgstr "File Relative Path"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "totalChunks"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "总块数"
+msgstr "Total blocks"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件类型"
+msgstr "Document type"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件"
+msgstr "Papers"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:267
+msgid "1.7 合并应用包"
+msgstr "1.7 Combined application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:268
+msgid "合并应用包。"
+msgstr "Application packages."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "fileName"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "guid"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "文件标识"
+msgstr "Document ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:286
+msgid "1.8 注册虚机应用"
+msgstr "1.8 Registration of virtual machines"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:287
+msgid "注册虚机应用。"
+msgstr "Sign up for virtual machine applications."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "fileAddress"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用包文件相对路径"
+msgstr "Application packet file relative path"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:318
+msgid "1.9 获取应用视频"
+msgstr "1.9 Get the app video"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:319
+msgid "根据应用ID获取应用视频。"
+msgstr "Obtaining the application video according to the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:334
+msgid "1.10 修改热门应用"
+msgstr "1.10 Get the app video"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:335
+msgid "根据应用ID更改应用是否为热门应用。"
+msgstr "Change whether the application is a popular application according to the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:350
+msgid "1.11 获取应用列表-v2"
+msgstr "1.11 Access to applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:352
+msgid "分页查询应用列表。"
+msgstr "According to application list of the input parameter."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md ../../Projects/APPSTORE/AppStore_Interfaces.md:364
+msgid "QueryAppReqDto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询应用条件"
+msgstr "Query application conditions"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "request body"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "字段名"
+msgstr "Field name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "字段类型"
+msgstr "Field Type"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "types"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "List<String>"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用显示类型"
+msgstr "Type of application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用架构"
+msgstr "Architecture"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用行业"
+msgstr "Application to industry"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "workloadType"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用负载类型"
+msgstr "Type of application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "用户Id"
+msgstr "User Id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "String"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "queryCtrl"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询条件"
+msgstr "Query conditions"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md ../../Projects/APPSTORE/AppStore_Interfaces.md:375 ../../Projects/APPSTORE/AppStore_Interfaces.md:907
+msgid "QueryAppCtrlDto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "limit"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "分页查询每页查询数量[1,500]"
+msgstr "Paging query The number of queries per page [1,500]"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "int"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "offset"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "分页查询起始页，从0开始"
+msgstr "Paging query start page, starting from 0"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "sortItem"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询排序字段"
+msgstr "Query sort field"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "sortType"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询排序方式升序/降序"
+msgstr "Query sorting method ascending/descending"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "status"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用状态"
+msgstr "Get the working status of the application."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appName"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用名称"
+msgstr "application name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:421
+msgid "1.12 获取应用-v2"
+msgstr "1.12 Access to applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:465
+msgid "1.13 注册应用-v2"
+msgstr "1.13 Registration applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:505
+msgid "2. 应用包"
+msgstr "2.Application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:507
+msgid "应用包属于应用，每个应用包含至少一个应用包。"
+msgstr "The application package belongs to the application, each application comprises at least one application package."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:509
+msgid "2.1 通过应用ID获取应用包列表"
+msgstr "2.1 Access to application packages"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:511
+msgid "通过应用ID获取应用包列表。"
+msgstr "Get the list of applications by applying ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "access_token"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "请求token"
+msgstr "Request token"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "request header"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:551
+msgid "2.2 获取应用包"
+msgstr "2.2 Access to applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:552 ../../Projects/APPSTORE/AppStore_Interfaces.md:850
+msgid "通过应用ID和应用包ID获取应用包。"
+msgstr "The application package is obtained by applying ID and application packet ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "packageId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用包ID"
+msgstr "Application package ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:589
+msgid "2.3 删除应用包"
+msgstr "2.3 Delete the application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:590
+msgid "通过应用ID和应用包ID删除应用包。"
+msgstr "Delete the application package by application ID and application package ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:608
+msgid "2.4 下载应用包"
+msgstr "2.4 Download the application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:609
+msgid "通过应用ID和应用包ID下载应用包。"
+msgstr "Download the application package via the application ID and the application package ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:625
+msgid "2.5 获取文件内容"
+msgstr "2.5 Access to document content"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:626
+msgid "通过应用ID和应用包ID以及文件路径获取应用包中文件内容。"
+msgstr "Obtaining the file content in the application package by application ID, application packet ID and file path."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "package id"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "filePath"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "file path"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:643
+msgid "2.6 应用发布"
+msgstr "2.6 Application publishing"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:644 ../../Projects/APPSTORE/AppStore_Interfaces.md:776
+msgid "通过应用ID和应用包ID发布应用。"
+msgstr "The application is published by application ID and application packet ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "isFree"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "是否免费"
+msgstr "Is it free"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "price"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用定价信息"
+msgstr "App pricing information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:662
+msgid "2.7 应用测试"
+msgstr "2.7 Application test"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:663
+msgid "通过应用ID和应用包ID测试应用。"
+msgstr "Test the application by application ID and application package ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:683
+msgid "2.8 获取应用包列表"
+msgstr "2.8 Get App Package List"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:685
+msgid "通过用户ID获取应用包列表。"
+msgstr "Get the list of applications by applying ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "ueserId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "用户id"
+msgstr "User Id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:726
+msgid "2.9 修改应用"
+msgstr "2.9 Modify Application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:728
+msgid "通过应用ID和应用包ID修改应用。"
+msgstr "Modify the application through the application ID and application package ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用图标"
+msgstr "Application icon document"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "video"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用视频"
+msgstr "Application of video files"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用描述"
+msgstr "Description of application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:774
+msgid "2.10 应用发布-v2"
+msgstr "2.10 Application release-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:802
+msgid "2.11 通过应用ID获取应用包列表-v2"
+msgstr "2.11 Get application package list by application ID-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:804
+msgid "通过应用ID分页查询应用包列表。"
+msgstr "Get the list of applications by applying ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "分页查询每页查询数量，建议设置较大值，一次性查询完该应用的所有应用包"
+msgstr "Pagination to query the number of queries per page, it is recommended to set a larger value to query all application packages of the application at one time"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:848
+msgid "2.12 获取应用包-v2"
+msgstr "2.12 Get application package-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:895
+msgid "2.13 获取应用包列表-v2"
+msgstr "2.13 Get application package list-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:896
+msgid "分页获取应用包列表。"
+msgstr "Get the list of applications by applying ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:950
+msgid "2.14 根据创建时间区间获取应用包列表-v2"
+msgstr "2.14 Get application package list-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:951
+msgid "根据创建时间区间分页获取应用包列表。"
+msgstr "Get the list of applications by applying ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "startTime"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用创建时间的起始时间"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "endTime"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用创建时间的终止时间"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:997
+msgid "2.15 下载应用图标"
+msgstr "2.15 Download the application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:999
+msgid "通过应用ID和应用包ID下载应用图标。"
+msgstr "Download the application package via the application ID and the application package ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1015
+msgid "3. 评论"
+msgstr "3.Comments"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1017
+msgid "用户可以评论应用."
+msgstr "Users can comment on apps."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1019
+msgid "3.1 获取评论列表"
+msgstr "3.1 List of acquisition comments"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1020
+msgid "根据应用ID获取应用的评论列表。"
+msgstr "Get a list of comments that apply based on the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1059
+msgid "3.2 提交评论"
+msgstr "3.2 Submit comments"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1060
+msgid "用户根据应用ID提交应用评分及评论。"
+msgstr "Users submit application scores and comments based on the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "entity"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "评论内容和打分"
+msgstr "Comment content and scoring"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1072
+msgid "entity请求体示例:"
+msgstr "Example of entity request body:"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1087
+msgid "3.3 获取评论列表-v2"
+msgstr "3.3 Get comment list-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1089
+msgid "根据应用ID分页获取应用的评论列表。"
+msgstr "Get a list of comments that apply based on the application ID."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1137
+msgid "4. 应用推送"
+msgstr "4.Application push"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1139
+msgid "用户可以推送应用到运营商或第三方。"
+msgstr "Users can push applications to carriers or third parties."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1141
+msgid "4.1 查询可推送应用列表"
+msgstr "4.1 Query the list of pushable applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1142
+msgid "查询可推送的应用列表。"
+msgstr "Query the list of apps that can be pushed."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1172
+msgid "4.2 获取推送应用包"
+msgstr "4.2 Get pushes app"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1173
+msgid "根据packageId获取推送应用包。"
+msgstr "Get the push app based on packageId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1207
+msgid "4.3 推送应用包"
+msgstr "4.3 Push application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1208
+msgid "根据packageId推送应用包。"
+msgstr "Push the application based on the packageId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "dto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "运营商列表"
+msgstr "List of operators"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1224
+msgid "4.4 下载推送应用包"
+msgstr "4.4 Download push app"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1225
+msgid "根据packageId下载推送应用包。"
+msgstr "Download the push app based on the packageId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1240
+msgid "4.5 下载推送应用图标"
+msgstr "4.5 Download push app icon"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1241
+msgid "根据packageId下载推送应用图标。"
+msgstr "Download the push app icon based on the packageId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1256
+msgid "4.6 查询可推送应用列表-v2"
+msgstr "4.6 Query the list of pushable applications-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1258
+msgid "分页查询可推送的应用列表。"
+msgstr "Query the list of apps that can be pushed."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询排序方式，升序/降序"
+msgstr "Query sorting method ascending/descending"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1305
+msgid "5. 仓库管理"
+msgstr "5.Warehouse management"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1307
+msgid "对应用仓库的增删改查。"
+msgstr "Pruning the application warehouse."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1309
+msgid "5.1 添加仓库"
+msgstr "5.1 Add to warehouse"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1310
+msgid "新增外部应用仓库。"
+msgstr "Add an external application warehouse."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appStoreName"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "仓库名称"
+msgstr "Warehouse Name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appStoreVersion"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "仓库版本"
+msgstr "Warehouse Version"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "company"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "公司名称"
+msgstr "Company Name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "url"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "访问地址"
+msgstr "Access address"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "schema"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "访问协议"
+msgstr "Access agreements"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appPushIntf"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "推送方式"
+msgstr "Push mode"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appdTransId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "转换器id"
+msgstr "Translator id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "description"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1344
+msgid "5.2 删除仓库"
+msgstr "5.2 Delete warehouse"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1345
+msgid "删除外部应用仓库。"
+msgstr "Deletes an external application warehouse."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appStoreId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "仓库id"
+msgstr "Warehouse id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1360
+msgid "5.3 修改仓库"
+msgstr "5.3 Modification of warehouse"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1361
+msgid "修改外部应用仓库。"
+msgstr "Modify the external application warehouse."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1396
+msgid "5.4 查询仓库列表"
+msgstr "5.4 Query warehouse list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1397
+msgid "查询外部应用仓库列表。"
+msgstr "Query the list of external application warehouses."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1427
+msgid "5.5 查询仓库"
+msgstr "5.5 Query warehouse"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1428
+msgid "查询外部应用仓库。"
+msgstr "Query the external application warehouse."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1455
+msgid "5.6 分页查询仓库列表-v2"
+msgstr "5.6 List of warehouse queries"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1457
+msgid "分页查询外部应用仓库列表。"
+msgstr "Query the list of external application warehouses."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1496
+msgid "6. 消息"
+msgstr "6.Information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1498
+msgid "消息包含应用推送、下载、通知等信息。"
+msgstr "The message includes information such as application push, download, notification and so on."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1500
+msgid "6.1 添加消息"
+msgstr "6.1 Add message"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1501 ../../Projects/APPSTORE/AppStore_Interfaces.md:1650
+msgid "新增一条消息。"
+msgstr "Add a message."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "basicInfo"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "基本信息"
+msgstr "Basic information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "sourceAppStore"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "源AppStore"
+msgstr "Source AppStore"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "targetAppStore"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "目标AppStore"
+msgstr "Target AppStore"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "atpTestStatus"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "ATP测试结果"
+msgstr "ATP Test Results"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "atpTestTaskId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "ATP测试任务Id"
+msgstr "ATP Test Task Id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "atpTestReportUrl"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "ATP测试报告"
+msgstr "ATP Test Report"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "packageDownloadUrl"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用包下载地址"
+msgstr "App Download Address"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "iconDownloadUrl"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用图标下载地址"
+msgstr "Application Icon Download Address"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1523
+msgid "6.2 获取所有消息"
+msgstr "6.2 Get all the information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1524
+msgid "根据消息类型获取消息。"
+msgstr "Obtaining information according to the message type."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "messageType"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "消息类型"
+msgstr "Message Type"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1562
+msgid "6.3 获取消息"
+msgstr "6.3 Access to information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1563
+msgid "根据message id获取消息。"
+msgstr "Get the message according to message id."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "messageId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "消息id"
+msgstr "Message id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1599
+msgid "6.4 删除消息"
+msgstr "6.4 Delete message"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1600
+msgid "根据message id删除消息。"
+msgstr "Deletes a message according to message id."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1615
+msgid "6.5 接收消息"
+msgstr "6.5 Receiving information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1616
+msgid "根据message id下载app相关信息。"
+msgstr "Download the app-related information according to message id."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "request"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "请求体"
+msgstr "Request body"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1632
+msgid "6.6 更新状态"
+msgstr "6.6 Update Status"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1633
+msgid "根据message id更新消息状态。"
+msgstr "Update the message status according to message id."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1648
+msgid "6.7 添加消息-v2"
+msgstr "6.7 Add Message-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1679
+msgid "6.8 获取消息列表-v2"
+msgstr "6.8 Get all messages-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1681
+msgid "根据查询条件分页获取消息。"
+msgstr "Get messages in pages according to query conditions."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md ../../Projects/APPSTORE/AppStore_Interfaces.md:1693
+msgid "QueryMessageReqDto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "查询消息条件"
+msgstr "Query conditions"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "timeFlag"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "消息时间标志，枚举值有：今天、一周内、一月内、更早"
+msgstr "Message time mark, enumerated values are: today, within a week, within a month and earlier"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "enum"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "allMessage"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "是否获取所有消息"
+msgstr "6.2 Get all the information"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "boolean"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "readable"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "不获取所有消息时，获取已读/未读消息"
+msgstr "When not getting all messages, get read/unread messages"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1741
+msgid "7. 应用拉取"
+msgstr "7.Application pulling"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1743
+msgid "用户可以从运营商或第三方仓库拉取应用。"
+msgstr "Users can pull applications from operators or third-party warehouses."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1745
+msgid "7.1 查询可拉取应用列表"
+msgstr "7.1 Inquivable application list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1746
+msgid "查询可拉取的应用列表。"
+msgstr "Query the list of applications that can be pulled."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1776
+msgid "7.2 获取外部应用仓库可拉取应用列表"
+msgstr "7.2 Get external application warehouse to pull application list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1777 ../../Projects/APPSTORE/AppStore_Interfaces.md:1897
+msgid "根据platfromId获取外部仓库可拉取应用列表。"
+msgstr "Obtaining an external warehouse according to the platfromId to pull the application list."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "platformId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "外部应用仓库ID"
+msgstr "External application warehouse ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1811
+msgid "7.3 拉取应用包"
+msgstr "7.3 Lafetch application package"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1813
+msgid "根据packageId拉取应用包。"
+msgstr "According to the packageId pull application package."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "PullAppReqDto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "拉取请求结构"
+msgstr "Pull request"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1824
+msgid "PullAppReqDto："
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "字段"
+msgstr "Field name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "类型"
+msgstr "Message Type"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "sourceStoreId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "源仓库平台ID"
+msgstr "Warehouse id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "string"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "sourceStoreName"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "源仓库平台名称"
+msgstr "Warehouse Name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用供应商"
+msgstr "Application provider"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "version"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用版本"
+msgstr "App version"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用测试状态"
+msgstr "Get the working status of the application."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "用户名称"
+msgstr "User name"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1848
+msgid "7.4 分页查询可拉取应用列表-v2"
+msgstr "7.4 Paging query to pull application list-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1850
+msgid "分页查询可拉取的应用列表。"
+msgstr "Paging to query the list of applications that can be pulled."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1895
+msgid "7.5 获取外部应用仓库可拉取应用列表-v2"
+msgstr "7.5 Get the list of applications that can be pulled from the external application repository-v2"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1943
+msgid "8. 沙箱管理"
+msgstr "8.Sandbox Management"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1945
+msgid "管理沙箱环境。"
+msgstr "Manage the sandbox environment."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1947
+msgid "8.1 查询沙箱环境列表"
+msgstr "8.1 Query the sandbox environment list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1948
+msgid "查询沙箱环境列表。"
+msgstr "Query the list of sandbox environments."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "沙箱环境名称"
+msgstr "Manage the sandbox environment."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "ip"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "沙箱环境ip"
+msgstr "Manage the sandbox environment."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1981
+msgid "8.2 查询沙箱环境"
+msgstr "8.2 Query the sandbox environment"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:1982
+msgid "根据hostId查询沙箱环境。"
+msgstr "Query the sandbox environment based on hostId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "hostId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "沙箱环境id"
+msgstr "Manage the sandbox environment."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2013
+msgid "8.3 添加沙箱环境"
+msgstr "8.3 Add a sandbox environment"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2014
+msgid "新增一个沙箱环境。"
+msgstr "Add a sandbox environment."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "MepHost"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "沙箱管理请求结构体"
+msgstr "Sandbox management request structure"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2047
+msgid "8.4 删除沙箱环境"
+msgstr "8.4 Delete sandbox environment"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2048
+msgid "根据hostId删除沙箱环境。"
+msgstr "Delete the sandbox environment based on hostId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2063
+msgid "8.5 修改沙箱环境"
+msgstr "8.5 Modify the sandbox environment"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2064
+msgid "根据hostId修改沙箱环境。"
+msgstr "Modify the sandbox environment based on hostId."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2099
+msgid "8.6 上传沙箱环境配置文件"
+msgstr "8.6 Upload sandbox environment configuration file"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2100
+msgid "上传沙箱环境配置文件。"
+msgstr "Upload the sandbox environment configuration file."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "uploadFile"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "上传文件"
+msgstr "Papers"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2124
+msgid "9. 应用在线体验"
+msgstr "9.App online experience"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2126
+msgid "可以在线体验应用"
+msgstr "You can experience the application online"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2128
+msgid "9.1 实例化应用"
+msgstr "9.1 Instantiate the application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2129
+msgid "实例化应用，开始应用在线体验。"
+msgstr "Instantiate the application and start applying the online experience."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2153
+msgid "9.2 释放资源"
+msgstr "9.2 Release resources"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2154
+msgid "体验完成，释放资源。"
+msgstr "The experience is complete and resources are released."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2172
+msgid "9.3 获取应用工作状态"
+msgstr "9.3 Access to applications"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2173
+msgid "获取应用工作状态。"
+msgstr "Get the working status of the application."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2196
+msgid "10. 应用变现"
+msgstr "10. App monetization"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2198
+msgid "应用发布时可对应用定价，实现应用变现。"
+msgstr "The application can be priced when the application is released, and the application can be monetized."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2200
+msgid "10.1 订购应用"
+msgstr "10.1 Order application"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2202
+msgid "创建订单。"
+msgstr "Create Order."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "APPID"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "是"
+msgstr "Yes"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "appPackageId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "APP包ID"
+msgstr "APP package ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "mecHostIp"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "边缘节点IP"
+msgstr "Edge Node IP"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "mecHostCity"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "边缘节点位置"
+msgstr "edge node location"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2230
+msgid "10.2 退订应用"
+msgstr "10.2 Unsubscribe from apps"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2232
+msgid "对订单进行退订操作。"
+msgstr "Unsubscribe the order."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "orderId"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "订单ID"
+msgstr "Order ID"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "path param"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2253
+msgid "10.3 激活订单"
+msgstr "10.3 Activate order"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2255
+msgid "对订单进行激活操作。"
+msgstr "Activate the order."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2276
+msgid "10.4 查询订单列表"
+msgstr "10.4 Query order list"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2278
+msgid "获取订单列表。"
+msgstr "Get a list of orders."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "否"
+msgstr "no"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "orderNum"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "订单编号"
+msgstr "order number"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "订单状态"
+msgstr "Order Status"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "orderTimeBegin"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "下单时间范围的起始时间"
+msgstr "The start time of the order time range"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "orderTimeEnd"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "下单时间范围的结束时间"
+msgstr "The end time of the order time range"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md ../../Projects/APPSTORE/AppStore_Interfaces.md:2293
+msgid "QueryCtrlDto"
+msgstr ""
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2360
+msgid "10.5 查询边缘节点列表"
+msgstr "10.5 Query the list of edge nodes"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md:2362
+msgid "获取边缘节点信息."
+msgstr "Get edge node information."
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用id"
+msgstr "application Id"
+
+#: ../../Projects/APPSTORE/AppStore_Interfaces.md
+msgid "应用包id"
+msgstr "application package Id"

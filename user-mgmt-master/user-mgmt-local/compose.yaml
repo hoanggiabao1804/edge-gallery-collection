@@ -1,0 +1,91 @@
+name: user-mgmt-local
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:12.3}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: usermgmtdb
+      POSTGRES_USER: usermgmt
+      POSTGRES_PASSWORD: ${USER_MGMT_DB_PASSWORD:?Run prepare.py first}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [user-mgmt]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U usermgmt -d usermgmtdb']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.2-alpine}
+    restart: unless-stopped
+    command: [redis-server, --appendonly, 'yes']
+    volumes: [redis-data:/data]
+    networks: [user-mgmt]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  service-center:
+    image: ${SERVICE_CENTER_IMAGE:-servicecomb/service-center:1.2.0}
+    restart: unless-stopped
+    ports: ['127.0.0.1:${SC_PORT:-38100}:30100']
+    networks: [user-mgmt]
+
+  user-mgmt-be:
+    build:
+      context: ..
+      dockerfile: user-mgmt-local/Dockerfile
+      args:
+        MAVEN_IMAGE: ${MAVEN_IMAGE:-maven:3.8.8-eclipse-temurin-8}
+        JAVA_IMAGE: ${JAVA_IMAGE:-eclipse-temurin:8-jre}
+    restart: unless-stopped
+    user: '${USER_MGMT_UID:?Run prepare.py first}:${USER_MGMT_GID:?Run prepare.py first}'
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      service-center: {condition: service_started}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      POSTGRES_IP: postgres
+      POSTGRES_PORT: '5432'
+      POSTGRES_DB_NAME: usermgmtdb
+      POSTGRES_USERNAME: usermgmt
+      POSTGRES_PASSWORD: ${USER_MGMT_DB_PASSWORD}
+      JWT_ENCRYPT_PASSWORD: ${JWT_ENCRYPT_PASSWORD}
+      REDIS_IP: redis
+      REDIS_PORT: '6379'
+      OAUTH_MECM_ENABLED: 'true'
+      OAUTH_MECM_CLIENT_ID: mecm-fe
+      OAUTH_MECM_CLIENT_SECRET: ${OAUTH_MECM_CLIENT_SECRET}
+      OAUTH_MECM_CLIENT_URL: http://mepm-fe:8200
+      OAUTH_MECM_CLIENT_ACCESS_URL: http://127.0.0.1:38200
+      OAUTH_APPSTORE_ENABLED: 'false'
+      OAUTH_DEVELOPER_ENABLED: 'false'
+      OAUTH_ATP_ENABLED: 'false'
+      OAUTH_EDGEGALLERY_ENABLED: 'false'
+      SPRING_DATASOURCE_DATA: file:/opt/user-mgmt/bootstrap/usermgmtdb-data.sql
+      SSL_ENABLED: 'false'
+      LOG_DIR: /tmp
+    volumes:
+      - ./.local/public.pem:/opt/user-mgmt/keys/public.pem:ro
+      - ./.local/encrypted-private.pem:/opt/user-mgmt/keys/encrypted-private.pem:ro
+      - ./.local/usermgmtdb-data.sql:/opt/user-mgmt/bootstrap/usermgmtdb-data.sql:ro
+    ports: ['127.0.0.1:${USER_MGMT_PORT:-38067}:8067']
+    networks: [user-mgmt]
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS http://127.0.0.1:8067/health >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 50s
+
+networks:
+  user-mgmt: {}
+
+volumes:
+  postgres-data: {}
+  redis-data: {}

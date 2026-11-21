@@ -1,0 +1,16 @@
+# Postman User Management BE
+
+Import `user-mgmt-local.postman_environment.json` và một hoặc cả hai collection:
+
+- `user-mgmt-smoke.postman_collection.json`: U01–U06, kiểm tra JWT thật và AppLCM/AppRuleMgr. Chỉ U01/U02 là API của User Management.
+- `user-mgmt-api.postman_collection.json`: **17 route controller của User Management** (UM01–UM17) và **5 route framework** (O01–O05). Chạy từng request; không chạy Collection Runner cho cả bộ vì có request đổi mật khẩu, khóa/xóa user.
+
+Đọc `USER_MGMT_ADMIN_PASSWORD` trong `../.env` trên máy bạn, nhập vào environment variable `userMgmtAdminPassword` (Current value, không export). Không dùng mật khẩu `admin` seed upstream vì `prepare.py` đã thay hash. Chạy U01/U02 hoặc UM01/UM02 trước. CSRF dùng cookie `XSRF-TOKEN` và header `X-XSRF-TOKEN`; Postman phải giữ cookie jar của `127.0.0.1`.
+
+Để test registration/verification: chạy UM05, xem ảnh JPEG và nhập 4 số vào `umVerifyCode`; giữ cùng `AUTHSERVERSESSIONID`. UM06 kiểm tra mã. UM07–UM09 có query parameter `verifyCode` bắt buộc, và mã chỉ dùng được một lần; chạy lại UM05 trước mỗi lần. SMS/mail đang tắt trong local, nên UM07/UM08 không kiểm được gửi mã thực. UM09 tạo user thật trong PostgreSQL; đặt `umTestUsername` và `umTestPassword` riêng (`username`: 6–30 ký tự, bắt đầu bằng chữ; password: 6–18 ký tự có chữ, số và ký tự đặc biệt), script lưu `umUserId` khi trả 201. UM10 kiểm uniqueness; UM12 cần login admin.
+
+Để test API quản lý user: chạy UM05 lấy mã ảnh mới, rồi O01 (`POST /login`) với `umLoginUsername=admin`, mật khẩu `userMgmtAdminPassword` và `verifyCode={{umVerifyCode}}` trong cùng session, xác nhận response 200 rồi giữ `AUTHSERVERSESSIONID`; UM03 sẽ trả user đăng nhập. Đây là **session login** riêng; `mecmToken` của UM02 không thay thế được session. UM13–UM16 dùng `umUserId` của user test, không dùng admin seed. UM14 **thay toàn bộ quyền**: body mẫu giữ lại sáu role `TENANT` mà UM09 cấp; không gửi `permissions` rỗng/thiếu vì source xóa role cũ trước khi insert role mới. UM11 thay mật khẩu **user đang đăng nhập**: nếu muốn thử, đặt `umLoginUsername` và `umLoginPassword` bằng giá trị thật của `umTestUsername` và `umTestPassword` rồi chạy UM05 lấy mã mới rồi O01 để login bằng user test; sau đó dùng `type=1`, `oldPassword`, `newPassword`; đặt lại `umLoginUsername=admin`, xóa `umLoginPassword` và chạy UM05 lấy mã mới rồi O01 để login lại admin nếu muốn tiếp tục test quyền admin. UM17 chỉ chạy cuối cùng để xóa user test, UM04 logout. Nếu thử O02/O03, client `mecm-fe` chỉ hỗ trợ `authorization_code`; đặt `umOAuthClientSecret` từ `OAUTH_MECM_CLIENT_SECRET` trong `../.env` và dùng redirect URI `http://127.0.0.1:38200/login`. O05 cần OAuth token từ O03 và client credentials.
+
+U03/U05 có thể 404 vì chưa có host/AppD record, trong khi U04/U06 phải 401/403. Các request MECM khác dùng header `access_token: {{mecmToken}}`, không phải Postman Auth Type Bearer. Các request User Management cần session thì đặt Auth Type **No Auth**, giữ cookie jar và CSRF header.
+
+Script rời `token-pre-request.js` và `save-token-post-response.js` là cho U02 của smoke collection; collection API đầy đủ đã chứa script cần thiết ở từng request. Đọc [API-TEST-CHECKLIST.md](../API-TEST-CHECKLIST.md) để biết route nào đã pass smoke, route nào chỉ được kiểm kê từ source.

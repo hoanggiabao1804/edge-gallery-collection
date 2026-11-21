@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~    Copyright 2020-2021 Huawei Technologies Co., Ltd.
+  ~
+  ~    Licensed under the Apache License, Version 2.0 (the "License");
+  ~    you may not use this file except in compliance with the License.
+  ~    You may obtain a copy of the License at
+  ~
+  ~        http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~    Unless required by applicable law or agreed to in writing, software
+  ~    distributed under the License is distributed on an "AS IS" BASIS,
+  ~    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~    See the License for the specific language governing permissions and
+  ~    limitations under the License.
+  -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.edgegallery.appstore.infrastructure.persistence.app.AppMapper">
+
+    <select id="findByAppId"
+            resultType="org.edgegallery.appstore.infrastructure.persistence.app.AppPo"
+            parameterType="String">
+        select * from app_table where appid = #{appId}
+    </select>
+
+    <select id="findByAppNameAndProvider"
+            resultType="org.edgegallery.appstore.infrastructure.persistence.app.AppPo"
+            parameterType="String">
+        select * from app_table where appname = #{param1} and provider = #{param2} limit 1
+    </select>
+
+    <update id="update"
+            parameterType="org.edgegallery.appstore.infrastructure.persistence.app.AppPo">
+        update app_table
+        SET modifytime      = (select now()),
+            shortdesc       = #{shortDesc},
+            showtype        = #{showType},
+            provider        = #{provider},
+            appname         = #{appName},
+            applicationType = #{applicationType},
+            deployMode      = #{deployMode},
+            appIntroduction = #{appIntroduction},
+            downloadcount   = #{downloadCount},
+            affinity        = #{affinity},
+            industry        = #{industry},
+            contact         = #{contact},
+            userid          = #{userId},
+            username        = #{userName},
+            score           = #{score},
+            status          = #{status},
+            ishotapp        = #{isHotApp},
+            isfree          = #{isFree},
+            price           = #{price}
+        WHERE appid = #{appId}
+    </update>
+
+    <insert id="insert"
+            parameterType="org.edgegallery.appstore.infrastructure.persistence.app.AppPo">
+        insert into app_table
+        (appid, createtime, modifytime, shortdesc, showtype, provider, appname, applicationType, deployMode,
+         appIntroduction,
+         downloadcount, affinity, industry, contact, userid, username, score, status, isfree, price)
+        VALUES (#{appId}, (select now()), (select now()), #{shortDesc}, #{showType}, #{provider}, #{appName},
+                #{applicationType}, #{deployMode},
+                #{appIntroduction}, #{downloadCount}, #{affinity}, #{industry}, #{contact}, #{userId}, #{userName}, 5.0,
+                #{status}, #{isFree}, #{price})
+    </insert>
+
+    <delete id="remove" parameterType="String">
+        delete from
+        app_table
+        where
+        appid=#{appId}
+    </delete>
+
+
+    <select id="countTotalV2" resultType="java.lang.Integer"
+            parameterType="java.util.Map">
+        select count(*) from app_table
+        <where>
+            <if test="industry != null and industry.size()>0">
+                and industry in
+                <foreach collection="industry" item="industry" index="index" open="(" close=")" separator=",">
+                    #{industry}
+                </foreach>
+            </if>
+            <if test="affinity != null and affinity.size()>0">
+                or affinity in
+                <foreach collection="affinity" item="affinity" index="index" open="(" close=")" separator=",">
+                    #{affinity}
+                </foreach>
+            </if>
+            <if test="workloadType != null and workloadType.size()>0">
+                or deploymode in
+                <foreach collection="workloadType" item="workloadType" index="index" open="(" close=")" separator=",">
+                    #{workloadType}
+                </foreach>
+            </if>
+            <if test="type != null and type.size()>0">
+                or applicationtype in
+                <foreach collection="type" item="type" index="index" open="(" close=")" separator=",">
+                    #{type}
+                </foreach>
+            </if>
+            <if test="appName != null and appName != ''">
+                and appname ilike '%' || #{appName} || '%'
+            </if>
+            <if test="status != null and status.size()>0 ">
+                and status in
+                <foreach collection="status" item="status" index="index" open="(" close=")" separator=",">
+                    #{status}
+                </foreach>
+            </if>
+            <if test="showType != null and showType != '' ">
+                and showType in
+                <foreach collection="showType" item="showType" index="index" open="(" close=")" separator=",">
+                    #{showType}
+                </foreach>
+            </if>
+            <if test="userId != null and userId != '' ">
+                and appId in ( select appId from catalog_package_table where catalog_package_table.userId = #{userId})
+            </if>
+        </where>
+    </select>
+
+
+    <select id="findAllWithAppPaginationV2"
+            resultType="org.edgegallery.appstore.infrastructure.persistence.app.AppBasicPo"
+            parameterType="java.util.Map">
+        select appId,appName,applicationType,shortDesc,showType,provider,downloadCount,affinity,industry,contact,userId,
+        userName,createTime,modifyTime,score,status,deployMode,isHotApp,experienceAble,isFree,price from app_table
+        <where>
+
+            <if test="industry != null and industry.size()>0">
+                and industry in
+                <foreach collection="industry" item="industry" index="index" open="(" close=")" separator=",">
+                    #{industry}
+                </foreach>
+            </if>
+            <if test="affinity != null and affinity.size()>0">
+                and affinity in
+                <foreach collection="affinity" item="affinity" index="index" open="(" close=")" separator=",">
+                    #{affinity}
+                </foreach>
+            </if>
+            <if test="workloadType != null and workloadType.size()>0">
+                and deploymode in
+                <foreach collection="workloadType" item="workloadType" index="index" open="(" close=")" separator=",">
+                    #{workloadType}
+                </foreach>
+            </if>
+            <if test="type != null and type.size()>0">
+                and applicationtype in
+                <foreach collection="type" item="type" index="index" open="(" close=")" separator=",">
+                    #{type}
+                </foreach>
+            </if>
+            <if test="appName != null and appName != ''">
+                and appname ilike '%' || #{appName} || '%'
+            </if>
+            <if test="status != null and status.size()>0 ">
+                and status in
+                <foreach collection="status" item="status" index="index" open="(" close=")" separator=",">
+                    #{status}
+                </foreach>
+            </if>
+            <if test="showType != null and showType.size()>0 ">
+                and showType in
+                <foreach collection="showType" item="showType" index="index" open="(" close=")" separator=",">
+                    #{showType}
+                </foreach>
+            </if>
+            <if test="userId != null  and userId != ''">
+                and appId in ( select appId from catalog_package_table where catalog_package_table.userId = #{userId})
+            </if>
+        </where>
+        <if test="queryCtrl != null">
+            <if test="queryCtrl.sortItem != null and queryCtrl.sortItem != '' and queryCtrl.sortType != null and queryCtrl.sortType != ''">
+                order by ${queryCtrl.sortItem} ${queryCtrl.sortType},createTime ${queryCtrl.sortType}
+            </if>
+            <if test="queryCtrl.offset >=0 and queryCtrl.limit > 0">
+                limit #{queryCtrl.limit} offset #{queryCtrl.offset}
+            </if>
+        </if>
+    </select>
+
+    <select id="countTotalAppForUser" resultType="java.lang.Integer"
+            parameterType="java.util.Map">
+        select count(*) from app_table where userid = #{userId}
+    </select>
+
+    <select id="countTotal" resultType="java.lang.Integer"
+            parameterType="java.util.Map">
+        select count(*) from app_table
+        <where>
+            <if test="appName != null">
+                and appname = #{appName}
+            </if>
+            <if test="provider != null">
+                and provider = #{provider}
+            </if>
+            <if test="applicationType != null">
+                and applicationtype = #{applicationType}
+            </if>
+            <if test="affinity != null">
+                and affinity = #{affinity}
+            </if>
+            <if test="userId != null">
+                and userid = #{userId}
+            </if>
+        </where>
+        limit #{limit} offset #{offset}
+    </select>
+
+
+    <select id="findAllWithAppPagination"
+            resultType="org.edgegallery.appstore.infrastructure.persistence.app.AppPo"
+            parameterType="java.util.Map">
+        select * from app_table
+        <where>
+            <if test="appId != null">
+                and appid = #{appId}
+            </if>
+            <if test="appName != null">
+                and appname = #{appName}
+            </if>
+            <if test="provider != null">
+                and provider = #{provider}
+            </if>
+            <if test="applicationType != null">
+                and applicationtype = #{applicationType}
+            </if>
+            <if test="affinity != null">
+                and affinity = #{affinity}
+            </if>
+            <if test="userId != null">
+                and appId in ( select appId from catalog_package_table where catalog_package_table.userId = #{userId})
+            </if>
+        </where>
+        order by createtime DESC
+        limit #{limit} offset #{offset}
+    </select>
+</mapper>

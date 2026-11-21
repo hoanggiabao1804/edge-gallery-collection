@@ -1,0 +1,7 @@
+.git
+src/test
+apm-local/.env
+apm-local/*.md
+apm-local/postman
+apm-local/*.py
+target

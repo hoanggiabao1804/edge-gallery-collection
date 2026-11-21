@@ -1,0 +1,18 @@
+tosca_definitions_version: tosca_simple_yaml_1_2
+description: MEC hello app configuration for local LCM demonstration
+metadata:
+  template_name: mec-hello-app
+  template_author: local
+  template_version: 1.0.0
+topology_template:
+  node_templates:
+    app_configuration:
+      type: tosca.nodes.nfv.app.configuration
+      properties:
+        appName: mec-hello-app
+        appSupportMp1: true
+        appServiceRequired: []
+        appServiceOptional: []
+        appServiceProduced: []
+        appFeatureRequired: []
+        appFeatureOptional: []

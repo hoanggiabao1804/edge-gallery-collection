@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "AppStore FE local integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Read-only FE/proxy and real User Management JWT flow. For all AppStore BE routes import appstore-be-master/appstore-local/postman collection."
+  },
+  "item": [
+    {
+      "name": "AF01 - Check AppStore FE health",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/healthz",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "AF02 - Load AppStore dashboard HTML",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "AF03 - Open local login form",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/local-login.html",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "AF04 - Get User Management CSRF cookie",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/health",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const xsrf=pm.cookies.get('XSRF-TOKEN') || (pm.response.headers.get('Set-Cookie')||'').match(/XSRF-TOKEN=([^;]+)/)?.[1];",
+              "if (!xsrf) throw new Error('Không có XSRF-TOKEN');",
+              "pm.environment.set('appstoreXsrfToken',xsrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AF05 - Get AppStore JWT from User Management",
+      "request": {
+        "method": "POST",
+        "url": "{{appstoreFeBase}}/v1/accesstoken",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userFlag\":\"{{appstoreUsername}}\",\"password\":\"{{appstorePassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const csrf = pm.environment.get('appstoreXsrfToken');",
+              "const user = pm.environment.get('appstoreUsername');",
+              "const password = pm.environment.get('appstorePassword');",
+              "if (!csrf) throw new Error('Chạy AF04 trước để lấy XSRF-TOKEN');",
+              "if (!user || !password) throw new Error('Điền appstoreUsername và appstorePassword');",
+              "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value: csrf});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code !== 200) throw new Error('User Management không cấp JWT');",
+              "const body = pm.response.json();",
+              "if (!body.accessToken) throw new Error('Response thiếu accessToken');",
+              "const payload = JSON.parse(atob(body.accessToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));",
+              "const roles = Array.isArray(payload.authorities) ? payload.authorities : [];",
+              "if (!roles.some(role => /^ROLE_APPSTORE_(ADMIN|TENANT|GUEST)$/.test(role))) throw new Error('JWT không có quyền APPSTORE_*');",
+              "pm.environment.set('appstoreToken', body.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AF06 - Check AppStore BE through FE proxy",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/mec-appstore/health",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "AF07 - List public pullable packages",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/mec-appstore/mec/appstore/v1/packages/pullable",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "AF08 - List protected AppStore applications",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/mec-appstore/mec/appstore/v1/apps",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const token = pm.environment.get('appstoreToken');",
+              "if (!token) throw new Error('Chạy AF05 để lấy JWT User Management có role APPSTORE_*');",
+              "pm.request.headers.upsert({key:'access_token', value:token});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AF09 - Load gateway error-code placeholder",
+      "request": {
+        "method": "GET",
+        "url": "{{appstoreFeBase}}/mec/res/v2/error-info?modules=%5Bappstore%2Catp%5D",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}

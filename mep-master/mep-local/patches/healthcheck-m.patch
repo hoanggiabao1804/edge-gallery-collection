@@ -1,0 +1,22 @@
+--- a/healthcheck-m/controllers/run.go
++++ b/healthcheck-m/controllers/run.go
+@@ -24,7 +24,9 @@
+ 	"healthcheck-m/util"
+ 	"io/ioutil"
+ 	"net/http"
++	"os"
+ 	"strconv"
++	"strings"
+ )
+ 
+ type RunController struct {
+@@ -200,6 +202,9 @@
+ 
+ func (c *RunController) getMecHostList(tenantId string, accessToken string, client *http.Client) (*http.Response, error) {
+ 	url := "https://" + util.GetLocalIp() + ":" + util.GetInventoryPort() + "/inventory/v1/tenants/" + tenantId + "/mechosts"
++	if endpoint := os.Getenv("INVENTORY_URL"); endpoint != "" {
++		url = strings.TrimRight(endpoint, "/") + "/inventory/v1/tenants/" + tenantId + "/mechosts"
++	}
+ 	log.Info("url is:" + url)
+ 	request, _ := http.NewRequest("GET", url, nil)
+ 	request.Header.Add("access_token", accessToken)

@@ -1,0 +1,26 @@
+name: appstore-fe-local
+services:
+  appstore-fe:
+    build:
+      context: ..
+      dockerfile: appstore-fe-local/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:14-bullseye}
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    ports:
+      - '127.0.0.1:${APPSTORE_FE_PORT:-38198}:8080'
+    networks: [appstore, user-mgmt]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/healthz']
+      interval: 10s
+      timeout: 4s
+      retries: 10
+networks:
+  appstore:
+    external: true
+    name: appstore-local_appstore
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt

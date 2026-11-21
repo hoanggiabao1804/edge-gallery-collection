@@ -1,0 +1,7 @@
+.git
+src/test
+target
+appo-local/.env
+appo-local/*.md
+appo-local/postman
+appo-local/*.py

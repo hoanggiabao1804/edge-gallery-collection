@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+mepm-fe-local/.env
+mepm-fe-local/VALIDATION.md
+mepm-fe-local/postman
+**/__pycache__
+**/*.pyc

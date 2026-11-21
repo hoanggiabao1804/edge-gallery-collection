@@ -1,0 +1,51 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -172,37 +172,19 @@
+ // Validate access token
+ func ValidateAccessToken(accessToken string, allowedRoles []string) error {
+ 	if accessToken == "" {
+-		return nil
+-	}
+-
++		return errors.New(InvalidToken)
++	}
+ 	claims := jwt.MapClaims{}
+-	token, err := jwt.ParseWithClaims(accessToken, claims, func(_ *jwt.Token) (interface{}, error) {
+-		return jwtPublicKey, nil
++	token, err := jwt.ParseWithClaims(accessToken, claims, func(token *jwt.Token) (interface{}, error) {
++		if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
++			return nil, errors.New(InvalidToken)
++		}
++		return jwt.ParseRSAPublicKeyFromPEM([]byte(jwtPublicKey))
+ 	})
+-
+-	if token != nil && !token.Valid {
+-		err := validateTokenClaims(claims, allowedRoles)
+-		if err != nil {
+-			return err
+-		}
+-	} else if er, ok := err.(*jwt.ValidationError); ok {
+-		if er.Errors&jwt.ValidationErrorMalformed != 0 {
+-			log.Error("Invalid token")
+-			return errors.New(InvalidToken)
+-		} else if er.Errors&(jwt.ValidationErrorExpired|jwt.ValidationErrorNotValidYet) != 0 {
+-			log.Error("token expired or inactive")
+-			return errors.New("token expired or inactive")
+-		} else {
+-			log.Error("Couldn't handle this token: ", err)
+-			return errors.New(err.Error())
+-		}
+-	} else {
+-		log.Error("Couldn't handle this token: ", err)
+-		return errors.New(err.Error())
+-	}
+-
+-	log.Debug("Token validated successfully")
+-	return nil
++	if err != nil || token == nil || !token.Valid {
++		return errors.New(InvalidToken)
++	}
++	return validateTokenClaims(claims, allowedRoles)
+ }
+ 
+ // Validate token claims

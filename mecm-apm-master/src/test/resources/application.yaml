@@ -1,0 +1,39 @@
+###spring config######
+server:
+  port: 8092
+  ssl:
+    enabled: true
+spring:
+  datasource:
+    url: jdbc:h2:mem:test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    initialization-mode: always
+    schema: classpath:V1__Add_App_Package_Task_Table.sql
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+
+apm:
+  async:
+    corepool-size: 50
+    maxpool-size: 50
+    queue-capacity: 500
+  inventory-endpoint: ${INVENTORY_ENDPOINT:1.1.1.1}
+  inventory-port: ${INVENTORY_PORT:8080}
+  package-dir: classpath:packages
+  push-image: false
+  edge-repo-password: ${EDGE_REPO_PASSWORD:}
+  edge-repo-username: ${EDGE_REPO_USERNAME:}
+
+security:
+  oauth2:
+    resource:
+      jwt:
+        key-value: test

@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_16zivy2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="3.4.1">
+  <bpmn:process id="terminateApplicationInstance" name="Terminate application instance" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Start create app instance">
+      <bpmn:outgoing>SequenceFlow_0yp1qgj</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="ServiceTask_0nhqz05" name="Get input parameters" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.GetRequestInputs">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="requestAction">TerminateAppInstance</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0yp1qgj</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_12qjxg8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0yp1qgj" sourceRef="StartEvent_1" targetRef="ServiceTask_0nhqz05" />
+    <bpmn:serviceTask id="ServiceTask_15xjxb8" name="Get record AppInstanceInfo DB" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.AppInstanceInfoDbAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="operationType">get</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_12qjxg8</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1hsaq1d</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_12qjxg8" sourceRef="ServiceTask_0nhqz05" targetRef="ServiceTask_15xjxb8" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_046yq0u" default="SequenceFlow_1xpb5w4">
+      <bpmn:incoming>SequenceFlow_1hsaq1d</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0o03oc1</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1xpb5w4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1hsaq1d" sourceRef="ServiceTask_15xjxb8" targetRef="ExclusiveGateway_046yq0u" />
+    <bpmn:intermediateThrowEvent id="IntermediateThrowEvent_19uvdub" name="Get configurations from inventory">
+      <bpmn:incoming>SequenceFlow_1xpb5w4</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_1k5uv33" name="inventorylink" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="ServiceTask_1fd9t6z" name="Send process flow error response" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.ProcessflowResponse">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="responseType">failure</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0o03oc1</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1oxkih0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0o03oc1" sourceRef="ExclusiveGateway_046yq0u" targetRef="ServiceTask_1fd9t6z">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1xpb5w4" sourceRef="ExclusiveGateway_046yq0u" targetRef="IntermediateThrowEvent_19uvdub" />
+    <bpmn:endEvent id="EndEvent_1b849kg">
+      <bpmn:incoming>SequenceFlow_1oxkih0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1oxkih0" sourceRef="ServiceTask_1fd9t6z" targetRef="EndEvent_1b849kg" />
+    <bpmn:intermediateCatchEvent id="IntermediateCatchEvent_03bebw1" name="terminate">
+      <bpmn:outgoing>SequenceFlow_0l6jpoi</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_0ehcmyz" name="terminatelink" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="ServiceTask_1odvu36" name="Send request to mepm" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.MepmAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="action">terminate</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0kzqtd8</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_11698eo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0v6rd45</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_07yv5be" default="SequenceFlow_11698eo">
+      <bpmn:incoming>SequenceFlow_0l6jpoi</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1o38dv5</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_11698eo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_11hesq7" name="End">
+      <bpmn:incoming>SequenceFlow_1pcayea</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="ServiceTask_1qd48rw" name="Send process flow error response" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.ProcessflowResponse">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="responseType">failure</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0x9obd5</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_07s8qpg</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0nallyd</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1a9cfbo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_0j7yywg" name="End">
+      <bpmn:incoming>SequenceFlow_0vzmj9k</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1a9cfbo" sourceRef="ServiceTask_1qd48rw" targetRef="ServiceTask_1q4tan5" />
+    <bpmn:serviceTask id="ServiceTask_0mtb9wc" name="Delete record AppInstanceInfo DB" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.AppInstanceInfoDbAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="operationType">delete</camunda:inputParameter>
+          <camunda:inputParameter name="operational_status">terminated</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1f80l55</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1fgwhtf</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1fgwhtf" sourceRef="ServiceTask_0mtb9wc" targetRef="ServiceTask_1d9zojl" />
+    <bpmn:serviceTask id="ServiceTask_1q4tan5" name="Update record AppInstanceInfo DB" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.AppInstanceInfoDbAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="operationType">update</camunda:inputParameter>
+          <camunda:inputParameter name="operational_status">Instantiated</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1a9cfbo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0vzmj9k</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0vzmj9k" sourceRef="ServiceTask_1q4tan5" targetRef="EndEvent_0j7yywg" />
+    <bpmn:serviceTask id="ServiceTask_0xoze4d" name="Send process flow response" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.ProcessflowResponse">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="responseType">success</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0rplmib</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1pcayea</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1pcayea" sourceRef="ServiceTask_0xoze4d" targetRef="EndEvent_11hesq7" />
+    <bpmn:sequenceFlow id="SequenceFlow_0x9obd5" sourceRef="ExclusiveGateway_05evd55" targetRef="ServiceTask_1qd48rw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1o38dv5" sourceRef="ExclusiveGateway_07yv5be" targetRef="ServiceTask_0hzlna7">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("inventory_app_rules")!=null}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="ServiceTask_1d9zojl" name="Delete application instance  inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">application</camunda:inputParameter>
+          <camunda:inputParameter name="operType">DELETE</camunda:inputParameter>
+          <camunda:inputParameter name="status">Created</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1fgwhtf</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0rplmib</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_1dkkkhd" name="delete app rules from inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">apprules</camunda:inputParameter>
+          <camunda:inputParameter name="operType">DELETEALL</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1u0kszj</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1ubbrrn</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_0hzlna7" name="Send delete apprules to app rule manager&#10;" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.MepmAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="action">deleteAppRules</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1o38dv5</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0frf185</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0frf185" sourceRef="ServiceTask_0hzlna7" targetRef="ExclusiveGateway_05evd55" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_084c8r7" default="SequenceFlow_0kzqtd8">
+      <bpmn:incoming>SequenceFlow_1ubbrrn</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0kzqtd8</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_07s8qpg</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_0kzqtd8" sourceRef="ExclusiveGateway_084c8r7" targetRef="ServiceTask_1odvu36" />
+    <bpmn:sequenceFlow id="SequenceFlow_11698eo" sourceRef="ExclusiveGateway_07yv5be" targetRef="ServiceTask_1odvu36" />
+    <bpmn:sequenceFlow id="SequenceFlow_0rplmib" sourceRef="ServiceTask_1d9zojl" targetRef="ServiceTask_0xoze4d" />
+    <bpmn:sequenceFlow id="SequenceFlow_1ubbrrn" sourceRef="ServiceTask_1dkkkhd" targetRef="ExclusiveGateway_084c8r7" />
+    <bpmn:sequenceFlow id="SequenceFlow_0l6jpoi" sourceRef="IntermediateCatchEvent_03bebw1" targetRef="ExclusiveGateway_07yv5be" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_05evd55">
+      <bpmn:incoming>SequenceFlow_0frf185</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1u0kszj</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0x9obd5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1u0kszj" sourceRef="ExclusiveGateway_05evd55" targetRef="ServiceTask_1dkkkhd" />
+    <bpmn:sequenceFlow id="SequenceFlow_07s8qpg" sourceRef="ExclusiveGateway_084c8r7" targetRef="ServiceTask_1qd48rw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_1siu8yn" default="SequenceFlow_1f80l55">
+      <bpmn:incoming>SequenceFlow_0v6rd45</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1f80l55</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0nallyd</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1f80l55" sourceRef="ExclusiveGateway_1siu8yn" targetRef="ServiceTask_0mtb9wc" />
+    <bpmn:sequenceFlow id="SequenceFlow_0nallyd" sourceRef="ExclusiveGateway_1siu8yn" targetRef="ServiceTask_1qd48rw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_0v6rd45" sourceRef="ServiceTask_1odvu36" targetRef="ExclusiveGateway_1siu8yn" />
+    <bpmn:serviceTask id="ServiceTask_0hmjjg2" name="Get MEC host Configuration from inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">mecHost</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0bp1dn8</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0jeq12p</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_16s9v8q" name="Get MEPM configuration from inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">mepm</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_14z1o4u</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0qai25g</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_0avha5t" default="SequenceFlow_14z1o4u">
+      <bpmn:incoming>SequenceFlow_0jeq12p</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_14z1o4u</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0bca0f3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="IntermediateCatchEvent_00qxrdf" name="Get configuration from inventory">
+      <bpmn:outgoing>SequenceFlow_0bp1dn8</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_1hz2grw" name="inventorylink" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_0is6dmu" default="SequenceFlow_1v314un">
+      <bpmn:incoming>SequenceFlow_0qai25g</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1v314un</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_10tp1uu</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="IntermediateThrowEvent_0aiorpl" name="terminate">
+      <bpmn:incoming>SequenceFlow_1xy24j2</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_1nn0yxh" name="terminatelink" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:serviceTask id="ServiceTask_1pewwki" name="Send process flow error response" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.ProcessflowResponse">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="responseType">failure</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0ov7ie9</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1savdr9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_1vi8i0l" name="End">
+      <bpmn:incoming>SequenceFlow_1savdr9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0bp1dn8" sourceRef="IntermediateCatchEvent_00qxrdf" targetRef="ServiceTask_0hmjjg2" />
+    <bpmn:sequenceFlow id="SequenceFlow_0jeq12p" sourceRef="ServiceTask_0hmjjg2" targetRef="ExclusiveGateway_0avha5t" />
+    <bpmn:sequenceFlow id="SequenceFlow_14z1o4u" sourceRef="ExclusiveGateway_0avha5t" targetRef="ServiceTask_16s9v8q" />
+    <bpmn:sequenceFlow id="SequenceFlow_0qai25g" sourceRef="ServiceTask_16s9v8q" targetRef="ExclusiveGateway_0is6dmu" />
+    <bpmn:sequenceFlow id="SequenceFlow_0bca0f3" sourceRef="ExclusiveGateway_0avha5t" targetRef="ExclusiveGateway_0o8axga">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1v314un" sourceRef="ExclusiveGateway_0is6dmu" targetRef="ServiceTask_0np9dc2" />
+    <bpmn:sequenceFlow id="SequenceFlow_10tp1uu" sourceRef="ExclusiveGateway_0is6dmu" targetRef="ExclusiveGateway_0o8axga">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("ResponseCode")!='200'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1savdr9" sourceRef="ServiceTask_1pewwki" targetRef="EndEvent_1vi8i0l" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_0o8axga">
+      <bpmn:incoming>SequenceFlow_0bca0f3</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_10tp1uu</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1e3t95t</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1e3t95t" sourceRef="ExclusiveGateway_0o8axga" targetRef="ExclusiveGateway_0zhsf8r" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_0zhsf8r" default="SequenceFlow_0ov7ie9">
+      <bpmn:incoming>SequenceFlow_1e3t95t</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0ov7ie9</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_120ejne</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_0ov7ie9" sourceRef="ExclusiveGateway_0zhsf8r" targetRef="ServiceTask_1pewwki" />
+    <bpmn:serviceTask id="ServiceTask_0nt60lx" name="Delete record AppInstanceInfo DB" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.AppInstanceInfoDbAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="operationType">delete</camunda:inputParameter>
+          <camunda:inputParameter name="operational_status">terminated</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_120ejne</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_15q3lxx</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_120ejne" sourceRef="ExclusiveGateway_0zhsf8r" targetRef="ServiceTask_0nt60lx">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{execution.getVariable("app_instance_info").getOperationalStatus()!="Instantiated"}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="ServiceTask_1kgm7t2" name="Delete application instance  inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">application</camunda:inputParameter>
+          <camunda:inputParameter name="operType">DELETE</camunda:inputParameter>
+          <camunda:inputParameter name="status">Terminated</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_15q3lxx</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0u2ci7q</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_1g7qfac" name="Send process flow success response in case Instantiate failure scenarios" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.ProcessflowResponse">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="responseType">success</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0u2ci7q</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0m22tt6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_1sol20l" name="End">
+      <bpmn:incoming>SequenceFlow_0m22tt6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0u2ci7q" sourceRef="ServiceTask_1kgm7t2" targetRef="ServiceTask_1g7qfac" />
+    <bpmn:sequenceFlow id="SequenceFlow_0m22tt6" sourceRef="ServiceTask_1g7qfac" targetRef="EndEvent_1sol20l" />
+    <bpmn:sequenceFlow id="SequenceFlow_15q3lxx" sourceRef="ServiceTask_0nt60lx" targetRef="ServiceTask_1kgm7t2" />
+    <bpmn:serviceTask id="ServiceTask_0np9dc2" name="Get AppRules from inventory" camunda:class="org.edgegallery.mecm.appo.bpmn.tasks.InventoryAdapter">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="inventory">apprules</camunda:inputParameter>
+          <camunda:inputParameter name="operType">GET</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1v314un</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1xy24j2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1xy24j2" sourceRef="ServiceTask_0np9dc2" targetRef="IntermediateThrowEvent_0aiorpl" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="terminateApplicationInstance">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="204" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="184" y="145" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0nhqz05_di" bpmnElement="ServiceTask_0nhqz05">
+        <dc:Bounds x="292" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0yp1qgj_di" bpmnElement="SequenceFlow_0yp1qgj">
+        <di:waypoint x="240" y="120" />
+        <di:waypoint x="292" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_15xjxb8_di" bpmnElement="ServiceTask_15xjxb8">
+        <dc:Bounds x="462" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_12qjxg8_di" bpmnElement="SequenceFlow_12qjxg8">
+        <di:waypoint x="392" y="120" />
+        <di:waypoint x="462" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_046yq0u_di" bpmnElement="ExclusiveGateway_046yq0u" isMarkerVisible="true">
+        <dc:Bounds x="655" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1hsaq1d_di" bpmnElement="SequenceFlow_1hsaq1d">
+        <di:waypoint x="562" y="120" />
+        <di:waypoint x="655" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateThrowEvent_19uvdup_di" bpmnElement="IntermediateThrowEvent_19uvdub">
+        <dc:Bounds x="820" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="801" y="143" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1fd9t6z_di" bpmnElement="ServiceTask_1fd9t6z">
+        <dc:Bounds x="630" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0o03oc1_di" bpmnElement="SequenceFlow_0o03oc1">
+        <di:waypoint x="680" y="145" />
+        <di:waypoint x="680" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1xpb5w4_di" bpmnElement="SequenceFlow_1xpb5w4">
+        <di:waypoint x="705" y="120" />
+        <di:waypoint x="820" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1b849kg_di" bpmnElement="EndEvent_1b849kg">
+        <dc:Bounds x="820" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1oxkih0_di" bpmnElement="SequenceFlow_1oxkih0">
+        <di:waypoint x="730" y="220" />
+        <di:waypoint x="820" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_03bebw0_di" bpmnElement="IntermediateCatchEvent_03bebw1">
+        <dc:Bounds x="152" y="862" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="152" y="905" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1odvu36_di" bpmnElement="ServiceTask_1odvu36">
+        <dc:Bounds x="720" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_07yv5be_di" bpmnElement="ExclusiveGateway_07yv5be" isMarkerVisible="true">
+        <dc:Bounds x="215" y="855" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_11hesq7_di" bpmnElement="EndEvent_11hesq7">
+        <dc:Bounds x="1322" y="862" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1330" y="905" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1qd48rw_di" bpmnElement="ServiceTask_1qd48rw">
+        <dc:Bounds x="610" y="970" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0j7yywg_di" bpmnElement="EndEvent_0j7yywg">
+        <dc:Bounds x="972" y="992" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="981" y="1035" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1a9cfbo_di" bpmnElement="SequenceFlow_1a9cfbo">
+        <di:waypoint x="710" y="1010" />
+        <di:waypoint x="810" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0mtb9wc_di" bpmnElement="ServiceTask_0mtb9wc">
+        <dc:Bounds x="920" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fgwhtf_di" bpmnElement="SequenceFlow_1fgwhtf">
+        <di:waypoint x="1020" y="880" />
+        <di:waypoint x="1040" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1q4tan5_di" bpmnElement="ServiceTask_1q4tan5">
+        <dc:Bounds x="810" y="970" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0vzmj9k_di" bpmnElement="SequenceFlow_0vzmj9k">
+        <di:waypoint x="910" y="1010" />
+        <di:waypoint x="972" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0xoze4d_di" bpmnElement="ServiceTask_0xoze4d">
+        <dc:Bounds x="1170" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1pcayea_di" bpmnElement="SequenceFlow_1pcayea">
+        <di:waypoint x="1270" y="880" />
+        <di:waypoint x="1322" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0x9obd5_di" bpmnElement="SequenceFlow_0x9obd5">
+        <di:waypoint x="460" y="905" />
+        <di:waypoint x="460" y="1010" />
+        <di:waypoint x="610" y="1010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1o38dv5_di" bpmnElement="SequenceFlow_1o38dv5">
+        <di:waypoint x="265" y="880" />
+        <di:waypoint x="311" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1d9zojl_di" bpmnElement="ServiceTask_1d9zojl">
+        <dc:Bounds x="1040" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1dkkkhd_di" bpmnElement="ServiceTask_1dkkkhd">
+        <dc:Bounds x="510" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0hzlna7_di" bpmnElement="ServiceTask_0hzlna7">
+        <dc:Bounds x="311" y="840" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0frf185_di" bpmnElement="SequenceFlow_0frf185">
+        <di:waypoint x="411" y="880" />
+        <di:waypoint x="435" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_084c8r7_di" bpmnElement="ExclusiveGateway_084c8r7" isMarkerVisible="true">
+        <dc:Bounds x="635" y="855" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0kzqtd8_di" bpmnElement="SequenceFlow_0kzqtd8">
+        <di:waypoint x="685" y="880" />
+        <di:waypoint x="720" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_11698eo_di" bpmnElement="SequenceFlow_11698eo">
+        <di:waypoint x="240" y="855" />
+        <di:waypoint x="240" y="810" />
+        <di:waypoint x="770" y="810" />
+        <di:waypoint x="770" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0rplmib_di" bpmnElement="SequenceFlow_0rplmib">
+        <di:waypoint x="1140" y="880" />
+        <di:waypoint x="1170" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1ubbrrn_di" bpmnElement="SequenceFlow_1ubbrrn">
+        <di:waypoint x="610" y="880" />
+        <di:waypoint x="635" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0l6jpoi_di" bpmnElement="SequenceFlow_0l6jpoi">
+        <di:waypoint x="188" y="880" />
+        <di:waypoint x="215" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_05evd55_di" bpmnElement="ExclusiveGateway_05evd55" isMarkerVisible="true">
+        <dc:Bounds x="435" y="855" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1u0kszj_di" bpmnElement="SequenceFlow_1u0kszj">
+        <di:waypoint x="485" y="880" />
+        <di:waypoint x="510" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_07s8qpg_di" bpmnElement="SequenceFlow_07s8qpg">
+        <di:waypoint x="660" y="905" />
+        <di:waypoint x="660" y="970" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1siu8yn_di" bpmnElement="ExclusiveGateway_1siu8yn" isMarkerVisible="true">
+        <dc:Bounds x="845" y="855" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1f80l55_di" bpmnElement="SequenceFlow_1f80l55">
+        <di:waypoint x="895" y="880" />
+        <di:waypoint x="920" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0nallyd_di" bpmnElement="SequenceFlow_0nallyd">
+        <di:waypoint x="870" y="905" />
+        <di:waypoint x="870" y="940" />
+        <di:waypoint x="660" y="940" />
+        <di:waypoint x="660" y="970" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0v6rd45_di" bpmnElement="SequenceFlow_0v6rd45">
+        <di:waypoint x="820" y="880" />
+        <di:waypoint x="845" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0hmjjg2_di" bpmnElement="ServiceTask_0hmjjg2">
+        <dc:Bounds x="254" y="360" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_16s9v8q_di" bpmnElement="ServiceTask_16s9v8q">
+        <dc:Bounds x="484" y="360" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0avha5t_di" bpmnElement="ExclusiveGateway_0avha5t" isMarkerVisible="true">
+        <dc:Bounds x="391" y="375" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_00qxrdf_di" bpmnElement="IntermediateCatchEvent_00qxrdf">
+        <dc:Bounds x="156" y="382" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="137" y="425" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0is6dmu_di" bpmnElement="ExclusiveGateway_0is6dmu" isMarkerVisible="true">
+        <dc:Bounds x="645" y="375" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IntermediateThrowEvent_0aiorpl_di" bpmnElement="IntermediateThrowEvent_0aiorpl">
+        <dc:Bounds x="1072" y="382" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1077" y="423" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1pewwki_di" bpmnElement="ServiceTask_1pewwki">
+        <dc:Bounds x="810" y="500" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1vi8i0l_di" bpmnElement="EndEvent_1vi8i0l">
+        <dc:Bounds x="972" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="981" y="565" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0bp1dn8_di" bpmnElement="SequenceFlow_0bp1dn8">
+        <di:waypoint x="192" y="400" />
+        <di:waypoint x="254" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0jeq12p_di" bpmnElement="SequenceFlow_0jeq12p">
+        <di:waypoint x="354" y="400" />
+        <di:waypoint x="391" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_14z1o4u_di" bpmnElement="SequenceFlow_14z1o4u">
+        <di:waypoint x="441" y="400" />
+        <di:waypoint x="484" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0qai25g_di" bpmnElement="SequenceFlow_0qai25g">
+        <di:waypoint x="584" y="400" />
+        <di:waypoint x="645" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0bca0f3_di" bpmnElement="SequenceFlow_0bca0f3">
+        <di:waypoint x="416" y="425" />
+        <di:waypoint x="416" y="540" />
+        <di:waypoint x="645" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1v314un_di" bpmnElement="SequenceFlow_1v314un">
+        <di:waypoint x="695" y="400" />
+        <di:waypoint x="830" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_10tp1uu_di" bpmnElement="SequenceFlow_10tp1uu">
+        <di:waypoint x="670" y="425" />
+        <di:waypoint x="670" y="515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1savdr9_di" bpmnElement="SequenceFlow_1savdr9">
+        <di:waypoint x="910" y="540" />
+        <di:waypoint x="972" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0o8axga_di" bpmnElement="ExclusiveGateway_0o8axga" isMarkerVisible="true">
+        <dc:Bounds x="645" y="515" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1e3t95t_di" bpmnElement="SequenceFlow_1e3t95t">
+        <di:waypoint x="695" y="540" />
+        <di:waypoint x="715" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0zhsf8r_di" bpmnElement="ExclusiveGateway_0zhsf8r" isMarkerVisible="true">
+        <dc:Bounds x="715" y="515" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ov7ie9_di" bpmnElement="SequenceFlow_0ov7ie9">
+        <di:waypoint x="765" y="540" />
+        <di:waypoint x="810" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0nt60lx_di" bpmnElement="ServiceTask_0nt60lx">
+        <dc:Bounds x="690" y="610" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_120ejne_di" bpmnElement="SequenceFlow_120ejne">
+        <di:waypoint x="740" y="565" />
+        <di:waypoint x="740" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1kgm7t2_di" bpmnElement="ServiceTask_1kgm7t2">
+        <dc:Bounds x="810" y="610" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1g7qfac_di" bpmnElement="ServiceTask_1g7qfac">
+        <dc:Bounds x="936" y="610" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1sol20l_di" bpmnElement="EndEvent_1sol20l">
+        <dc:Bounds x="1092" y="632" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1100" y="675" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0u2ci7q_di" bpmnElement="SequenceFlow_0u2ci7q">
+        <di:waypoint x="910" y="650" />
+        <di:waypoint x="936" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0m22tt6_di" bpmnElement="SequenceFlow_0m22tt6">
+        <di:waypoint x="1036" y="650" />
+        <di:waypoint x="1092" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_15q3lxx_di" bpmnElement="SequenceFlow_15q3lxx">
+        <di:waypoint x="790" y="650" />
+        <di:waypoint x="810" y="650" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0np9dc2_di" bpmnElement="ServiceTask_0np9dc2">
+        <dc:Bounds x="830" y="360" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1xy24j2_di" bpmnElement="SequenceFlow_1xy24j2">
+        <di:waypoint x="930" y="400" />
+        <di:waypoint x="1072" y="400" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

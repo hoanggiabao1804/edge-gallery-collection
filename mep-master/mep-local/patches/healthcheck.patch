@@ -1,0 +1,33 @@
+--- a/healthcheck/controllers/edgeHealth.go
++++ b/healthcheck/controllers/edgeHealth.go
+@@ -21,6 +21,7 @@
+ 	log "github.com/sirupsen/logrus"
+ 	"healthcheck/util"
+ 	"net/http"
++	"os"
+ 	"strconv"
+ )
+ 
+@@ -48,6 +49,9 @@
+ 	}
+ 	client := &http.Client{Transport: tr}
+ 	LcmHealthQueryUrl := "https://" + util.GetLocalIp() + ":" + strconv.Itoa(util.LcmPort) + util.LcmHealthUri
++	if endpoint := os.Getenv("LCM_HEALTH_URL"); endpoint != "" {
++		LcmHealthQueryUrl = endpoint
++	}
+ 
+ 	response, err := client.Get(LcmHealthQueryUrl)
+ 	if err != nil {
+@@ -85,7 +89,11 @@
+ 	}
+ 
+ 	client := &http.Client{Transport: tr}
+-	response, err := client.Get(util.MepHealthQuery)
++	endpoint := os.Getenv("MEP_HEALTH_URL")
++	if endpoint == "" {
++		endpoint = util.MepHealthQuery
++	}
++	response, err := client.Get(endpoint)
+ 	if err != nil {
+ 		c.HandleLoggingForError(clientIp, util.StatusInternalServerError, util.ErrCallFromMep)
+ 		return false

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: mec-hello-app
+description: Local EdgeGallery MEC hello app
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

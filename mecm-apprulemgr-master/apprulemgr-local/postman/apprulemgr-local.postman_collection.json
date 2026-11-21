@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "MECM AppRule Mgr local",
+    "_postman_id": "apprulemgr-local-7-routes",
+    "description": "AR01-AR07 map các route đăng ký thực tế trong routers/router.go. AR06/AR07 có side effect.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "AR01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appruleBase}}/v1/health",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "health"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Health trả 200 và ok', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.text().trim()).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR02 Create AppD",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "MEPM"
+          }
+        ],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "{{appInstanceId}}",
+            "appd_configuration"
+          ]
+        },
+        "description": "Gọi MEP MM5 rồi chờ task hoàn tất; dùng appInstanceId mới nếu AppD đã tồn tại.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appName\": \"{{appName}}\",\n  \"appSupportMp1\": false,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": [\n    {\n      \"dnsRuleId\": \"dns-{{appInstanceId}}\",\n      \"domainName\": \"apprule-{{appInstanceId}}.test.\",\n      \"ipAddressType\": \"IP_V4\",\n      \"ipAddress\": \"192.0.2.10\",\n      \"ttl\": 30\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "const appInstanceId = String(pm.environment.get('appInstanceId') || '').trim();",
+              "const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+              "if (!uuid.test(tenantId)) throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "if (!uuid.test(appInstanceId)) throw new Error('appInstanceId phải là UUID của AppD trên MEP.');",
+              "",
+              "if (!pm.environment.get('appName')) pm.environment.set('appName', 'apprule-' + appInstanceId.slice(0, 8));",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let body;",
+              "try { body = pm.response.json(); } catch (_) { body = null; }",
+              "if (body && body.taskId) pm.environment.set('appRuleTaskId', String(body.taskId));",
+              "if (body && body.appInstanceId) pm.environment.set('appInstanceId', String(body.appInstanceId));",
+              "if (pm.response.code === 200 && body && body.configResult === 'SUCCESS') {",
+              "  if (pm.request.method === 'POST') pm.environment.set('expectedDnsTtl', '30');",
+              "  if (pm.request.method === 'PUT') pm.environment.set('expectedDnsTtl', '60');",
+              "}",
+              "pm.test('AppRule Mgr trả HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Kết quả AppD không thất bại', () => {",
+              "  pm.expect(body, 'Response phải là JSON').to.be.an('object');",
+              "  pm.expect(body.configResult, 'configResult').to.eql('SUCCESS');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR03 Get AppD",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "{{appInstanceId}}",
+            "appd_configuration"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "const appInstanceId = String(pm.environment.get('appInstanceId') || '').trim();",
+              "const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+              "if (!uuid.test(tenantId)) throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "if (!uuid.test(appInstanceId)) throw new Error('appInstanceId phải là UUID của AppD trên MEP.');",
+              "",
+              "if (!pm.environment.get('appName')) pm.environment.set('appName', 'apprule-' + appInstanceId.slice(0, 8));",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('AppD GET trả 200', () => pm.response.to.have.status(200));",
+              "pm.test('AppD có tên đúng', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.appName).to.eql(pm.environment.get('appName'));",
+              "  pm.expect(body.appDNSRule).to.be.an('array').that.is.not.empty;",
+              "  const expected = Number(pm.environment.get('expectedDnsTtl'));",
+              "  if (expected) pm.expect(body.appDNSRule[0].ttl).to.eql(expected);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR04 Update AppD",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "MEPM"
+          }
+        ],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "{{appInstanceId}}",
+            "appd_configuration"
+          ]
+        },
+        "description": "Đổi TTL DNS từ 30 sang 60 để xác minh update.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appName\": \"{{appName}}\",\n  \"appSupportMp1\": false,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": [\n    {\n      \"dnsRuleId\": \"dns-{{appInstanceId}}\",\n      \"domainName\": \"apprule-{{appInstanceId}}.test.\",\n      \"ipAddressType\": \"IP_V4\",\n      \"ipAddress\": \"192.0.2.10\",\n      \"ttl\": 60\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "const appInstanceId = String(pm.environment.get('appInstanceId') || '').trim();",
+              "const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+              "if (!uuid.test(tenantId)) throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "if (!uuid.test(appInstanceId)) throw new Error('appInstanceId phải là UUID của AppD trên MEP.');",
+              "",
+              "if (!pm.environment.get('appName')) pm.environment.set('appName', 'apprule-' + appInstanceId.slice(0, 8));",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let body;",
+              "try { body = pm.response.json(); } catch (_) { body = null; }",
+              "if (body && body.taskId) pm.environment.set('appRuleTaskId', String(body.taskId));",
+              "if (body && body.appInstanceId) pm.environment.set('appInstanceId', String(body.appInstanceId));",
+              "if (pm.response.code === 200 && body && body.configResult === 'SUCCESS') {",
+              "  if (pm.request.method === 'POST') pm.environment.set('expectedDnsTtl', '30');",
+              "  if (pm.request.method === 'PUT') pm.environment.set('expectedDnsTtl', '60');",
+              "}",
+              "pm.test('AppRule Mgr trả HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Kết quả AppD không thất bại', () => {",
+              "  pm.expect(body, 'Response phải là JSON').to.be.an('object');",
+              "  pm.expect(body.configResult, 'configResult').to.eql('SUCCESS');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR05 Delete AppD",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "{{appInstanceId}}",
+            "appd_configuration"
+          ]
+        },
+        "description": "Chạy cuối cùng; xóa AppD trên MEP."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "const appInstanceId = String(pm.environment.get('appInstanceId') || '').trim();",
+              "const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+              "if (!uuid.test(tenantId)) throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "if (!uuid.test(appInstanceId)) throw new Error('appInstanceId phải là UUID của AppD trên MEP.');",
+              "",
+              "if (!pm.environment.get('appName')) pm.environment.set('appName', 'apprule-' + appInstanceId.slice(0, 8));",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let body;",
+              "try { body = pm.response.json(); } catch (_) { body = null; }",
+              "if (body && body.taskId) pm.environment.set('appRuleTaskId', String(body.taskId));",
+              "if (body && body.appInstanceId) pm.environment.set('appInstanceId', String(body.appInstanceId));",
+              "if (pm.response.code === 200 && body && body.configResult === 'SUCCESS') {",
+              "  if (pm.request.method === 'POST') pm.environment.set('expectedDnsTtl', '30');",
+              "  if (pm.request.method === 'PUT') pm.environment.set('expectedDnsTtl', '60');",
+              "}",
+              "pm.test('AppRule Mgr trả HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Kết quả AppD không thất bại', () => {",
+              "  pm.expect(body, 'Response phải là JSON').to.be.an('object');",
+              "  pm.expect(body.configResult, 'configResult').to.eql('SUCCESS');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR06 Sync updated",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/appd_configuration/sync_updated",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "appd_configuration",
+            "sync_updated"
+          ]
+        },
+        "description": "Có side effect: đánh dấu record đã đồng bộ."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tenantId)) {",
+              "  throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "}",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Đồng bộ trả HTTP 200 và JSON', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.response.json();",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AR07 Sync deleted",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/appd_configuration/sync_deleted",
+          "host": [
+            "{{appruleBase}}"
+          ],
+          "path": [
+            "v1",
+            "tenants",
+            "{{tenantId}}",
+            "app_instances",
+            "appd_configuration",
+            "sync_deleted"
+          ]
+        },
+        "description": "Có side effect: xóa stale records sau khi trả response."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const tenantId = String(pm.environment.get('tenantId') || '').trim();",
+              "if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tenantId)) {",
+              "  throw new Error('tenantId phải là UUID; nếu có MECM token, dùng userId trong token.');",
+              "}",
+              "",
+              "const token = String(pm.environment.get('mecmToken') || '').trim();",
+              "if (!token) throw new Error('Thiếu mecmToken do MECM User Management cấp; token MEP Agent không dùng được.');",
+              "pm.request.headers.upsert({key: 'access_token', value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Đồng bộ trả HTTP 200 và JSON', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.response.json();",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

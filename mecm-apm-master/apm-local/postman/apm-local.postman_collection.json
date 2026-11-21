@@ -1,0 +1,514 @@
+{
+  "info": {
+    "name": "MECM APM local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "18 route từ ApmHandler và ApmSyncHandler."
+  },
+  "item": [
+    {
+      "name": "ApmHandler",
+      "item": [
+        {
+          "name": "AP01 - Upload application package CSAR",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/upload",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "appPackageName",
+                  "type": "text",
+                  "value": "mec-hello-app"
+                },
+                {
+                  "key": "appPackageVersion",
+                  "type": "text",
+                  "value": "1.0.0"
+                },
+                {
+                  "key": "hostList",
+                  "type": "text",
+                  "value": "{{hostIp}}"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code===202){const x=pm.response.json();",
+                  "if(x.appPackageId)pm.environment.set(\"appPackageId\",x.appPackageId);",
+                  "if(x.appId)pm.environment.set(\"appId\",x.appId);",
+                  "if(x.appPackageId&&x.appId&&x.appPackageId.startsWith(x.appId))pm.environment.set(\"shortPackageId\",x.appPackageId.slice(x.appId.length));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AP02 - Find MEC hosts matching deployment intent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/intent",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPkgId\": \"{{shortPackageId}}\",\n  \"appId\": \"{{appId}}\",\n  \"appPkgName\": \"mec-hello-app\",\n  \"appPkgVersion\": \"1.0.0\",\n  \"appPkgPath\": \"{{appPkgPath}}\",\n  \"intent\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AP03 - Onboard package from AppStore",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPkgId\": \"{{shortPackageId}}\",\n  \"appId\": \"{{appId}}\",\n  \"appPkgName\": \"mec-hello-app\",\n  \"appPkgVersion\": \"1.0.0\",\n  \"appPkgPath\": \"{{appPkgPath}}\",\n  \"mecHostInfo\": [\n    {\n      \"hostIp\": \"{{hostIp}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AP04 - Get application package details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/{{appPackageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP05 - Get application template from package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/{{appPackageId}}/apptemplate",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP06 - Delete application package",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/{{appPackageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu package/host; chỉ chạy khi cần dọn demo."
+          },
+          "response": []
+        },
+        {
+          "name": "AP07 - Download application package",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/{{appPackageId}}/download",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP08 - List tenant application packages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP09 - Remove package from MEC host",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/packages/{{appPackageId}}/hosts/{{hostIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu package/host; chỉ chạy khi cần dọn demo."
+          },
+          "response": []
+        },
+        {
+          "name": "AP10 - Check APM health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/health"
+          },
+          "response": []
+        },
+        {
+          "name": "AP11 - List application info for AppStore",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/apps/info/appstores/{{appstoreIp}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP12 - Start application synchronization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apmBase}}/apps/sync",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"appstoreIp\": \"{{appstoreIp}}\",\n    \"packageId\": \"{{shortPackageId}}\",\n    \"appId\": \"{{appId}}\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AP13 - Get application synchronization status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/apps/syncstatus",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP14 - Get package synchronization status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/apps/{{appId}}/packages/{{packageId}}/syncstatus",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP15 - Query application resource requirements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/apps/resources",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPkgId\": \"{{shortPackageId}}\",\n  \"appId\": \"{{appId}}\",\n  \"appPkgName\": \"mec-hello-app\",\n  \"appPkgVersion\": \"1.0.0\",\n  \"appPkgPath\": \"{{appPkgPath}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AP16 - Get package resource template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/apps/{{appId}}/packages/{{appPackageId}}/resourceTemplate",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AP17 - Customize application resources",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/customizeResource",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPkgName\": \"mec-hello-app\",\n  \"version\": \"1.0.0\",\n  \"appId\": \"{{appId}}\",\n  \"appPackageId\": \"{{appPackageId}}\",\n  \"deployType\": \"K8S\",\n  \"inputs\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ApmSyncHandler",
+      "item": [
+        {
+          "name": "AP18 - Sync application package information",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{apmBase}}/tenants/{{tenantId}}/app_package_infos/sync",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if (!token) throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

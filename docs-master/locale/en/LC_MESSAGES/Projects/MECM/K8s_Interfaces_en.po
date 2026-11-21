@@ -1,0 +1,371 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-03 10:06+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:1
+msgid "K8s plugin Interfaces"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:3
+msgid "The document is for the K8s plugin project."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:5
+msgid "InstantiateRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:7
+msgid "Application instantiated"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Field"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Type"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Label"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Description"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "accessToken"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "string"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "required"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Provide the required access token"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "appInstanceId"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Valid UUID"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "hostIp"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Valid IP"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "package"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "bytes"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Valid UUID without hypen"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "parameters"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "key value pair"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "No"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Instantiation parameters, key-value pairs"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:16
+msgid "InstantiateResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:18
+msgid "Represents the InstantiateRequest status."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "status"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Status of the instantiate request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:23
+msgid "TerminateRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:25
+msgid "Terminates application instance id"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:32
+msgid "TerminateResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:34
+msgid "Represents the TerminateRequest status."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Status of the terminate request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:39
+msgid "QueryRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:41
+msgid "Get statistics information"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:48
+msgid "QueryResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:50
+msgid "Represents the QueryRequest status."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Status of the Query request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:55
+msgid "UploadCfgRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:57
+msgid "Upload Config File"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "configFile"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "formData"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Provide valid config file"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:64
+msgid "UploadCfgResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:66
+msgid "Represents the UploadCfgRequest status."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Status of the UploadCfgRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:71
+msgid "RemoveCfgRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:73
+msgid "Removes the config file"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md ../../Projects/MECM/K8s_Interfaces_en.md:79
+msgid "RemoveCfgResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Status of the RemoveCfgRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:84
+msgid "CreateVmImageRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:86
+msgid "Create VM image request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "vmId"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:94
+msgid "CreateVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "response"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "response of the CreateVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:99
+msgid "QueryVmImageRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:101
+msgid "Query VM image request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "imageId"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:109
+msgid "QueryVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "response of the QueryVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:114
+msgid "DeleteVmImageRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:116
+msgid "Delete VM image request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:124
+msgid "DeleteVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "response of the DeleteVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:129
+msgid "DownloadVmImageRequest"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:131
+msgid "Download VM image request"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "chunkNum"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "int32"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Valid integer"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:140
+msgid "DownloadVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "content"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "byte"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "response of the DownloadVmImageResponse"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:145
+msgid "AppLCM Service"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md:147
+msgid "Service for handling requests."
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Method Name"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Request Type"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Response Type"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "instantiate"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Instantiate application"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "terminate"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Terminate application"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "query"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Query application"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "uploadConfig"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Upload file configuration"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "removeConfig"
+msgstr ""
+
+#: ../../Projects/MECM/K8s_Interfaces_en.md
+msgid "Remove file configuration"
+msgstr ""
+

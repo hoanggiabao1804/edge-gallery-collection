@@ -1,0 +1,9 @@
+.git
+target
+src/test
+user-mgmt-local/.env
+user-mgmt-local/.local
+user-mgmt-local/postman
+user-mgmt-local/*.md
+user-mgmt-local/*.py
+user-mgmt-local/compose*.yaml

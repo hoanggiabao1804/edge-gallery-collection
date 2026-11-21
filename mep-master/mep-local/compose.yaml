@@ -1,0 +1,260 @@
+name: mep-local
+
+x-app: &app
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [mep]
+
+x-probe: &probe
+  interval: 10s
+  timeout: 5s
+  retries: 12
+  start_period: 30s
+
+x-go-build-args: &go-build-args
+  GO_IMAGE: ${GO_IMAGE:-golang:1.14.2}
+  ALPINE_IMAGE: ${ALPINE_IMAGE:-alpine:3.20}
+
+services:
+  # Database stays internal: it does not conflict with an existing host PostgreSQL.
+  postgres-db:
+    image: ${POSTGRES_IMAGE:-postgres:12.3}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kong
+      POSTGRES_USER: kong
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [mep]
+    healthcheck:
+      <<: *probe
+      test: [CMD-SHELL, "pg_isready -U kong -d kong"]
+
+  # bootstrap is for a new DB; kong migrations up/finish is safe on later starts.
+  kong-migrations:
+    image: mep-local-kong:local
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.kong
+      args: {KONG_IMAGE: "${KONG_IMAGE:-kong:2.0.4-alpine}"}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        export KONG_PG_PASSWORD="$$(cat /run/secrets/postgres_password)"
+        if kong migrations list; then
+          kong migrations up
+          kong migrations finish
+        else
+          kong migrations bootstrap
+        fi
+    environment: &kong-env
+      KONG_DATABASE: postgres
+      KONG_PG_HOST: postgres-db
+      KONG_PG_DATABASE: kong
+      KONG_PG_USER: kong
+    secrets: [postgres_password]
+    networks: [mep]
+    depends_on:
+      postgres-db: {condition: service_healthy}
+
+  kong-service:
+    image: mep-local-kong:local
+    restart: unless-stopped
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        export KONG_PG_PASSWORD="$$(cat /run/secrets/postgres_password)"
+        exec /docker-entrypoint.sh kong docker-start
+    environment:
+      <<: *kong-env
+      KONG_PLUGINS: bundled,appid-header
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_PROXY_LISTEN: 0.0.0.0:8000, 0.0.0.0:8443 ssl
+      KONG_SSL_CERT: /run/secrets/gateway_cert
+      KONG_SSL_CERT_KEY: /run/secrets/gateway_key
+      # Docker DNS replies have long TTLs; container IPs change on recreation.
+      KONG_DNS_VALID_TTL: "5"
+      KONG_DNS_STALE_TTL: "0"
+      KONG_DNS_NOT_FOUND_TTL: "1"
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+    secrets: [postgres_password, gateway_cert, gateway_key]
+    ports:
+      - "127.0.0.1:${KONG_TLS_PORT:-28443}:8443"
+      - "127.0.0.1:${KONG_PROXY_PORT:-8000}:8000"
+      - "127.0.0.1:${KONG_ADMIN_PORT:-8001}:8001"
+    networks:
+      mep:
+        aliases: [mep-api-gw.mep]
+    depends_on:
+      kong-migrations: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *probe
+      test: [CMD, kong, health]
+
+  mep-elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.9.0
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      # Avoid requiring a host-wide vm.max_map_count change for this small lab.
+      node.store.allow_mmap: "false"
+    volumes: [elasticsearch-data:/usr/share/elasticsearch/data]
+    networks: [mep]
+    healthcheck:
+      <<: *probe
+      test: [CMD-SHELL, "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=3s' >/dev/null"]
+
+  dns-server:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.go
+      args:
+        <<: *go-build-args
+        MODULE: dns-server
+    environment: {MEP_MODULE: dns-server}
+    command: [-port=8053, -managementPort=8080, -loadBalance, "-forwarder=${DNS_FORWARDER:-1.1.1.1}"]
+    volumes: [dns-data:/usr/mep]
+    ports:
+      - "127.0.0.1:${DNS_PORT:-8053}:8053/udp"
+      - "127.0.0.1:${DNS_API_PORT:-18080}:8080"
+    healthcheck:
+      <<: *probe
+      test: [CMD, curl, -fsS, http://localhost:8080/health]
+
+  mep-ntp:
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.ntp
+      args: {ALPINE_IMAGE: "${ALPINE_IMAGE:-alpine:3.20}"}
+    restart: unless-stopped
+    networks: [mep]
+    healthcheck:
+      <<: *probe
+      test: [CMD-SHELL, "chronyc tracking | grep -q 'Leap status.*Normal'"]
+      start_period: 60s
+
+  mepserver:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.go
+      args:
+        <<: *go-build-args
+        MODULE: mepserver
+    environment:
+      MEP_MODULE: mepserver
+      DNS_SERVER_HOST: dns-server
+      DNS_SERVER_PORT: "8080"
+      MEPAUTH_SERVICE_PORT: "8090"
+      MEPAUTH_HOST: mepauth
+      MEPSERVER_CERT_DOMAIN_NAME: edgegallery
+    secrets: [bootstrap, gateway_cert]
+    volumes: [mepserver-data:/usr/mep]
+    ports: ["127.0.0.1:${MEP_PORT:-18088}:8088"]
+    depends_on:
+      mep-elasticsearch: {condition: service_healthy}
+      dns-server: {condition: service_healthy}
+      kong-service: {condition: service_healthy}
+    healthcheck:
+      <<: *probe
+      test: [CMD, curl, -fsS, http://localhost:8088/health]
+
+  # Compatibility hostname for MEPAuth's hardcoded http-log destination.
+  mep-mm5:
+    image: ${NGINX_IMAGE:-nginx:1.26.3-alpine}
+    restart: unless-stopped
+    volumes: ["./mm5.conf:/etc/nginx/nginx.conf:ro"]
+    networks:
+      mep:
+        aliases: [mep-mm5.mep]
+    depends_on:
+      mepserver: {condition: service_healthy}
+    healthcheck:
+      <<: *probe
+      test: [CMD, wget, -q, -O, -, http://127.0.0.1/healthcheck]
+
+  mepauth:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.go
+      args:
+        <<: *go-build-args
+        MODULE: mepauth
+    environment:
+      MEP_MODULE: mepauth
+      SSL_ENABLED: "false"
+    secrets: [bootstrap, jwt_publickey, jwt_encrypted_privatekey]
+    volumes: [mepauth-data:/usr/mep]
+    ports: ["127.0.0.1:${MEPAUTH_PORT:-18090}:8090"]
+    depends_on:
+      kong-service: {condition: service_healthy}
+      mep-mm5: {condition: service_healthy}
+    healthcheck:
+      <<: *probe
+      test: [CMD, curl, -fsS, http://localhost:8090/health]
+
+  healthcheck:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.go
+      args:
+        <<: *go-build-args
+        MODULE: healthcheck
+    environment:
+      MEP_MODULE: healthcheck
+      LOCAL_IP: ${EDGE_IP:-}
+      MEP_HEALTH_URL: http://mep-mm5/healthcheck
+      LCM_HEALTH_URL: ${LCM_HEALTH_URL:-http://lcm:8094/lcmcontroller/v1/health}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${EDGE_HEALTH_PORT:-32759}:32759"]
+    depends_on:
+      mep-mm5: {condition: service_healthy}
+    healthcheck:
+      <<: *probe
+      # Liveness only. The edge/health endpoint can return 200 when only MEP is up.
+      test: [CMD, curl, -fsS, http://localhost:32759/health-check/v1/edge/action/start]
+
+  healthcheck-m:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: mep-local/Dockerfile.go
+      args:
+        <<: *go-build-args
+        MODULE: healthcheck-m
+    environment:
+      MEP_MODULE: healthcheck-m
+      INVENTORY_URL: ${INVENTORY_URL:-http://mecm-inventory:8093}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:${CENTER_HEALTH_PORT:-32757}:9529"]
+    healthcheck:
+      <<: *probe
+      test: [CMD, curl, -fsS, http://localhost:9529/health-check/v1/center/health]
+
+networks:
+  mep: {}
+
+volumes:
+  postgres-data: {}
+  elasticsearch-data: {}
+  dns-data: {}
+  mepserver-data: {}
+  mepauth-data: {}
+
+secrets:
+  bootstrap: {file: ./secrets/bootstrap.json}
+  postgres_password: {file: ./secrets/postgres_password}
+  jwt_publickey: {file: ./secrets/jwt_publickey}
+  jwt_encrypted_privatekey: {file: ./secrets/jwt_encrypted_privatekey}
+  gateway_cert: {file: ./secrets/gateway.crt}
+  gateway_key: {file: ./secrets/gateway.key}

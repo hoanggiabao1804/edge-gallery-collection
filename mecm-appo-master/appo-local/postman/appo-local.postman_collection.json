@@ -1,0 +1,1318 @@
+{
+  "info": {
+    "name": "MECM AppO local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "46 source routes across AppOrchestrator, AppRule, DB, Sync, Resource Manager."
+  },
+  "item": [
+    {
+      "name": "AppOrchestratorHandler",
+      "item": [
+        {
+          "name": "AO01 - Create application instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPackageId\": \"{{appPackageId}}\",\n  \"appName\": \"mecHello\",\n  \"appId\": \"{{appId}}\",\n  \"appInstanceDescription\": \"MEC hello demo\",\n  \"hwCapabilities\": [],\n  \"mecHost\": \"{{hostIp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code===202){const x=pm.response.json();",
+                  "const id=x.response&&x.response.app_instance_id;",
+                  "if(id)pm.environment.set(\"appInstanceId\",id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AO02 - Instantiate application instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parameters\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO03 - Get application instance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO04 - Terminate application instance",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate."
+          },
+          "response": []
+        },
+        {
+          "name": "AO05 - Get MEC host KPI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/kpi",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO06 - List MEC host MEP capabilities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/mep_capabilities",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO07 - Get MEC host MEP capability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/mep_capabilities/{{capabilityId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO08 - Check AppO health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/health"
+          },
+          "response": []
+        },
+        {
+          "name": "AO09 - Create application instances in batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/batch_create",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appPackageId\": \"{{appPackageId}}\",\n  \"appName\": \"mecHello\",\n  \"appId\": \"{{appId}}\",\n  \"appInstanceDescription\": \"MEC hello demo\",\n  \"hwCapabilities\": [],\n  \"mecHost\": [\n    \"{{hostIp}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO10 - Instantiate application instances in batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/batch_instantiate",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instantiationParameters\": [\n    {\n      \"appInstanceId\": \"{{appInstanceId}}\",\n      \"parameters\": {}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO11 - Terminate application instances in batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/batch_terminate",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appInstanceIds\": [\n    \"{{appInstanceId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO12 - Set application instance profile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/profile",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AppRuleHandler",
+      "item": [
+        {
+          "name": "AO13 - Create AppD configuration for instance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appName\": \"mecHello\",\n  \"appSupportMp1\": true,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO14 - Update AppD configuration for instance",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appName\": \"mecHello\",\n  \"appSupportMp1\": true,\n  \"appTrafficRule\": [],\n  \"appDNSRule\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AO15 - Delete AppD configuration for instance",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instances/{{appInstanceId}}/appd_configuration",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appTrafficRule\": [],\n  \"appDNSRule\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AppoDbHandler",
+      "item": [
+        {
+          "name": "AO16 - Get application instance info record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instance_infos/{{appInstanceId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO17 - List application instance info records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instance_infos",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO18 - List application instances on MEC host",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/mechosts/{{hostIp}}/app_instance_infos",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO19 - Get AppD rule task status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/apprule_task_infos/{{appRuleTaskId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "AO20 - Get application package distribution status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/apps/{{appId}}/packages/{{appPackageId}}/status",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AppoSyncHandler",
+      "item": [
+        {
+          "name": "AO21 - Sync application instance information",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/app_instance_infos/sync",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ResourceManagerFlavorHandler",
+      "item": [
+        {
+          "name": "AO22 - Create host flavor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo-flavor\",\n  \"vcpus\": 1,\n  \"ram\": 1024,\n  \"disk\": 10,\n  \"swap\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO23 - List host flavors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO24 - Get host flavor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors/{{flavorId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO25 - Delete host flavor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/flavors/{{flavorId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ResourceManagerNetworkHandler",
+      "item": [
+        {
+          "name": "AO26 - Create host network",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/networks",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo-network\",\n  \"shared\": false,\n  \"subnet\": {\n    \"name\": \"demo-subnet\",\n    \"gatewayIp\": \"192.0.2.1\",\n    \"cidr\": \"192.0.2.0/24\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO27 - List host networks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/networks",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO28 - Get host network",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/networks/{{networkId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO29 - Delete host network",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/networks/{{networkId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ResourceManagerServerHandler",
+      "item": [
+        {
+          "name": "AO30 - Create host server",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/servers",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo-vm\",\n  \"flavor\": \"{{flavorId}}\",\n  \"image\": \"{{imageId}}\",\n  \"securityGroups\": [],\n  \"netWorks\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO31 - List host servers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/servers",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO32 - Get host server",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO33 - Operate host virtual machine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"reboot\",\n  \"reboot\": \"SOFT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO34 - Delete host server",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/servers/{{serverId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ResourceMgrImageHandler",
+      "item": [
+        {
+          "name": "AO35 - List host images",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/images",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO36 - Get host image",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO37 - Delete host image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO38 - Create host image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/images",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo-image\",\n  \"containerFormat\": \"bare\",\n  \"diskFormat\": \"qcow2\",\n  \"minRam\": 512,\n  \"minDisk\": 1,\n  \"properties\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO39 - Import host image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/images/{{imageId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imageId\": \"{{imageId}}\",\n  \"resourceUri\": \"{{imageResourceUri}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ResourceMgrSecGrpHandler",
+      "item": [
+        {
+          "name": "AO40 - List host security groups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO41 - Get host security group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO42 - List rules in host security group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}/securityGroupRules",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO43 - Delete host security group",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO44 - Delete rules in host security group",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}/securityGroupRules",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "description": "Xóa dữ liệu/instance: chỉ chạy khi dọn demo hoặc có chủ ý terminate. Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO45 - Create host security group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"demo-security-group\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        },
+        {
+          "name": "AO46 - Create rule in host security group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{appoBase}}/tenants/{{tenantId}}/hosts/{{hostIp}}/securityGroups/{{securityGroupId}}/securityGroupRules",
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "const token=String(pm.environment.get(\"mecmToken\")||\"\").trim();",
+                    "if(!token)throw new Error(\"Thiếu mecmToken từ User Management BE\");",
+                    "pm.request.headers.upsert({key:\"access_token\",value:token});"
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"securityGroupId\": \"{{securityGroupId}}\",\n  \"direction\": \"ingress\",\n  \"protocol\": \"tcp\",\n  \"ethertype\": \"IPv4\",\n  \"portRangeMin\": \"8080\",\n  \"portRangeMax\": \"8080\",\n  \"remoteIpPrefix\": \"0.0.0.0/0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Cần VIM/OpenStack backend và host record phù hợp; Minikube không cung cấp VM/flavor/network OpenStack."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

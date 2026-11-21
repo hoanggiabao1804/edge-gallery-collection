@@ -1,0 +1,58 @@
+name: appo-local
+services:
+  postgres:
+    image: postgres:12.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: appolocal
+      POSTGRES_PASSWORD: ${APPO_DB_PASSWORD:?set APPO_DB_PASSWORD in .env}
+      POSTGRES_DB: appodb
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U appolocal -d appodb']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [appo]
+  mecm-appo:
+    build:
+      context: ..
+      dockerfile: appo-local/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      SSL_ENABLED: 'false'
+      LISTEN_IP: 0.0.0.0
+      APPO_DB_HOST: postgres
+      APPO_DB: appodb
+      APPO_DB_USER: appolocal
+      APPO_DB_PASSWORD: ${APPO_DB_PASSWORD:?}
+      AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
+      INVENTORY_ENDPOINT: inventory
+      INVENTORY_PORT: '8093'
+      APM_ENDPOINT: mecm-apm
+      APM_PORT: '8092'
+    ports: ['127.0.0.1:${APPO_PORT:-38091}:8091']
+    volumes:
+      - packages:/usr/app/packages
+    networks: [appo, inventory, user-mgmt]
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://127.0.0.1:8091/appo/v1/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+networks:
+  appo: {}
+  inventory:
+    external: true
+    name: inventory-local_inventory
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt
+volumes:
+  postgres-data: {}
+  packages: {}

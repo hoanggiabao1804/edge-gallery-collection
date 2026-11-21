@@ -1,0 +1,72 @@
+#
+#    Copyright 2020-2021 Huawei Technologies Co., Ltd.
+#
+#    Licensed under the Apache License, Version 2.0 (the "License");
+#    you may not use this file except in compliance with the License.
+#    You may obtain a copy of the License at
+#
+#        http://www.apache.org/licenses/LICENSE-2.0
+#
+#    Unless required by applicable law or agreed to in writing, software
+#    distributed under the License is distributed on an "AS IS" BASIS,
+#    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#    See the License for the specific language governing permissions and
+#    limitations under the License.
+#
+
+### ServiceComb config #########
+servicecomb:
+  boot:
+    waitUp.timeoutInMilliseconds: 200
+  request:
+    timeout: 30000
+
+###spring config######
+server:
+  port: 8091
+  ssl:
+    enabled: false
+
+    # Keystore
+    key-store: /usr/app/ssl/keystore.p12
+    key-store-password: ${SSL_KEY_STORE_PASSWORD:TestPassword1!}
+    key-store-type: ${SSL_KEY_STORE_TYPE:PKCS12}
+    key-alias: ${SSL_KEY_ALIAS:edgegallery}
+    trust-store: /usr/app/ssl/keystore.jks
+    trust-store-password: ${SSL_TRUST_PASSWORD:TestPassword1!}
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+
+appo:
+  async:
+    corepool-size: 50
+    maxpool-size: 50
+    queue-capacity: 500
+  endpoints:
+    inventory:
+      end-point: ${INVENTORY_ENDPOINT:10.9.9.1}
+      port: ${INVENTORY_PORT:11111}
+    apm:
+      end-point: ${APM_ENDPOINT:10.9.9.2}
+      port: ${APM_PORT:11112}
+  appPackages:
+    path: src/test/resources/packages/
+
+security:
+  oauth2:
+    resource:
+      jwt:
+        key-value: test

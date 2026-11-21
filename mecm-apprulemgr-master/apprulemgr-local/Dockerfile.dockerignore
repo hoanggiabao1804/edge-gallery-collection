@@ -1,0 +1,9 @@
+**/.git/**
+**/*_test.go
+**/test/**
+**/tests/**
+**/.env
+**/secrets/**
+apprulemgr-local/patch-test/**
+apprulemgr-local/postman/**
+apprulemgr-local/*.md

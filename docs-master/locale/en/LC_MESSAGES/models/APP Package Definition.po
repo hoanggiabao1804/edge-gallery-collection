@@ -1,0 +1,315 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-01 19:29+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../models/APP Definition.md:1 Package
+msgid "概述"
+msgstr "Overview"
+
+#: ../../models/APP Definition.md:2 Package
+msgid "APP包采用TOSCA规范的CSAR文件定义。TOSCA规范定义CASR文件为zip格式的压缩文件，该规范支持包含TOSCA-Metadata目录的CSAR格式，该格式要求CSAR包中必须包含一个以TOSCA-Metadata命名的文件夹， 且该文件夹包含一个以TOSCA.meta命名的metadata文件，该文件是键值对的格式，用以描述该CSAR包的元数据，以及提供处理整个CSAR文件的入口信息，具体参考TOSCA 1.0 Specification。   APP包中包含五个部分，即TOSCA-Metadata目录，APPD目录，Image目录，Artifacts目录，manifest文件。   APP包内文件名称及APP包名称不能重名。   APP包结构如下(以社区样例应用为例)："
+msgstr "The APP package is in compliance with the CSAR definition defined by TOSCA. The TOSCA specification defines the CASR document as a zip format. It support the CSAR format containing TOSCA-Metadata directory. According to the format requirement,  a folder named in TOSCA-Metadata must be included in CSAR package. The folder contains a metadata file named after TOSCA.meta, which is key-value pair format, and is used to describe the metadata of the CSAR package to provide entry information of how to process the entire CSAR documentation. Please refer to TOSCA 1.0 Specification for more details.  The APP package contains five parts, TOSCA-Metadata directory, APPD directory, Image directory, Artifactts directory, amd Manifest document. The document name and APP package name cannot be the same. The APP package structure is as follows (for example, in the community example):"
+
+#: ../../models/APP Definition.md:34 Package
+msgid "TOSCA-Metadata目录"
+msgstr "TOSCA-Metadata directory"
+
+#: ../../models/APP Definition.md:35 Package
+msgid "TOSCA-Metadata目录下包含一个固定名为TOSCA.meta的文件。   TOSCA.meta文件是一个文本文件，该文件用以描述整个CSAR文件的信息。文件内容包括TOSCA-Meta-File-Version,CSAR-Version,Created-by,Entry-Definitions,Name和Content-Type,具体可以参见TOSCA v1.0 Specification, TOSCA Simple profile YAML v1.1。   TOSCA.meta样例："
+msgstr "The TOSCA-Metadata directory contains a document named TOSCA.meta. The TOSCA.meta file is a text file that describes the entire CSAR documentation.The document content includes TOSCA-Meta-File-Version,CSAR-Version,Created-by,Entry-Definitions,Name and Content-Type, which can be found in the TOSCA v1.0 Specification, TOSCA Simple profile YAML v1.1.   TOSCA.meta example:"
+
+#: ../../models/APP Definition.md:54 Package
+msgid "APPD目录"
+msgstr "APPD Directory"
+
+#: ../../models/APP Definition.md:55 Package
+msgid "APPD目录包含APPD的压缩文件。   目前EdgeGallery的APPD文件格式包含如下内容："
+msgstr "The APPD directory contains compressed documents of APPD. The current EdgeGallery APPD document format is shown as follow:"
+
+#: ../../models/APP Definition.md:57 Package
+msgid "根目录下包含一个metadata文件。"
+msgstr "The root directory contains a metadata document."
+
+#: ../../models/APP Definition.md:58 Package
+msgid "Definition目录下包含一个APPD文件以及一个定义文件。其中APPD文件要与metadata文件中定义的Entry-Definitions文件路径和文件名一致。"
+msgstr "The Definition directory contains an APPD document and a definition document. The Entry-Definitions file path and file name of APPD should be consistent with that of metadata file."
+
+#: ../../models/APP Definition.md:60 Package
+msgid "其中APPD的的格式要求将在 [APPD Definition](https://gitee.com/edgegallery/docs/blob/master/models/APPD%20Definition.md)中详细说明。   metadata文件样例如下："
+msgstr "The format requirements for APPD are described in detail in [APPD Definition](https://gitee.com/edgegallery/docs/blob/master/models/APPD%20Definition.md). The metadata document is as follows:"
+
+#: ../../models/APP Definition.md:74 Package
+msgid "Image目录"
+msgstr "Image Directory"
+
+#: ../../models/APP Definition.md:75 Package
+msgid "该目录下包含一个或者多个Image镜像文件和一个镜像描述文件。   Image镜像文件采用压缩包的方式放置于Image目录下。对于虚机应用，镜像文件为qcow2镜像，对于容器应用，镜像为容器导出的镜像tar文件。 Image目录下包含一个SwImageDesc.json文件用来描述镜像信息。SwImageDesc.json文件定义如下表所示。具体可以参考ETSI ISG NFV IFA011。"
+msgstr "The directory contains one or more image files and a image description file. Image files are placed under the Image directory as compressed packages. For a virtual machine application, the image file is a qcow2 image. For a container application,  the image file is a tar file derived from the container. The Image Directory contains a SwImageDesc.json file that describes the image information.The SwImageDesc.json document definition is shown in the following table. For more details, please refer to the ETSI ISG NFV IFA011."
+
+#: ../../models/APP Definition.md Package
+msgid "参数名称"
+msgstr "Parameter name"
+
+#: ../../models/APP Definition.md Package
+msgid "参数类型"
+msgstr "Parameter Type"
+
+#: ../../models/APP Definition.md Package
+msgid "描述"
+msgstr "Dscribe"
+
+#: ../../models/APP Definition.md Package
+msgid "是否必选"
+msgstr "Whether is required or not"
+
+#: ../../models/APP Definition.md Package
+msgid "id"
+msgstr "id"
+
+#: ../../models/APP Definition.md Package
+msgid "Identifier"
+msgstr "Identifier"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像文件ID，作为序号使用，APP包内唯一,如果使用name区分，可以不使用该参数"
+msgstr "The image ID is used as a serial number, which is unique in an App package. If name is used as an identifier, the parameter image id may not be used."
+
+#: ../../models/APP Definition.md Package
+msgid "O"
+msgstr "O"
+
+#: ../../models/APP Definition.md Package
+msgid "Name"
+msgstr "Name"
+
+#: ../../models/APP Definition.md Package
+msgid "String"
+msgstr "String"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像名，像VIM注册时采用这个名字，用以区分不同的镜像。当为容器场景时，此处命名为\"容器镜像名:版本\"命名"
+msgstr "Image names, like VIM, is used to distinguish different images. In the container scenario, it should be named as \" Container Image Name: Version \""
+
+#: ../../models/APP Definition.md Package
+msgid "M"
+msgstr "M"
+
+#: ../../models/APP Definition.md Package
+msgid "version"
+msgstr "version"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像文件版本号"
+msgstr "Image document version number"
+
+#: ../../models/APP Definition.md Package
+msgid "checksum"
+msgstr "checksum"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像文件校验码"
+msgstr "Image file check code"
+
+#: ../../models/APP Definition.md Package
+msgid "architecture"
+msgstr "architecture"
+
+#: ../../models/APP Definition.md Package
+msgid "ARM 场景下取值aarch64，X86场景下无需该参数"
+msgstr "The parameter is not required under the X86 scenario under the ARM scene."
+
+#: ../../models/APP Definition.md Package
+msgid "containerFormat"
+msgstr "containerFormat"
+
+#: ../../models/APP Definition.md Package
+msgid "软件镜像容器格式"
+msgstr "Software image container format"
+
+#: ../../models/APP Definition.md Package
+msgid "diskFormat"
+msgstr "diskFormat"
+
+#: ../../models/APP Definition.md Package
+msgid "软件磁盘格式"
+msgstr "Software Disk Format"
+
+#: ../../models/APP Definition.md Package
+msgid "minDisk"
+msgstr "minDisk"
+
+#: ../../models/APP Definition.md Package
+msgid "Number"
+msgstr "Number"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像所需的最小磁盘空间，单位：GB"
+msgstr "Minimum disk space required for mirroring: GB"
+
+#: ../../models/APP Definition.md Package
+msgid "minRam"
+msgstr "minRam"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像所需的最小RAM，单位：MB"
+msgstr "Minimum RAM required for mirroring, unit: MB"
+
+#: ../../models/APP Definition.md Package
+msgid "size"
+msgstr "size"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像文件大小，单位：MB"
+msgstr "Image Document Size, Unit: MB"
+
+#: ../../models/APP Definition.md Package
+msgid "swImage"
+msgstr "swImage"
+
+#: ../../models/APP Definition.md Package
+msgid "Identifier(Reference to a SwImage)"
+msgstr "Identifier(Reference to a SwImage)"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像文件地址，为镜像文件相对APP包的根目录地址"
+msgstr "Image file address, which is the root address of the image file relative to the root of the APP packet"
+
+#: ../../models/APP Definition.md Package
+msgid "operatingSystem"
+msgstr "operatingSystem"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像使用的操作系统"
+msgstr "Operating system for image use"
+
+#: ../../models/APP Definition.md Package
+msgid "supportedVirtualisationEnvironment"
+msgstr "supportedVirtualisationEnvironment"
+
+#: ../../models/APP Definition.md Package
+msgid "镜像的虚拟化环境"
+msgstr "A virtualized environment for mirroring"
+
+#: ../../models/APP Definition.md:94 Package
+msgid "SwImageDesc.json文件样例："
+msgstr "SwImageDesc.json document example:"
+
+#: ../../models/APP Definition.md:131 Package
+msgid "manifest文件"
+msgstr "manifest document"
+
+#: ../../models/APP Definition.md:132 Package
+msgid "manifest文件MEAO进行解析，用以进行APP包的完整性校验。文件扩展名为.mf。   manifest文件格式是键值对的形式，主要定义APP包的metadata信息和完整性保护相关信息，具体定义参考ETSI NFV SOL004相关规范。   metadata中主要包含以下参数："
+msgstr "The manifest file MEAO is used to check the integrity of one app package. The extension of the file name is .mf. The manifest file is in the form of key-value pair. It defines the metadata information and the integrity protection related info of App package. Please refer to ETSI NFV SOL004 for more details. Metadata includes the following parameters."
+
+#: ../../models/APP Definition.md Package
+msgid "参数取值"
+msgstr "parameter values"
+
+#: ../../models/APP Definition.md Package
+msgid "app_provider_id"
+msgstr "app_provider_id"
+
+#: ../../models/APP Definition.md Package
+msgid "app供应商，该取值要和APPD描述文件中VNF节点的Provider保持一致"
+msgstr "app provider, which is consistent with the Provider of the VNF node in the APPD description document"
+
+#: ../../models/APP Definition.md Package
+msgid "是"
+msgstr "Yes."
+
+#: ../../models/APP Definition.md Package
+msgid "app_product_name"
+msgstr "app_product_name"
+
+#: ../../models/APP Definition.md Package
+msgid "app名称"
+msgstr "app name"
+
+#: ../../models/APP Definition.md Package
+msgid "app_release_data_time"
+msgstr "app_release_data_time"
+
+#: ../../models/APP Definition.md Package
+msgid "app发布时间"
+msgstr "app publish time"
+
+#: ../../models/APP Definition.md Package
+msgid "app_package_version"
+msgstr "app_package_version"
+
+#: ../../models/APP Definition.md Package
+msgid "用\".\"分隔的字符串，取值要和APPD描述文件中的metadata下的vnfd_version保持一致"
+msgstr "A string separated by \". \" is used to be consistent with vnfd_version under metadata in APPD description document"
+
+#: ../../models/APP Definition.md Package
+msgid "app_type"
+msgstr "app_type"
+
+#: ../../models/APP Definition.md Package
+msgid "app类型，取值要和APPD描述文件中欧冠的metadata下的vnfd_id一致"
+msgstr "app type, value to be consistent with vnfd_id under metadata in APPD description document"
+
+#: ../../models/APP Definition.md Package
+msgid "否"
+msgstr "not"
+
+#: ../../models/APP Definition.md Package
+msgid "app_class"
+msgstr "app_class"
+
+#: ../../models/APP Definition.md Package
+msgid "app类型，区分容器应用和虚机应用"
+msgstr "app type, distinguishing container application and virtual machine application"
+
+#: ../../models/APP Definition.md Package
+msgid "app_package_description"
+msgstr "app_package_description"
+
+#: ../../models/APP Definition.md Package
+msgid "APP描述信息"
+msgstr "APP Description Information"
+
+#: ../../models/APP Definition.md:145 Package
+msgid "完整性保护上主要包含3个参数，具体定义参考ETSI NFV SOL004。"
+msgstr "There are mainly 3 parameters related to integrity protection。 Please refer to ETSI NFV SOL004 for more details."
+
+#: ../../models/APP Definition.md:146 Package
+msgid "Source:需要保护的文件标识，该文件在CSAR中的目录地址"
+msgstr "Source: the document ID that needs to be protected, the directory address in CSAR"
+
+#: ../../models/APP Definition.md:147 Package
+msgid "Algorithm： hash计算方法，统一用SHA-256"
+msgstr "Algorithm: hash calculation method, unified SHA-256"
+
+#: ../../models/APP Definition.md:148 Package
+msgid "Hash：hash值"
+msgstr "Hash: hash value"
+
+#: ../../models/APP Definition.md:150 Package
+msgid "manifest文件的示例："
+msgstr "Example of a manifest document:"
+
+#: ../../models/APP Definition.md:179 Package
+msgid "Artifacts目录"
+msgstr "Artifacts directory"
+
+#: ../../models/APP Definition.md:180 Package
+msgid "Artifacts目录存储APP包相关附件，根目录下的ChangeLog.txt描述了变更记录。   对于容器场景，EdgeGallery采用helm chart部署方式，部署文件压缩包放置在Artifacts/Deployment/Charts/目录下。   /Artifacts/Docs目录下存放应用相关的详细文档信息。"
+msgstr "The Artifactts directory stores APP package related attachments. ChangeLog.txt under the root directory describes the change history. For the container scenario, EdgeGallery is utilizing helmchart as a way for deployment, and related fils are compressed and put under the Artifacts/Deployment/Charts/ directory. The /Artifacts/Docs is used to put app documentations."
+

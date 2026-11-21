@@ -1,0 +1,221 @@
+{
+  "info": {
+    "name": "User Management BE local - MECM JWT smoke",
+    "_postman_id": "um-local-mecm-jwt-smoke",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "U01 - GET health and XSRF cookie",
+      "request": {
+        "method": "GET",
+        "url": "{{userMgmtBase}}/health",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U01 health\", function () { pm.response.to.have.status(200); pm.expect(pm.response.text().trim()).to.eql(\"ok\"); });",
+              "const setCookie = pm.response.headers.get(\"Set-Cookie\") || \"\";",
+              "const match = setCookie.match(/XSRF-TOKEN=([^;]+)/);",
+              "const xsrf = pm.cookies.get(\"XSRF-TOKEN\") || (match && match[1]);",
+              "pm.test(\"XSRF cookie received\", function () { pm.expect(xsrf).to.be.a(\"string\").and.not.empty; });",
+              "if (xsrf) pm.environment.set(\"userMgmtXsrfToken\", xsrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "U02 - POST user token",
+      "request": {
+        "method": "POST",
+        "url": "{{userMgmtBase}}/v1/accesstoken",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userFlag\": \"admin\",\n  \"password\": \"{{userMgmtAdminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const password = pm.environment.get(\"userMgmtAdminPassword\");",
+              "const csrf = pm.environment.get(\"userMgmtXsrfToken\");",
+              "if (!password) throw new Error(\"Fill userMgmtAdminPassword from user-mgmt-local/.env\");",
+              "if (!csrf) throw new Error(\"Run U01 first to obtain XSRF-TOKEN\");",
+              "pm.request.headers.upsert({key: \"X-XSRF-TOKEN\", value: csrf});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U02 returns HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"User Management returned a JWT and userId\", function () {",
+              "  pm.expect(body.accessToken).to.be.a(\"string\").and.not.empty;",
+              "  pm.expect(body.userId).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "if (body.accessToken && body.userId) {",
+              "  const parts = body.accessToken.split(\".\");",
+              "  pm.test(\"JWT has three segments\", function () { pm.expect(parts).to.have.length(3); });",
+              "  const encoded = parts[1].replace(/-/g, \"+\").replace(/_/g, \"/\");",
+              "  const decoded = typeof atob === \"function\" ? atob(encoded) : require(\"buffer\").Buffer.from(encoded, \"base64\").toString(\"utf8\");",
+              "  const payload = JSON.parse(decoded);",
+              "  pm.test(\"JWT carries MECM admin role and matching tenant\", function () {",
+              "    pm.expect(payload.userId).to.eql(body.userId);",
+              "    pm.expect(payload.authorities).to.include(\"ROLE_MECM_ADMIN\");",
+              "    pm.expect(payload.exp).to.be.above(Math.floor(Date.now() / 1000));",
+              "  });",
+              "  pm.environment.set(\"mecmToken\", body.accessToken);",
+              "  pm.environment.set(\"tenantId\", body.userId);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "U03 - GET AppLCM tenant hosts with JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const token = pm.environment.get(\"mecmToken\");",
+              "if (!token) throw new Error(\"Run U02 first\");",
+              "pm.request.headers.upsert({key: \"access_token\", value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U03 JWT passed auth (200 or no host record)\", function () { pm.expect([200, 404]).to.include(pm.response.code); });",
+              "if (pm.response.code === 404) pm.test(\"No host record is a domain error\", function () { pm.expect(pm.response.text()).to.include(\"31303\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "U04 - GET AppLCM tenant hosts with invalid JWT (expect reject)",
+      "request": {
+        "method": "GET",
+        "url": "{{lcmBase}}/v1/tenants/{{tenantId}}/hosts",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.request.headers.upsert({key: \"access_token\", value: \"invalid.jwt.signature\"});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U04 invalid token is rejected\", function () { pm.expect([401, 403]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "U05 - GET AppRuleMgr AppD with valid JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{authProbeAppInstanceId}}/appd_configuration",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.environment.get(\"authProbeAppInstanceId\")) pm.environment.set(\"authProbeAppInstanceId\", pm.variables.replaceIn(\"{{$guid}}\"));",
+              "const token = pm.environment.get(\"mecmToken\"); if (!token) throw new Error(\"Run U02 first\");",
+              "pm.request.headers.upsert({key: \"access_token\", value: token});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U05 JWT passed AppRuleMgr auth\", function () { pm.expect([200,404]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "U06 - GET AppRuleMgr AppD with invalid JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{appruleBase}}/v1/tenants/{{tenantId}}/app_instances/{{authProbeAppInstanceId}}/appd_configuration",
+        "header": []
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.request.headers.upsert({key: \"access_token\", value: \"invalid.jwt.signature\"});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"U06 invalid token is rejected\", function () { pm.expect([401,403]).to.include(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

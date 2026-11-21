@@ -1,0 +1,61 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-10-28 17:21+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:1
+msgid "数据库设计"
+msgstr "Database design"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:3
+msgid "AppStore数据库使用了开源的PostgreSQL数据库，推荐版本为12.2。目前设计并应用了如下数据库表格："
+msgstr "The AppStore database uses open-source PostgreSQL databases with a recommended version of 12.2. The following database tables are currently designed and applied:"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:5
+msgid "**app_table** 存储app信息，如名字、提供者、描述等"
+msgstr "**app_table** Stores app information such as name, provider, description, etc."
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:32
+msgid "**catalog_package_table** 存储应用的package信息，一个应用可以拥有多个package"
+msgstr "**catalog_package_table** Package information for storage applications, one application can have multiple package"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:69
+msgid "**csar_package_score** 存储应用的评论信息"
+msgstr "**csar_package_score** Comments information for storage applications"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:83
+msgid "**app_store_table** 存储外部appstore信息"
+msgstr "**app_store_table** Stores external appstore information"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:101
+msgid "**pushable_package_table** 存储可推送应用包的信息"
+msgstr "**pushable_package_table** Stores information about pushable application packages"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:113
+msgid "**message_table** 存储appstore间互通时的消息"
+msgstr "**message_table** Stores messages during intercommunication between appstores"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:141
+msgid "**tbl_service_host** 存储沙箱环境信息"
+msgstr "**tbl_service_host** Stores sandbox environment information"
+
+#: ../../Projects/APPSTORE/AppStore_DataBase_Design.md:163
+msgid "**tbl_uploaded_file** 存储沙箱环境配置文件信息"
+msgstr "**tbl_service_host** Stores sandbox environment information"
+
+#~ msgid "**pushable_package_table** 存储沙箱环境配置文件信息"
+#~ msgstr "**pushable_package_table** Stores the profile information of the sandbox environment"
+

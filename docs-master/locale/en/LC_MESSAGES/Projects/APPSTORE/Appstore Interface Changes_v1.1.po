@@ -1,0 +1,339 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-01 22:20+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md:1 Interface
+msgid "接口URI变更"
+msgstr "Interface URI change"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "原URI"
+msgstr "Original URI"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "现URI"
+msgstr "Current URI"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "方法"
+msgstr "method"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "API说明"
+msgstr "API Description"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/pushable/packages"
+msgstr "/mec/appstore/poke/pushable/packages"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/pushable"
+msgstr "/mec/appstore/v1/packages/pullable"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "GET"
+msgstr "GET"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "查询可推送的应用列表"
+msgstr "Query application list that can be posted"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/pushable/packages/{packageId}"
+msgstr "/mec/appstore/poke/pushable/packages/{packageId}"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{packageId}/pushable"
+msgstr "/mec/appstore/v1/packages/{packageId}/pushable"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据packageId获取可推送应用包"
+msgstr "Get Apps that can be posted based on packageId"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/pushable/packages/{packageId}/action/push"
+msgstr "/mec/appstore/poke/pushable/packages/{packageId}/action/push"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{packageId}/action/push"
+msgstr "/mec/appstore/v1/packages/{packageId}/action/push"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "POST"
+msgstr "POST"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据packageId推送应用包"
+msgstr "Post an app based on packageId"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/pushable/packages/{packageId}/action/download-package"
+msgstr "/mec/appstore/poke/pushable/packages/{packageId}/action/download-package"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{packageId}/action/download-package"
+msgstr "/mec/appstore/v1/packages/{packageId}/action/download-package"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据packageId下载推送应用包"
+msgstr "Download app based on packageId"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/pushable/packages/{packageId}/action/download-icon"
+msgstr "/mec/appstore/poke/pushable/packages/{packageId}/action/download-icon"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{packageId}/action/download-icon"
+msgstr "/mec/appstore/v1/packages/{packageId}/action/download-icon"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据packageId下载推送应用图标"
+msgstr "Download app icon based on packageId"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/appstores"
+msgstr "/mec/appstore/poke/appstores"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/appstores"
+msgstr "/mec/appstore/v1/appstores"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "新增外部应用仓库"
+msgstr "Add External Application Warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/appstores/{appStoreId}"
+msgstr "/mec/appstore/poke/appstores/{appStoreId}"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/appstores/{appStoreId}"
+msgstr "/mec/appstore/v1/appstores/{appStoreId}"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "DELETE"
+msgstr "DELETE"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "删除外部应用仓库"
+msgstr "Delete External Application Warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "PUT"
+msgstr "PUT"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "修改外部应用仓库"
+msgstr "Modify external application warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "查询外部应用仓库列表"
+msgstr "List of queries that can be pulled by queries"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "查询外部应用仓库"
+msgstr "Query external application warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/messages"
+msgstr "/mec/appstore/poke/messages"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/messages"
+msgstr "/mec/appstore/v1/messages"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "新增一条消息"
+msgstr "Add a message."
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据消息类型获取消息"
+msgstr "Get message based on the message type."
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/messages/{messageId}"
+msgstr "/mec/appstore/poke/messages/{messageId}"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/messages/{messageId}"
+msgstr "/mec/appstore/v1/messages/{messageId}"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据message id获取消息"
+msgstr "Get a message based on message id"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据message id删除消息"
+msgstr "Delete message based on message id"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/messages/{messageId}/action/download"
+msgstr "/mec/appstore/poke/messages/{messageId}/action/download"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/messages/{messageId}/action/download"
+msgstr "/mec/appstore/v1/messages/{messageId}/action/download"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据message id下载app相关信息"
+msgstr "Download app-related information based on message id"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/messages/{messageId}/action/readed"
+msgstr "/mec/appstore/poke/messages/{messageId}/action/readed"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/messages/{messageId}/action/readed"
+msgstr "/mec/appstore/v1/messages/{messageId}/action/readed"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据message id更新消息状态"
+msgstr "Update message status based on message id"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md:21 Interface
+msgid "删除接口"
+msgstr "Delete Interface"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "API"
+msgstr "API"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/poke/messages/{messageId}/report-data"
+msgstr "/mec/appstore/poke/messages/{messageId}/report-data"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据message id获取测试报告"
+msgstr "Get test report based on message id"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md:26 Interface
+msgid "新增或者修改的接口"
+msgstr "Add or Modify Interface"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "变更类型"
+msgstr "Type of Change"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "说明"
+msgstr "explanation"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/apps"
+msgstr "/met/appstore/v1/apps"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "上传app"
+msgstr "Upload app"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "修改"
+msgstr "modify"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "修改上传请求参数，增加可选字段demoVideo，含义为应用演示视频"
+msgstr "Modify upload request parameters, increase optional field demoVideo, meaning application demo video"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/pullable"
+msgstr "/mec/appstore/v1/packages/pullable"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "获取本平台仓库全部可拉取应用列表"
+msgstr "Get all available application list for the current platform warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "新增"
+msgstr "add"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "查询可拉取的应用列表"
+msgstr "Query available application list"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{platformId}/pullable"
+msgstr "/mec/appstore/v1/packages/{platformId}/pullable"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "查询指定平台仓库可拉取应用列表"
+msgstr "Query available appilcation list from a specific warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "appstore后台调用指定平台仓库的URI，查询可推送应用列表，并过滤本平台已发布的应用，返回可拉取的应用列表给appstore前台"
+msgstr "The Appstore backend calls the URI of the specified platform warehouse to query the list of applications that can be pushed, filter the published applications of the platform, and return the list of applications that can be pulled to the foreground of the Appstore"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/packages/{packageId}/action/pull"
+msgstr "/mec/appstore/v1/packages/{packageId}/action/pull"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "从指定平台仓库拉取指定应用"
+msgstr "Pull specified applications from the specified platform warehouse"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "appstore后台调用指定平台仓库的URI，下载指定应用的应用包和图标，并注册该应用到本平台，同时记录一条拉取消息"
+msgstr "Appstore backend calls the URI of the specified platform warehouse, downloads the application package and icon of the specified application, registers the application to the platform, and records a pull message at the same time"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/apps/upload"
+msgstr "/mec/appstore/v1/apps/upload"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "分片上传应用包"
+msgstr "Fragment pload application package"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "当应用包大于10M时，采用分片上传方式"
+msgstr "When the application package is larger than 10M, the fragment uploading mode is used"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/apps/merge"
+msgstr "/met/appstore/v1/apps/merge"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "合并应用包"
+msgstr "Combine application package"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "将分片的应用包合并到一起上传到服务器目标路径"
+msgstr "Merge fragmented package to the target path on server"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/apps/vm-register"
+msgstr "/mec/appstore/v1/apps/vm-register"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "注册虚机应用"
+msgstr "Register virtual machine application"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "对于应用包较大的虚机应用调用此接口注册"
+msgstr "For virtual machine applications with large application packages, call this interface for registration."
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "/mec/appstore/v1/apps/{appId}/demoVideo"
+msgstr "/mec/appstore/v1/apps/{appId}/demoVideo"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "获取应用视频"
+msgstr "Get app video"
+
+#: ../../Projects/APPSTORE/Appstore Changes_v1.1.md Interface
+msgid "根据应用ID获取演示视频"
+msgstr "Get a demo video based on the application ID"
+

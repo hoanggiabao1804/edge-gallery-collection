@@ -1,0 +1,818 @@
+{
+  "info": {
+    "name": "User Management BE local - complete API inventory",
+    "_postman_id": "um-local-complete-api-inventory",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "17 controller routes and 5 Spring Security/OAuth2 routes. Manual sequence; state-changing requests are not intended for collection runner."
+  },
+  "item": [
+    {
+      "name": "Health & token",
+      "item": [
+        {
+          "name": "UM01 - GET health",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/health",
+            "header": [],
+            "description": "Also U01 in smoke collection. Stores CSRF cookie for mutating requests.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('health 200', () => pm.response.to.have.status(200));",
+                  "const xsrf = pm.cookies.get('XSRF-TOKEN'); if (xsrf) pm.environment.set('userMgmtXsrfToken', xsrf);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM02 - POST access token",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/accesstoken",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Same as U02 in smoke collection. Does not establish AUTHSERVERSESSIONID login session.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userFlag\": \"admin\",\n  \"password\": \"{{userMgmtAdminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "if (!pm.environment.get('userMgmtAdminPassword')) throw new Error('Set userMgmtAdminPassword');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('token 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) { const x=pm.response.json(); pm.environment.set('mecmToken',x.accessToken); pm.environment.set('tenantId',x.userId); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Session & OAuth controller",
+      "item": [
+        {
+          "name": "UM03 - GET login info",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/auth/login-info",
+            "header": [],
+            "description": "Requires a login session from O01 for actual user details. JWT in mecmToken does not establish that session.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('login-info matches session user', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().username).to.eql(pm.environment.get('umLoginUsername') || 'admin'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM04 - GET logout",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/auth/logout",
+            "header": [],
+            "description": "End of test run; invalidates current AUTHSERVERSESSIONID.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Verification",
+      "item": [
+        {
+          "name": "UM05 - GET image code",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/v1/identity/verifycode-image",
+            "header": [],
+            "description": "Open JPEG in Postman, read its 4 digits, set umVerifyCode. Keep AUTHSERVERSESSIONID cookie; each new image replaces stored code.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('image JPEG', () => {pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('image/jpeg');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM06 - GET image precheck",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/v1/identity/verifycode-image/precheck?verifyCode={{umVerifyCode}}",
+            "header": [],
+            "description": "Run with same session as UM05. Wrong code removes stored code. Check checkResult=true in response.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('umVerifyCode')) throw new Error('Read UM05 image and set umVerifyCode');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM07 - POST SMS code",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/identity/sms?verifyCode={{umVerifyCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "SMS delivery disabled in local compose. Query verifyCode and AUTHSERVERSESSIONID from UM05 required; new image needed after use.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telephone\": \"{{umTelephone}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "if (!pm.environment.get('umVerifyCode')) throw new Error('Run UM05 and set umVerifyCode');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM08 - POST mail code",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/identity/mail?verifyCode={{umVerifyCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Mail delivery disabled in local compose. Query verifyCode and AUTHSERVERSESSIONID from UM05 required; new image needed after use.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mailAddress\": \"{{umMailAddress}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "if (!pm.environment.get('umVerifyCode')) throw new Error('Run UM05 and set umVerifyCode');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users: create & read",
+      "item": [
+        {
+          "name": "UM09 - POST register test user",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/users?verifyCode={{umVerifyCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Creates DB record. Use a unique test username/password; run UM05 and set umVerifyCode before this request.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{umTestUsername}}\",\n  \"password\": \"{{umTestPassword}}\",\n  \"company\": \"local-demo\",\n  \"gender\": \"male\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "for (const k of ['umVerifyCode','umTestUsername','umTestPassword']) if (!pm.environment.get(k)) throw new Error('Set '+k);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) { const x=pm.response.json(); if (x.userId) pm.environment.set('umUserId', x.userId); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM10 - POST uniqueness",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/users/action/uniqueness",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Safe read-like check; result flags show whether the username already exists.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{umTestUsername}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM12 - POST list users",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/v1/users/list",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires O01 admin login session and CSRF; response contains userList and totalCount.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"queryCtrl\": {\n    \"offset\": 0,\n    \"limit\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users: update & delete",
+      "item": [
+        {
+          "name": "UM11 - PUT password",
+          "request": {
+            "method": "PUT",
+            "url": "{{userMgmtBase}}/v1/users/password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Changes current logged-in user's password. Log in as the test user via O01 before use. type=1 uses oldPassword; type=2 uses verificationCode from SMS/mail.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": 1,\n  \"oldPassword\": \"{{umTestPassword}}\",\n  \"newPassword\": \"{{umNewTestPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "if (!pm.environment.get('umTestPassword') || !pm.environment.get('umNewTestPassword')) throw new Error('Set test passwords');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM13 - PUT user profile",
+          "request": {
+            "method": "PUT",
+            "url": "{{userMgmtBase}}/v1/users/{{umUserId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires current test user or admin login session. Example retains no phone/mail for a newly registered test user; update body if it has contact details.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{umTestUsername}}\",\n  \"telephone\": null,\n  \"mailAddress\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "const id = pm.environment.get('umUserId');",
+                  "if (!id) throw new Error('Set umUserId from UM09 test user');",
+                  "if (!pm.environment.get('tenantId')) throw new Error('Run U02/UM02 to identify the admin tenant before changing users');",
+                  "if (id === pm.environment.get('tenantId')) throw new Error('umUserId points at seeded admin; use a separate test user');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM14 - PUT user settings",
+          "request": {
+            "method": "PUT",
+            "url": "{{userMgmtBase}}/v1/users/settings/{{umUserId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Requires admin login session. Replaces the complete permissions list. Example preserves six TENANT roles assigned by UM09; never send an empty or missing list.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    {\n      \"platform\": \"APPSTORE\",\n      \"role\": \"TENANT\"\n    },\n    {\n      \"platform\": \"DEVELOPER\",\n      \"role\": \"TENANT\"\n    },\n    {\n      \"platform\": \"MECM\",\n      \"role\": \"TENANT\"\n    },\n    {\n      \"platform\": \"ATP\",\n      \"role\": \"TENANT\"\n    },\n    {\n      \"platform\": \"LAB\",\n      \"role\": \"TENANT\"\n    },\n    {\n      \"platform\": \"APPMGMT\",\n      \"role\": \"TENANT\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "const id = pm.environment.get('umUserId');",
+                  "if (!id) throw new Error('Set umUserId from UM09 test user');",
+                  "if (!pm.environment.get('tenantId')) throw new Error('Run U02/UM02 to identify the admin tenant before changing users');",
+                  "if (id === pm.environment.get('tenantId')) throw new Error('umUserId points at seeded admin; use a separate test user');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM15 - PUT disallow user",
+          "request": {
+            "method": "PUT",
+            "url": "{{userMgmtBase}}/v1/users/status/{{umUserId}}/disallow",
+            "header": [],
+            "description": "Requires admin login session. Locks test user; follow with UM16.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "const id = pm.environment.get('umUserId');",
+                  "if (!id) throw new Error('Set umUserId from UM09 test user');",
+                  "if (!pm.environment.get('tenantId')) throw new Error('Run U02/UM02 to identify the admin tenant before changing users');",
+                  "if (id === pm.environment.get('tenantId')) throw new Error('umUserId points at seeded admin; use a separate test user');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM16 - PUT allow user",
+          "request": {
+            "method": "PUT",
+            "url": "{{userMgmtBase}}/v1/users/status/{{umUserId}}/allow",
+            "header": [],
+            "description": "Requires admin login session. Unlocks test user.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "const id = pm.environment.get('umUserId');",
+                  "if (!id) throw new Error('Set umUserId from UM09 test user');",
+                  "if (!pm.environment.get('tenantId')) throw new Error('Run U02/UM02 to identify the admin tenant before changing users');",
+                  "if (id === pm.environment.get('tenantId')) throw new Error('umUserId points at seeded admin; use a separate test user');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "UM17 - DELETE test user",
+          "request": {
+            "method": "DELETE",
+            "url": "{{userMgmtBase}}/v1/users/{{umUserId}}",
+            "header": [],
+            "description": "Destructive cleanup; only run at the end and only for a dedicated test user.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "const id = pm.environment.get('umUserId');",
+                  "if (!id) throw new Error('Set umUserId from UM09 test user');",
+                  "if (!pm.environment.get('tenantId')) throw new Error('Run U02/UM02 to identify the admin tenant before changing users');",
+                  "if (id === pm.environment.get('tenantId')) throw new Error('umUserId points at seeded admin; use a separate test user');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.environment.unset('umUserId');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Framework: Spring Security / OAuth2",
+      "item": [
+        {
+          "name": "O01 - POST session login",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "description": "Form URL encoded, not JSON. Must supply image verifyCode from UM05 in the same session. Cookie AUTHSERVERSESSIONID supplies auth for User Management admin routes.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{umEffectiveLoginUsername}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{umEffectiveLoginPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "verifyCode",
+                  "value": "{{umVerifyCode}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = pm.environment.get('userMgmtXsrfToken');",
+                  "if (!csrf) throw new Error('Run U01 in smoke collection to obtain XSRF-TOKEN');",
+                  "pm.request.headers.upsert({key:'X-XSRF-TOKEN', value:String(csrf)});",
+                  "if (!pm.environment.get('umVerifyCode')) throw new Error('Run UM05, read image, set umVerifyCode before O01');",
+                  "const name = pm.environment.get('umLoginUsername') || 'admin';",
+                  "const pw = pm.environment.get('umLoginPassword') || pm.environment.get('userMgmtAdminPassword');",
+                  "if (!pw) throw new Error('Set userMgmtAdminPassword or umLoginPassword');",
+                  "pm.variables.set('umEffectiveLoginUsername',name); pm.variables.set('umEffectiveLoginPassword',pw);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('login HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "O02 - GET OAuth authorize",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/oauth/authorize?response_type=code&client_id=mecm-fe&redirect_uri={{umOAuthRedirect}}&scope=all",
+            "header": [],
+            "description": "Browser-style authorization-code flow; requires login session. Redirect URI must match configured client.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O03 - POST OAuth token",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/oauth/token",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "description": "Use authorization_code grant; requires a code from O02 and client credentials (not mecmToken).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code",
+                  "type": "text"
+                },
+                {
+                  "key": "code",
+                  "value": "{{umOAuthCode}}",
+                  "type": "text"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "{{umOAuthRedirect}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "mecm-fe",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{umOAuthClientSecret}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O04 - GET OAuth token key",
+          "request": {
+            "method": "GET",
+            "url": "{{userMgmtBase}}/oauth/token_key",
+            "header": [],
+            "description": "Public OAuth verification key. Independent of U02 JWT flow.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O05 - POST OAuth check token",
+          "request": {
+            "method": "POST",
+            "url": "{{userMgmtBase}}/oauth/check_token",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "description": "Requires OAuth client authentication and token. Configure client credentials; use token from O03.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "token",
+                  "value": "{{umOAuthToken}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "mecm-fe",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{umOAuthClientSecret}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

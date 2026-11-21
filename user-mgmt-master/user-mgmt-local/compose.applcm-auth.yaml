@@ -1,0 +1,7 @@
+services:
+  lcmcontroller:
+    environment:
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?Run connect-mecm.sh}
+  k8splugin:
+    environment:
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?Run connect-mecm.sh}

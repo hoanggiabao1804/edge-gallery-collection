@@ -1,0 +1,57 @@
+name: apm-local
+services:
+  postgres:
+    image: postgres:12.3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: apmlocal
+      POSTGRES_PASSWORD: ${APM_DB_PASSWORD:?set APM_DB_PASSWORD in .env}
+      POSTGRES_DB: apmdb
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U apmlocal -d apmdb']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [apm]
+  mecm-apm:
+    build:
+      context: ..
+      dockerfile: apm-local/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      SC_ADDRESS: http://service-center:30100
+      SSL_ENABLED: 'false'
+      LISTEN_IP: 0.0.0.0
+      APM_DB_HOST: postgres
+      APM_DB: apmdb
+      APM_DB_USER: apmlocal
+      APM_DB_PASSWORD: ${APM_DB_PASSWORD:?}
+      AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
+      INVENTORY_ENDPOINT: inventory
+      INVENTORY_PORT: '8093'
+      PUSH_IMAGE: 'false'
+    ports: ['127.0.0.1:${APM_PORT:-38092}:8092']
+    volumes:
+      - packages:/usr/app/packages
+    networks: [apm, inventory, user-mgmt]
+    healthcheck:
+      test: [CMD, curl, -fsS, 'http://127.0.0.1:8092/apm/v1/health']
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+networks:
+  apm: {}
+  inventory:
+    external: true
+    name: inventory-local_inventory
+  user-mgmt:
+    external: true
+    name: user-mgmt-local_user-mgmt
+volumes:
+  postgres-data: {}
+  packages: {}

@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "App LCM local - smoke",
+    "_postman_id": "applcm-local-smoke",
+    "description": "5 read-only requests: 2 local health + 3 MEP proxies. Run with App LCM local environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "L01 - LCM health",
+      "request": {"method": "GET", "url": {"raw": "{{lcmBase}}/v1/health", "host": ["{{lcmBase}}"], "path": ["v1", "health"]}},
+      "response": []
+    },
+    {
+      "name": "R01 - Resource health",
+      "request": {"method": "GET", "url": {"raw": "{{resourceBase}}/v1/health", "host": ["{{resourceBase}}"], "path": ["v1", "health"]}},
+      "response": []
+    },
+    {
+      "name": "L02 - MEP services via LCM",
+      "request": {"method": "GET", "url": {"raw": "{{lcmBase}}/v1/mep/services", "host": ["{{lcmBase}}"], "path": ["v1", "mep", "services"]}},
+      "response": []
+    },
+    {
+      "name": "L03 - Kong log via LCM",
+      "request": {"method": "GET", "url": {"raw": "{{lcmBase}}/v1/mep/kong_log", "host": ["{{lcmBase}}"], "path": ["v1", "mep", "kong_log"]}},
+      "response": []
+    },
+    {
+      "name": "L04 - Subscribe statistic via LCM",
+      "request": {"method": "GET", "url": {"raw": "{{lcmBase}}/v1/mep/subscribe_statistic", "host": ["{{lcmBase}}"], "path": ["v1", "mep", "subscribe_statistic"]}},
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+          "const path = pm.request.url.toString();",
+          "if (path.endsWith('/v1/health')) {",
+          "  pm.test('health body is ok', function () { pm.expect(pm.response.text().trim()).to.eql('ok'); });",
+          "} else {",
+          "  let body;",
+          "  try { body = pm.response.json(); } catch (e) { body = null; }",
+          "  pm.test('MEP proxy returns successful JSON', function () {",
+          "    pm.expect(body).to.be.an('object');",
+          "    pm.expect(body.retCode).to.eql(0);",
+          "  });",
+          "  if (path.endsWith('/v1/mep/services') && body && Array.isArray(body.data)) {",
+          "    const service = body.data.find(function (x) { return x.serName === 'mec-hello-app'; });",
+          "    if (service && service.serInstanceId) pm.environment.set('mepServiceInstanceId', service.serInstanceId);",
+          "  }",
+          "}"
+        ]
+      }
+    }
+  ]
+}

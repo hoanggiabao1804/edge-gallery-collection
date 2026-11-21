@@ -1,0 +1,111 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -15,6 +15,7 @@
+  */
+ 
+ import Vue from 'vue'
++import axios from 'axios'
+ import App from './App.vue'
+ import router from './router.js'
+ import store from './store.js'
+@@ -61,6 +62,8 @@
+     offset: 60
+   })
+ }
++// Local gateway uses a real User Management JWT in the AppStore header.
++axios.defaults.headers.common['access_token'] = sessionStorage.getItem('accessToken') || ''
+ new Vue({
+   router,
+   store,
+--- a/src/tools/api.js
++++ b/src/tools/api.js
+@@ -406,34 +406,41 @@
+ }
+ 
+ function getUserInfo () {
+-  let url = PROXY_PREFIX_CURRENTSERVER + '/auth/login-info'
+-  return new Promise((resolve, reject) => {
+-    axios({
+-      method: 'GET',
+-      url: url,
+-      withCredentials: true,
+-      headers: {
+-        'Content-Type': 'application/json',
+-        'X-XSRF-TOKEN': getCookie('XSRF-TOKEN')
+-      }
+-    }).then(res => {
+-      resolve(res)
+-    }, (error) => {
+-      reject(error)
+-    })
+-  })
++  const token = sessionStorage.getItem('accessToken')
++  if (!token) {
++    window.location.href = '/local-login.html'
++    return Promise.reject(new Error('AppStore token is missing'))
++  }
++  try {
++    const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
++    const claims = JSON.parse(atob(part.padEnd(Math.ceil(part.length / 4) * 4, '=')))
++    if (!claims.exp || claims.exp * 1000 <= Date.now()) {
++      sessionStorage.removeItem('accessToken')
++      window.location.href = '/local-login.html'
++      return Promise.reject(new Error('AppStore token expired'))
++    }
++    const authorities = Array.isArray(claims.authorities)
++      ? claims.authorities : String(claims.authorities || '').split(',')
++    return Promise.resolve({ data: {
++      userId: claims.userId,
++      userName: claims.userName,
++      accessToken: token,
++      authorities: authorities,
++      loginPage: '/local-login.html?from=appstore',
++      userCenterPage: 'http://127.0.0.1:38068/#/',
++      sessId: '',
++      forceModifyPwPage: ''
++    } })
++  } catch (error) {
++    sessionStorage.removeItem('accessToken')
++    window.location.href = '/local-login.html'
++    return Promise.reject(error)
++  }
+ }
+ 
+ function logoutApi () {
+-  return axios({
+-    method: 'POST',
+-    url: PROXY_PREFIX_CURRENTSERVER + '/logout',
+-    withCredentials: true,
+-    headers: {
+-      'Content-Type': 'application/json',
+-      'X-XSRF-TOKEN': getCookie('XSRF-TOKEN')
+-    }
+-  })
++  sessionStorage.removeItem('accessToken')
++  return Promise.resolve()
+ }
+ 
+ let myAppStore = {
+--- a/src/components/layout/Nav.vue
++++ b/src/components/layout/Nav.vue
+@@ -211,7 +211,7 @@
+       }
+     },
+     startHttpSessionInvalidListener (sessId) {
+-      if (typeof (WebSocket) === 'undefined') {
++      if (!sessId || typeof (WebSocket) === 'undefined') {
+         return
+       }
+       let _wsProtocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+--- a/public/index.html
++++ b/public/index.html
+@@ -29,9 +29,6 @@
+     </noscript>
+     <div id="app"></div>
+ 
+-  <script type='text/javascript'>
+-    (function(I, L, T, i, c, k, s) {if(I.iticks) return;I.iticks = {host:c, settings:s, clientId:k, cdn:L, queue:[]};var h = T.head || T.documentElement;var e = T.createElement(i);var l = I.location;e.async = true;e.src = (L||c)+'/client/inject-v2.min.js';h.insertBefore(e, h.firstChild);I.iticks.call = function(a, b) {I.iticks.queue.push([a, b]);};})(window, 'https://cdn.intelliticks.com/prod/common', document, 'script', 'https://app.intelliticks.com', 'AQmLdgEMibsK2H64N_c', {});
+-  </script>
+ 
+     <!-- built files will be auto injected -->
+   </body>

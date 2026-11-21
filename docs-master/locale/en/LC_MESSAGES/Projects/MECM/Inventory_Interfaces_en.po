@@ -1,0 +1,695 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-03 09:56+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1
+msgid "Inventory Interfaces"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:3
+msgid "The document is for the Inventory project, there are three parts of interfaces in the project."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:5
+msgid "Get All Application Records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:6
+msgid "Retrieves all application store records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:35 ../../Projects/MECM/Inventory_Interfaces_en.md:77 ../../Projects/MECM/Inventory_Interfaces_en.md:97 ../../Projects/MECM/Inventory_Interfaces_en.md:118 ../../Projects/MECM/Inventory_Interfaces_en.md:162 ../../Projects/MECM/Inventory_Interfaces_en.md:203 ../../Projects/MECM/Inventory_Interfaces_en.md:223 ../../Projects/MECM/Inventory_Interfaces_en.md:259 ../../Projects/MECM/Inventory_Interfaces_en.md:280 ../../Projects/MECM/Inventory_Interfaces_en.md:305 ../../Projects/MECM/Inventory_Interfaces_en.md:344 ../../Projects/MECM/Inventory_Interfaces_en.md:365 ../../Projects/MECM/Inventory_Interfaces_en.md:387 ../../Projects/MECM/Inventory_Interfaces_en.md:478 ../../Projects/MECM/Inventory_Interfaces_en.md:498 ../../Projects/MECM/Inventory_Interfaces_en.md:605 ../../Projects/MECM/Inventory_Interfaces_en.md:625 ../../Projects/MECM/Inventory_Interfaces_en.md:664 ../../Projects/MECM/Inventory_Interfaces_en.md:704 ../../Projects/MECM/Inventory_Interfaces_en.md:727 ../../Projects/MECM/Inventory_Interfaces_en.md:750 ../../Projects/MECM/Inventory_Interfaces_en.md:783 ../../Projects/MECM/Inventory_Interfaces_en.md:813 ../../Projects/MECM/Inventory_Interfaces_en.md:832 ../../Projects/MECM/Inventory_Interfaces_en.md:852 ../../Projects/MECM/Inventory_Interfaces_en.md:918 ../../Projects/MECM/Inventory_Interfaces_en.md:987 ../../Projects/MECM/Inventory_Interfaces_en.md:1260 ../../Projects/MECM/Inventory_Interfaces_en.md:1280 ../../Projects/MECM/Inventory_Interfaces_en.md:1337 ../../Projects/MECM/Inventory_Interfaces_en.md:1357
+msgid "Example response:"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:50
+msgid "Add Application Store Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:51
+msgid "Adds new application store record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Name"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Definition"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Type"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Required"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Allowed"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Max Length"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "access_token"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "access token"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "header"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "yes"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Jwt token"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreIp"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "body"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid IP Address"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "15"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "AlphaNumeric, special characters allowed are hypen and underscore"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "128"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstorePort"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid Port"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "5"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "producer"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "uri"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid UUID"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "userName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:66 ../../Projects/MECM/Inventory_Interfaces_en.md:148 ../../Projects/MECM/Inventory_Interfaces_en.md:189 ../../Projects/MECM/Inventory_Interfaces_en.md:332 ../../Projects/MECM/Inventory_Interfaces_en.md:446 ../../Projects/MECM/Inventory_Interfaces_en.md:575 ../../Projects/MECM/Inventory_Interfaces_en.md:651 ../../Projects/MECM/Inventory_Interfaces_en.md:691 ../../Projects/MECM/Inventory_Interfaces_en.md:869 ../../Projects/MECM/Inventory_Interfaces_en.md:938 ../../Projects/MECM/Inventory_Interfaces_en.md:1250 ../../Projects/MECM/Inventory_Interfaces_en.md:1327
+msgid "Example request body:"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:87
+msgid "Delete All Application Records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:88 ../../Projects/MECM/Inventory_Interfaces_en.md:489
+msgid "Deletes all application stores records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:107
+msgid "Get Application Stores Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:108
+msgid "Retrieves application store record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstore_ip"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstore IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "path"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:130 ../../Projects/MECM/Inventory_Interfaces_en.md:635
+msgid "Add Application record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:131
+msgid "Adds a new application store record entry into the Inventory."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreRepoName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid appstoreRepoName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreRepo"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid appstoreRepo"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreRepoUserName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid appstoreRepoUserName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appstoreRepoPassword"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid appstoreRepoPassword"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:171 ../../Projects/MECM/Inventory_Interfaces_en.md:674
+msgid "Update Application record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:172
+msgid "Updates an exiting application store record in the Inventory matching the given tenant ID & application store IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:213 ../../Projects/MECM/Inventory_Interfaces_en.md:269
+msgid "Get App Stores Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:214
+msgid "Retrieves all application store record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:249 ../../Projects/MECM/Inventory_Interfaces_en.md:294
+msgid "Delete App Stores Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:250
+msgid "Deletes all application store records for a given tenant."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:270
+msgid "Retrieves a specific application store record in the Inventory matching the given tenant ID & application store IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:295
+msgid "Deletes a specific application store record in the Inventory matching the given tenant ID & application store IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:315
+msgid "Update App Store Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:316
+msgid "Updates existing application store record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:354
+msgid "Deletes Application Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:355
+msgid "Deletes application store record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Valid IP address"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:375
+msgid "Get All MEC Host Records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:377
+msgid "Retrieves all MEC host records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:420
+msgid "Add MEC Host Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:421
+msgid "Adds new MEC host record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mechost_ip"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mechost IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "address"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "255"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "affinity"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "AlphaNumeric, special characters allowed are hypen,underscore and comma"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "applcmIp"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "city"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "AlphaNumeric, special characters allowed are slash and space"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "edgeName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "edgerepoIp"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "edgerepoUsername"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mechostIp"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mechostName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "zipCode"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Alpha, special characters allowed are hypen and underscore"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hwcapabilities"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hardwareCapabilities"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "No"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "AlphaNumeric characters allowed"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hwType"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hardwareType"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hwVendor"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hardwareVendor"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hwModel"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "hardwareModel"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:488
+msgid "Delete All MEC Host Records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:507
+msgid "Get MEC Host Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:509
+msgid "Retrieves MEC host records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:549
+msgid "Update MEC Host Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:550
+msgid "Updates existing MEC host record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:614
+msgid "Delete MEC Host Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:615
+msgid "Deletes application stores record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:636
+msgid "Adds new application record."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appInstanceId"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appInstance id"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "64"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mechost ip"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "AlphaNumeric,special characters allowed are hypen and underscore"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "capabilities"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "10"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "packageId"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "status"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:675
+msgid "Updates Application record."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "tenant_id"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "tenant identifier"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:714
+msgid "Delete Application record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:715
+msgid "Delete application record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "app_id"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "application id"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:737
+msgid "Retrieves MEC host record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:738
+msgid "Retrieves MEC host record for specific capabilities"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:769
+msgid "Retrieves MEC application record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:770
+msgid "Retrieves applications matching capability in a specific MEC host record."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "capabilityType"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "capability type"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:800
+msgid "Upload K8s Configuration File"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:801
+msgid "Upload K8s configuration file to applcm"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "file"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "formData"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:821
+msgid "Delete K8s Configuration File"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:822
+msgid "Deletes K8s configuration file from applcm"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:842
+msgid "Queries liveness & readiness"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:843
+msgid "Retrieves data for liveness & readiness"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:857
+msgid "Add APPDRule record to Inventory."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:858
+msgid "Adds a new APPDRule record entry into the Inventory."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "appInstanceIds"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "application instance id"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:926
+msgid "Update APPDRule record to Inventory."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:927
+msgid "Updates a existing APPDRule record entry into the Inventory matching the given tenant ID & app instance ID."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:995
+msgid "Get APPDRule record to Inventory."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:996
+msgid "Retrieves appDRule records for given tenant ID and app instance ID."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1007 ../../Projects/MECM/Inventory_Interfaces_en.md:1069 ../../Projects/MECM/Inventory_Interfaces_en.md:1088 ../../Projects/MECM/Inventory_Interfaces_en.md:1129
+msgid "Example response body:"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1057
+msgid "Delete APPDRule record ."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1058
+msgid "Deletes appDRule records for a given tenant and app instance."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1077 ../../Projects/MECM/Inventory_Interfaces_en.md:1117
+msgid "Synchronizes mec host info from edge"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1078 ../../Projects/MECM/Inventory_Interfaces_en.md:1118
+msgid "Synchronizes mec host info from edge."
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepm_ip"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1213 ../../Projects/MECM/Inventory_Interfaces_en.md:1290
+msgid "Get MEPM Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1215
+msgid "Retrieves all MEPM records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1236
+msgid "Add MEPM Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1237
+msgid "Adds new MEPM record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepmIp"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepm Ip"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepmName"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepm Name"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepmPort"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepm Port"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Vaild Port"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "user Name"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1270
+msgid "Delete All MEPM Records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1271
+msgid "Deletes all mepm records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1292
+msgid "Retrieves mepm records"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "mepm IP"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1312
+msgid "Update MEPM Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1313
+msgid "Updates existing mepm record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md
+msgid "Vaild IP address"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1346
+msgid "Delete MEPM Record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1347
+msgid "Deletes mepm record"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1367
+msgid "Inventory Open Api Swagger"
+msgstr ""
+
+#: ../../Projects/MECM/Inventory_Interfaces_en.md:1369
+msgid "Please refer [INVENTORY_OPEN_API](https://gitee.com/edgegallery/docs/blob/master/Projects/MECM/MECM_APIs/inventory-swagger-openapi.yaml)"
+msgstr ""
+

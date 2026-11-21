@@ -1,0 +1,28 @@
+name: mepm-fe-local
+
+services:
+  mepm-fe:
+    build:
+      context: ..
+      dockerfile: mepm-fe-local/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:14-bullseye}
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    ports:
+      - '127.0.0.1:${MEPM_FE_PORT:-38200}:8200'
+    networks: [applcm, apprulemgr]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8200/healthz']
+      interval: 10s
+      timeout: 4s
+      retries: 10
+
+networks:
+  applcm:
+    external: true
+    name: applcm-local_applcm
+  apprulemgr:
+    external: true
+    name: apprulemgr-local_apprulemgr

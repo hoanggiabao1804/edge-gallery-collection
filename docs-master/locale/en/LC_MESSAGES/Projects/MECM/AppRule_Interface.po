@@ -1,0 +1,147 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-06-03 09:52+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Projects/MECM/AppRule_Interface.md:1
+msgid "Application rule manager Interface"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:3
+msgid "The document is for the Application rule manager project, there is one part of interfaces in the project."
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:5
+msgid "Queries liveness & readiness"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:6
+msgid "Retrieves data for liveness & readiness"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Name"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Definition"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Type"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Required"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Allowed"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Max Length"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "access_token"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "access token"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "header"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "yes"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Jwt token"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:15 ../../Projects/MECM/AppRule_Interface.md:33 ../../Projects/MECM/AppRule_Interface.md:60 ../../Projects/MECM/AppRule_Interface.md:77 ../../Projects/MECM/AppRule_Interface.md:94 ../../Projects/MECM/AppRule_Interface.md:113 ../../Projects/MECM/AppRule_Interface.md:132
+msgid "Example response:"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:20
+msgid "Configures app rule"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:21
+msgid "Application Rule Config create request"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Jwt Token"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "tenantId"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "tenant Id"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "path"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "Valid UUID"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "64"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "appInstanceId"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md
+msgid "appInstance Id"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:48 ../../Projects/MECM/AppRule_Interface.md:49
+msgid "Updates app rule configuration"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:65 ../../Projects/MECM/AppRule_Interface.md:66
+msgid "Deletes app rule configuration"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:82
+msgid "Query"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:83
+msgid "Returns app rule configuration"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:102 ../../Projects/MECM/AppRule_Interface.md:103
+msgid "Synchronize added or update records"
+msgstr ""
+
+#: ../../Projects/MECM/AppRule_Interface.md:121 ../../Projects/MECM/AppRule_Interface.md:122
+msgid "Synchronize deleted records"
+msgstr ""
+

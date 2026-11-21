@@ -1,0 +1,61 @@
+--- a/controllers/mechost.go
++++ b/controllers/mechost.go
+@@ -444,10 +444,11 @@
+ 		return
+ 	}
+ 
+-	var mecHosts []*models.MecHost
+-
+ 	//_, _ = c.Db.QueryTable(util.Mec_Host, &mecHosts, "")
+-	mecHosts = c.GetMecHostByCond(clientIp)
++	mecHosts, ok := c.GetMecHostByCond(clientIp)
++	if !ok {
++		return
++	}
+ 
+ 	for _, mecHost := range mecHosts {
+ 		_, _ = c.Db.LoadRelated(mecHost, "Hwcapabilities")
+@@ -472,16 +473,26 @@
+ 	c.handleLoggingForSuccess(clientIp, "Query MEC host info is successful")
+ }
+ 
+-func (c *MecHostController) GetMecHostByCond(clientIp string) (mecHosts []*models.MecHost) {
+-	tenantId, _ := c.GetTenantId(clientIp)
+-	if tenantId == "" {
+-		c.HandleForErrorCode(clientIp, util.BadRequest, util.TenantIdIsInvalid, util.ErrCodeTenantIdInvalid)
+-	}
+-
+-	count, _ := c.Db.QueryTable(util.Mec_Host, &mecHosts, "")
++func (c *MecHostController) GetMecHostByCond(clientIp string) (mecHosts []*models.MecHost, ok bool) {
++	// /v1/hosts has no tenantId path parameter; list only shared admin hosts there.
++	// /v1/tenants/:tenantId/hosts keeps the tenant-specific filter.
++	tenantId := ""
++	if c.IsTenantAvailable() {
++		var err error
++		tenantId, err = c.GetTenantId(clientIp)
++		if err != nil {
++			return nil, false
++		}
++	}
++
++	count, err := c.Db.QueryTable(util.Mec_Host, &mecHosts, "")
++	if err != nil {
++		c.HandleLoggingForError(clientIp, util.StatusInternalServerError, err.Error())
++		return nil, false
++	}
+ 	if count == 0 {
+ 		c.HandleForErrorCode(clientIp, util.StatusNotFound, util.RecordDoesNotExist, util.ErrCodeRecordNotExist)
+-		return mecHosts
++		return nil, false
+ 	}
+ 
+ 	result := make([]*models.MecHost, 0)
+@@ -491,7 +502,7 @@
+ 			result = append(result, mecHost)
+ 		}
+ 	}
+-	return result
++	return result, true
+ }
+ 
+ // @Title Query AppInstance information

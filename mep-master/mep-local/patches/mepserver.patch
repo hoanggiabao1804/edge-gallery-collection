@@ -1,0 +1,19 @@
+--- a/mepserver/common/util/meputil.go
++++ b/mepserver/common/util/meputil.go
+@@ -800,7 +800,15 @@
+ 		}
+ 	}
+ 	mepAuthIp := os.Getenv(EnvMepAuthHost)
+-	if net.ParseIP(mepAuthIp) == nil {
++	// Keep the Docker hostname in the URL: HTTP resolves it when connecting.
++	// Mm5 caches this URL at startup, before MEPAuth may have started.
++	if host := os.Getenv("MEPAUTH_HOST"); host != "" {
++		valid, _ := regexp.MatchString(`^[A-Za-z0-9][A-Za-z0-9.-]*$`, host)
++		if !valid || len(host) > 253 {
++			return "", fmt.Errorf("invalid mep-auth hostname")
++		}
++		mepAuthIp = host
++	} else if net.ParseIP(mepAuthIp) == nil {
+ 		log.Error("Mep-auth ip env is not set.", nil)
+ 		return "", fmt.Errorf("ip parse error")
+ 	}

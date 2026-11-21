@@ -1,0 +1,9 @@
+[
+  {
+    "id": "mec-hello-app",
+    "name": "mec-hello-app",
+    "version": "1.0.0",
+    "containerFormat": "docker",
+    "swImage": "mec-hello-app:local"
+  }
+]

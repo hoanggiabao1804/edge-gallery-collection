@@ -1,0 +1,42 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2020, EdgeGallery
+# This file is distributed under the same license as the EdgeGallery Documentation package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2021.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: EdgeGallery Documentation \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-05-26 17:32+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../Architecture/Architecture.md:1
+msgid "EdgeGallery v1.1 版本 架构图"
+msgstr "EdgeGallery Architecture"
+
+#: ../../Architecture/Architecture.md:3
+msgid "![EdgeGallery v1.1 Architecture](/uploads/images/2021/v1.1/EdgeGallery_Architecture.png \"EdgeGallery_Architecture.png\")"
+msgstr "![EdgeGallery v1.1 Architecture](/uploads/images/2021/v1.1/EdgeGallery_Architecture_en.png \"EdgeGallery_Architecture.png\")"
+
+#: ../../Architecture/Architecture.md:5
+msgid "参与 EdgeGallery 架构讨论"
+msgstr "Join Us in the Architecture Discussion"
+
+#: ../../Architecture/Architecture.md:6
+msgid "架构工作组[会议纪要](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Meetings)"
+msgstr "Architecture Working Group [minutes](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Meetings)"
+
+#: ../../Architecture/Architecture.md:7
+msgid "架构工作组[需求讨论](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Requirements)"
+msgstr "Architecture Working Group [Requirements Discussion](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Requirements)"
+
+#: ../../Architecture/Architecture.md:8
+msgid "项目[架构Review](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Architecture%20Review)"
+msgstr "Project [Architecture Review](https://gitee.com/edgegallery/community/tree/master/Architecture%20WG/Architecture%20Review)"

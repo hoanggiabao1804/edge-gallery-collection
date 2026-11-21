@@ -1,0 +1,66 @@
+--- a/util/util.go
++++ b/util/util.go
+@@ -402,36 +402,19 @@
+ // Validate access token
+ func ValidateAccessToken(accessToken string, allowedRoles []string, tenantId string) error {
+ 	if accessToken == "" {
+-		return nil
++		return errors.New(InvalidToken)
+ 	}
+ 	claims := jwt.MapClaims{}
+-	token, err := jwt.ParseWithClaims(accessToken, claims, func(_ *jwt.Token) (interface{}, error) {
+-		return jwtPublicKey, nil
++	token, err := jwt.ParseWithClaims(accessToken, claims, func(token *jwt.Token) (interface{}, error) {
++		if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
++			return nil, errors.New(InvalidToken)
++		}
++		return jwt.ParseRSAPublicKeyFromPEM([]byte(jwtPublicKey))
+ 	})
+-
+-	if token != nil && !token.Valid {
+-		err := validateTokenClaims(claims, allowedRoles, tenantId)
+-		if err != nil {
+-			return err
+-		}
+-	} else if er, ok := err.(*jwt.ValidationError); ok {
+-		if er.Errors&jwt.ValidationErrorMalformed != 0 {
+-			log.Info("Invalid token")
+-			return errors.New(InvalidToken)
+-		} else if er.Errors&(jwt.ValidationErrorExpired|jwt.ValidationErrorNotValidYet) != 0 {
+-			log.Infof("token expired or inactive")
+-			return errors.New("token expired or inactive")
+-		} else {
+-			log.Info("Couldn't handle this token: ", err)
+-			return errors.New(err.Error())
+-		}
+-	} else {
+-		log.Info("Couldn't handle this token: ", err)
+-		return errors.New(err.Error())
+-	}
+-
+-	log.Info("Token validated successfully")
+-	return nil
++	if err != nil || token == nil || !token.Valid {
++		return errors.New(InvalidToken)
++	}
++	return validateTokenClaims(claims, allowedRoles, tenantId)
+ }
+ 
+ // Validate token claims
+@@ -800,10 +783,13 @@
+ func IsAdminRole(accessToken string) bool {
+ 	claims := jwt.MapClaims{}
+ 
+-	token, _ := jwt.ParseWithClaims(accessToken, claims, func(_ *jwt.Token) (interface{}, error) {
+-		return jwtPublicKey, nil
++	token, _ := jwt.ParseWithClaims(accessToken, claims, func(token *jwt.Token) (interface{}, error) {
++		if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
++			return nil, errors.New(InvalidToken)
++		}
++		return jwt.ParseRSAPublicKeyFromPEM([]byte(jwtPublicKey))
+ 	})
+-	if token != nil && !token.Valid {
++	if token != nil && token.Valid {
+ 		for key, value := range claims {
+ 			if key == "authorities" {
+ 				authorities := value.([]interface{})

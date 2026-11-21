@@ -1,0 +1,96 @@
+#
+# Copyright 2020 Huawei Technologies Co., Ltd.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+### ServiceComb config #########
+servicecomb-config-order: 1
+APPLICATION_ID: edgegallery
+service_description:
+  name: mecm-apm
+  version: 1.1.1
+  environment: development
+servicecomb:
+  service:
+    registry:
+      address: ${SC_ADDRESS}
+  rest:
+    address: ${LISTEN_IP:}:8092
+    servlet:
+      urlPattern: /cse/*
+
+### Server port #########
+server:
+  port: 8092
+
+  ssl:
+    enabled: ${SSL_ENABLED:true}
+    protocol: TLS
+    enabled-Protocols: [TLSv1.2]
+    ciphers: [TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+              TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384]
+
+    # Keystore
+    key-store: ${SSL_KEY_STORE_PATH:/usr/app/ssl/keystore.p12}
+    key-store-password: ${SSL_KEY_STORE_PASSWORD:}
+    key-store-type: ${SSL_KEY_STORE_TYPE:PKCS12}
+    key-alias: ${SSL_KEY_ALIAS:edgegallery}
+    trust-store: ${SSL_KEY_STORE_JKS_PATH:/usr/app/ssl/keystore.jks}
+    trust-store-password: ${SSL_TRUST_PASSWORD:}
+
+spring:
+  http:
+    multipart:
+
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:postgresql://${APM_DB_HOST:mecm-postgres}:${APM_DB_PORT:5432}/${APM_DB:apmdb}
+    username: ${APM_DB_USER:apm}
+    password: ${APM_DB_PASSWORD:}
+    initialization-mode: always
+    schema: classpath:db/migration/V1__Add_App_Package_Task_Table.sql
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        ddl-auto: validate
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+
+apm:
+  async:
+    corepool-size: 50
+    maxpool-size: 50
+    queue-capacity: 500
+  inventory-endpoint: ${INVENTORY_ENDPOINT:mecm-inventory}
+  inventory-port: ${INVENTORY_PORT:8093}
+  package-dir: /usr/app/packages
+  push-image: ${PUSH_IMAGE:true}
+  mecm-repo-password: ${MECM_REPO_PASSWORD:}
+  mecm-repo-username: ${MECM_REPO_USERNAME:}
+  mecm-repo-endpoint: ${MECM_REPO_ENDPOINT:}
+
+
+#### security config ####
+security:
+  oauth2:
+    resource:
+      jwt:
+        key-uri: ${AUTH_SERVER_ADDRESS:https://user-mgmt-svc:8067}/oauth/token_key
+
