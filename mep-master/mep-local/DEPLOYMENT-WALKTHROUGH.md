@@ -681,7 +681,7 @@ Probe `/health` trên 8090 là kiểm tra process. Lấy JWT và gọi Mp1 là b
 - MODULE/MEP_MODULE cùng là healthcheck.
 - `LOCAL_IP` lấy từ EDGE_IP nếu được đặt; nếu trống, entrypoint suy ra IP container.
 - `MEP_HEALTH_URL=http://mep-mm5/healthcheck` kiểm tra MEP thật qua proxy.
-- `LCM_HEALTH_URL` cho phép nối LCM thật bên ngoài; default `http://lcm:8094/...` chưa có service tương ứng trong stack.
+- `LCM_HEALTH_URL` mặc định gọi `http://lcmcontroller:8094/lcmcontroller/v1/health`; AppLCM nối sẵn vào network MEP với alias `lcmcontroller`. Có thể ghi đè URL nếu LCM chạy nơi khác.
 - `host.docker.internal:host-gateway` thêm ánh xạ để cấu hình có thể gọi dịch vụ trên host Linux. Nó không tự khởi động LCM và không sửa mọi URL localhost.
 - Nghe cổng nội bộ 32759 vì code gọi peer hardcode port đó; publish ra host là 33759.
 
@@ -693,15 +693,15 @@ Nếu dùng nhiều máy/Inventory thật, EDGE_IP phải là IP mà các peer t
 
 - Build MODULE=healthcheck-m; entrypoint giữ HTTP 9529.
 - Publish cổng host 33757.
-- INVENTORY_URL là base URL của Inventory thật; patch ghép thêm tenant/mechost path.
+- `INVENTORY_URL` mặc định là `http://inventory:8093`; patch ghép thêm tenant/mechost path. Inventory Compose nối service `inventory` vào network `mep-local_mep` để Docker DNS phân giải tên `inventory`; MEP vẫn có thể khởi động trước Inventory.
 - Có host-gateway để kết nối deployment trên host nếu cần.
 - Probe `/health-check/v1/center/health` chỉ xác nhận process.
 
-Không khai báo dependency giả vào `mecm-inventory`, vì service đó không thuộc source hiện có. Việc healthcheck-m healthy không có nghĩa đã test workflow tenant, lấy danh sách host hoặc voting giữa các edge.
+Inventory phải chạy trước khi thử C02, nhưng không bắt buộc để khởi động MEP. Việc healthcheck-m healthy không có nghĩa đã test workflow tenant, lấy danh sách host hoặc voting giữa các edge. Source chỉ nhận `vim == "K8S"` ở nhánh kiểm tra Kubernetes; giá trị `k8s` chữ thường sẽ đi vào nhánh OpenStack.
 
 ### 8.14 Network, volume và secrets cuối file
 
-`networks: mep: {}` để Compose tạo network riêng và Docker DNS cho tên service. Network này không đặt `internal: true`; các container vẫn cần outbound để hỏi DNS/NTP upstream. Không publish port khác với cấm container đi ra Internet.
+`networks: mep: {}` để Compose tạo network riêng và Docker DNS cho tên service. Inventory Compose gắn service `inventory` vào network `mep-local_mep` sau khi MEP khởi động. Network này không đặt `internal: true`; các container vẫn cần outbound để hỏi DNS/NTP upstream. Không publish port khác với cấm container đi ra Internet.
 
 | Named volume | Mount | Dữ liệu cần giữ |
 |---|---|---|

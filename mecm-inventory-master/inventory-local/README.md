@@ -4,7 +4,7 @@ Triển khai **cả hai module trong repo**: Inventory API (`:38093`) và MECM N
 
 ## Yêu cầu và chạy
 
-Cần Docker Compose, hai stack `user-mgmt-local`, `applcm-local`, `apprulemgr-local` đã chạy và các network `user-mgmt-local_user-mgmt`, `applcm-local_applcm`, `apprulemgr-local_apprulemgr` tồn tại. Từ `edge_gallery/mecm-inventory-master/inventory-local`:
+Cần Docker Compose, các stack `mep-local`, `user-mgmt-local`, `applcm-local`, `apprulemgr-local` đã chạy và các network `mep-local_mep`, `user-mgmt-local_user-mgmt`, `applcm-local_applcm`, `apprulemgr-local_apprulemgr` tồn tại. Service Inventory tham gia network MEP để `healthcheck-m` gọi được `http://inventory:8093`. Từ `edge_gallery/mecm-inventory-master/inventory-local`:
 
 ```bash
 test -f .env || cp .env.example .env

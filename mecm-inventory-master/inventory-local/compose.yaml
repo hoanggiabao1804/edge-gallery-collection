@@ -34,7 +34,7 @@ services:
       AUTH_SERVER_ADDRESS: http://user-mgmt-be:8067
       LISTEN_IP: 0.0.0.0
     ports: ['127.0.0.1:${INVENTORY_PORT:-38093}:8093']
-    networks: [inventory, user-mgmt]
+    networks: [inventory, user-mgmt, mep]
     healthcheck:
       test: [CMD, curl, -fsS, 'http://127.0.0.1:8093/inventory/v1/health']
       interval: 15s
@@ -84,6 +84,9 @@ services:
       start_period: 90s
 networks:
   inventory: {}
+  mep:
+    external: true
+    name: mep-local_mep
   applcm:
     external: true
     name: applcm-local_applcm

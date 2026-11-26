@@ -115,7 +115,7 @@ Smoke tạo/xóa service và record DNS test riêng, đọc timing, không xóa 
 Nếu đổi port trong .env, truyền các tùy chọn endpoint tương ứng cho smoke.py (`--help`).
 NTP health cần upstream UDP/123 thực; không tự giả stratum nếu mạng chặn NTP.
 
-LCM/Inventory thật có thể cấu hình qua `LCM_HEALTH_URL`, `INVENTORY_URL`, `EDGE_IP`.
+LCM mặc định dùng `http://lcmcontroller:8094` trên network MEP; `healthcheck-m` dùng `http://inventory:8093`; Inventory Compose tham gia network MEP sau khi MEP đã khởi động. Cần chạy Inventory trước khi thử C02. Có thể ghi đè bằng `LCM_HEALTH_URL`, `INVENTORY_URL`, `EDGE_IP`.
 Không có các dependency này thì C02 tenant workflow chưa kiểm thử end-to-end;
 logic edge dùng MEP **hoặc** LCM, nhưng hiện controller ghi HTTP 500 ngay khi gọi LCM thất bại trước khi kiểm tra MEP; vì vậy thiếu LCM vẫn có thể trả 500 dù MEP healthy. Không dùng healthy của container
 để kết luận đã có toàn bộ nền tảng EdgeGallery.
