@@ -2,6 +2,21 @@
 
 Repo này ghép **MEP**, các backend **MEPM/MECM**, **User Management**, **AppStore** và một MEC host **Minikube**. Backend/FE chạy bằng Docker Compose trên host; chỉ MEC app demo được cài thành workload Kubernetes. Mỗi stack có hướng dẫn chi tiết trong thư mục `*-local`; trang này chỉ là lộ trình để khởi động đúng dependency và kiểm tra từng chặng. Xem [sơ đồ tổng thể](diagrams/01-overall-architecture.md) và [chỉ mục Mermaid](diagrams/README.md).
 
+## Dừng và chạy lại lab đã triển khai
+
+Xem [hướng dẫn script lifecycle](scripts/README.md). `stop` giữ container để hạn chế đổi IP; `down` gỡ container Compose nhưng giữ volume/image. Script lưu danh sách stack hiện có và giữ các override JWT/Minikube; mặc định cũng stop/start profile Minikube cũ.
+
+```bash
+cd ~/Documents/mec/edge_gallery
+python3 scripts/lab.py status
+python3 scripts/lab.py stop --dry-run  # xem trước
+python3 scripts/lab.py stop            # nghỉ lab hằng ngày
+./scripts/lab-up.sh                   # chạy lại
+# Hoặc: ./scripts/lab-down.sh         # down Compose, giữ dữ liệu volume
+```
+
+Các lệnh chỉ quản lý stack EdgeGallery trong snapshot, không dừng project Docker khác. Khi thêm stack/đổi override, chạy `python3 scripts/lab.py snapshot` lúc các container cần quản lý đã tồn tại. Sau `down/up`, kiểm tra lại IP MEPM proxy/Minikube và bản ghi Inventory theo [scripts/README.md](scripts/README.md).
+
 ## 1. Chuẩn bị chung
 
 Trên host cần Docker Engine + Compose v2, Python 3, OpenSSL, `minikube`, `kubectl`, dung lượng/RAM đủ cho nhiều image Java/Go và cluster. Trước khi build, kiểm `df -h /`, `free -h`, `docker compose version`, `minikube version`, `kubectl version --client`. Không xóa volume PostgreSQL hoặc xoay khóa JWT chỉ để khởi động lại: dữ liệu và credential cũ sẽ không tự khớp giá trị mới trong `.env`.
